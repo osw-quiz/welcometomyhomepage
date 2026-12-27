@@ -13100,6 +13100,56 @@ window.ARCHIVE = {
       "type": "",
       "ev": "자막 확인",
       "n": "764"
+    },
+    {
+      "id": "L231",
+      "cat": "interview",
+      "catKo": "인터뷰",
+      "catEn": "INTERVIEW",
+      "title": "'원래는 아버지와 《고질라》를 보러 갔는데' — 매진이라 아버지가 우연히 고른 《바람계곡의 나우시카》, 직관적 충격에 휴대폰에 넣고 반복해서 봤다",
+      "quote": "어릴 때 아버지와 원래는 《고질라》를 보려고 영화관에 갔어요. 그런데 《고질라》는 매진이었어요. 그래서 아버지가 우연히 고른 게 《바람계곡의 나우시카》였어요. 논리적으로 설명하기 어려운, 직관적인 충격이었어요. 휴대폰에도 다운로드해서 반복해서 봤습니다(웃음).",
+      "summary": "SPICE 공식 단독 인터뷰(2026-10-03). 2026-09-12 도쿄 Zepp Haneda 《GO-AheadZ FutureZ》 첫 일본 라이브에서 MC로 《바람계곡의 나우시카》(風の谷のナウシカ)에 충격을 받았다고 말한 데 이어, 종연 뒤 인터뷰에서 그 이유를 자세히 답함. 어릴 때 아버지와 원래는 《고질라》를 보러 영화관에 갔는데 매진이라 아버지가 우연히 고른 게 《바람계곡의 나우시카》였다고 함. '논리적으로 설명하기 어려운 직관적인 충격'이었고, 휴대폰에 다운로드해 반복해서 봤다고 말함.",
+      "channel": "SPICE",
+      "date": "2026-10-03",
+      "ts": "",
+      "url": "https://spice.eplus.jp/articles/349091",
+      "type": "interview",
+      "ev": "인터뷰 원문",
+      "n": "765",
+      "isSource": true
+    },
+    {
+      "id": "L232",
+      "cat": "interview",
+      "catKo": "인터뷰",
+      "catEn": "INTERVIEW",
+      "title": "'학생 때 m-flo·ORANGE RANGE·L'Arc-en-Ciel·FPM을 많이 들었다' — 《노다메 칸타빌레》 등 일본 드라마, 관심 래퍼는 Awich",
+      "quote": "어릴 때부터 일본 드라마나 영화, 버라이어티 프로그램을 많이 봤어요. m-flo나 ORANGE RANGE, L'Arc-en-Ciel, FPM 등 학생 시절에는 일본 음악도 많이 들었어요. 한국에 House Rulez라는 하우스 뮤직 그룹이 소개한 일본 아티스트도 굉장히 많았고요.",
+      "summary": "같은 SPICE 인터뷰(2026-10-03). 어릴 때부터 일본 드라마·영화·버라이어티 프로그램을 많이 봤고, 학생 시절에는 m-flo·ORANGE RANGE·L'Arc-en-Ciel·FPM 등 일본 음악도 많이 들었다고 말함. 한국의 하우스 뮤직 그룹 House Rulez가 소개한 일본 아티스트도 매우 많았다고 덧붙임. 《노다메 칸타빌레》《1리터의 눈물》《엔진》《야부타를 프로듀스》 같은 일본 드라마를 좋아했고, 그 드라마에 출연한 배우의 버라이어티 출연분까지 찾아볼 정도였다고 함. 지금 관심 있는 일본 래퍼로는 Awich를 꼽음.",
+      "channel": "SPICE",
+      "date": "2026-10-03",
+      "ts": "",
+      "url": "https://spice.eplus.jp/articles/349091",
+      "type": "interview",
+      "ev": "인터뷰 원문",
+      "n": "766"
+    },
+    {
+      "id": "L233",
+      "cat": "performance",
+      "catKo": "공연·라이브",
+      "catEn": "STAGE",
+      "title": "첫 일본 라이브 〈노원 (No One)〉 직전 MC — 《바람계곡의 나우시카》를 보고 '내 인생이 달라졌다', '이 예술을 시작하게 된 사건'",
+      "quote": "다음 곡은 제 한국 동네 이름인 '노원(Nowon)'이 제목인 곡인데요. 어릴 때 그곳에서 살면서 미야자키 하야오 감독님의 《바람계곡의 나우시카》를 보고 제 인생이 달라졌습니다. 진짜 그게 제 인생에서 이 예술을 시작하게 된 사건이 됐습니다.",
+      "summary": "2026-09-12 도쿄 Zepp Haneda 《GO-AheadZ FutureZ》 — 저스디스의 첫 일본 라이브. 〈노원 (No One)〉을 부르기 전 일본어 MC에서 '다음 곡은 내 한국 동네 이름인 노원이 제목인 곡'이라며, 어릴 때 그곳에서 살면서 미야자키 하야오의 《바람계곡의 나우시카》를 보고 인생이 달라졌고, 진짜 그게 이 예술을 시작하게 된 사건이 됐다고 말함. 관객이 정리한 일본어 MC 번역 기록(letsflylinaya, 2026-10-10)이 출처이며, SPICE 공연 리포트(2026-10-03)도 그가 MC에서 《바람계곡의 나우시카》에 충격을 받았다고 말했다고 전함. 이날은 Sonsi·Benjazzy·JUSTHIS·Tiji Jojo 4팀의 쇼케이스였고, SPICE는 '한국어를 몰라도 음악은…'이라는 그의 말에 플로어가 '관계없어!'라고 답한 순간을 이날의 하이라이트로 꼽음.",
+      "channel": "letsflylinaya",
+      "date": "2026-09-12",
+      "ts": "",
+      "url": "https://letsflylinaya.com/2026/10/10/justhis-jpline-go-aheadz-futurez/",
+      "type": "live_performance",
+      "ev": "원문 확인",
+      "n": "767",
+      "isSource": true
     }
   ],
   "timeline": [
@@ -13574,14 +13624,14 @@ window.ARCHIVE = {
     }
   ],
   "counts": {
-    "all": 764,
+    "all": 767,
     "life": 67,
     "studio": 46,
     "style": 38,
     "saju": 52,
     "works": 253,
-    "interview": 77,
-    "performance": 53,
+    "interview": 79,
+    "performance": 54,
     "live": 14,
     "show": 60,
     "article": 13,
@@ -13589,10 +13639,10 @@ window.ARCHIVE = {
     "offair": 30
   },
   "meta": {
-    "compiled": "2026-12-24T18:50:00+09:00",
+    "compiled": "2026-12-28T01:20:00+09:00",
     "liveCount": 21,
-    "sourceCount": 161,
+    "sourceCount": 163,
     "tsCount": 451,
-    "itemCount": 764
+    "itemCount": 767
   }
 };
