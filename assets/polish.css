@@ -346,3 +346,17 @@ body[data-view="mobile"] .tl .tl-index li:last-child::after { bottom: calc(100% 
 body[data-view="mobile"] .tl .tl-index li:not(.xp-wrap)::before { content: ''; position: absolute; z-index: 1; left: 57px; top: 20px; width: 11px; height: 11px; border-radius: 50%; background: var(--track-c); box-shadow: 0 0 0 4px var(--bg); }
 .tl .tl-index li.is-same .y { visibility: hidden; }
 body[data-view="mobile"] .tl .tl-index .tl-plus { top: 19px; }
+/* 폰 가사 창 머리: 단추는 첫 줄에 모으고, 제목과 아티스트가 그 아래 전체 폭을 쓴다 */
+body[data-view="mobile"] .ly-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto auto; grid-template-rows: auto auto auto; align-content: start; gap: 0; align-items: center; }
+body[data-view="mobile"] .ly-headtx { display: contents; }
+body[data-view="mobile"] .ly-cov { grid-area: 1 / 1 / span 3 / auto; align-self: start; margin-right: 13px; }
+body[data-view="mobile"] .ly-ix { grid-area: 1 / 2; min-width: 0; flex-wrap: nowrap; }
+body[data-view="mobile"] .ly-tt { grid-area: 2 / 2 / auto / -1; margin-top: 3px; line-height: 1.2; }
+body[data-view="mobile"] .ly-sub { grid-area: 3 / 2 / auto / -1; align-self: start; margin-top: 3px; font-family: var(--sans); font-size: 12.5px; text-transform: none; }
+body[data-view="mobile"] .ly-head > :is(.ly-count, .ly-mode, .ly-close) { grid-row: 1; height: 24px; margin: 0 0 0 14px; padding: 0; white-space: nowrap; }
+body[data-view="mobile"] .ly-head > .ly-count { grid-column: 3; }
+body[data-view="mobile"] .ly-head > .ly-mode { grid-column: 4; }
+body[data-view="mobile"] .ly-head > .ly-close { grid-column: 5; position: relative; }
+body[data-view="mobile"] .ly-head > .ly-close::after { content: ''; position: absolute; inset: -12px -14px; }
+body[data-view="mobile"] .ly-fsort { grid-column: 1 / -1; grid-row: 4; }
+@media (max-width: 374px) { body[data-view="mobile"] .ly-ix b { display: none; } }
