@@ -60,7 +60,7 @@
   from { opacity: 0; transform: translateX(34%); background: #0052FF; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
   8% { opacity: 1; }
   11% { background: #0052FF; }
-  21%, 36% { opacity: 1; transform: none; background: #A4808F; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  21%, 36% { opacity: 1; transform: none; background: #D19185; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
   94%, 97% { opacity: 1; transform: none; background: var(--ink); }
   to { opacity: 0; transform: none; background: var(--ink); }
 }
@@ -68,8 +68,8 @@
   from { opacity: 0; transform: translateX(-34%); background: #FF6B13; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
   8% { opacity: .94; }
   11% { background: #FF6B13; }
-  21% { opacity: .94; transform: none; background: #A4808F; }
-  36%, to { opacity: 0; transform: none; background: #A4808F; }
+  21% { opacity: .94; transform: none; background: #D19185; }
+  36%, to { opacity: 0; transform: none; background: #D19185; }
 }
 
 /* 예전부터 있던 공통 페이드와 겹치지 않게 한다 */
