@@ -45,7 +45,7 @@
 
   /* ── DRIFT: 앞에서 뒤로 비스듬히 줄지어 선 음반. 고른 음반이 줄에서 옆으로 빠져나온다 ── */
   V.drift = (function () {
-    var el, box, it, cap, year, open = false, seen = false, s, d, p = 0, goal = 0, v = 0, born = 0, drag, raf = 0, last = 0, shown = -1, wide = 0;
+    var el, box, it, cap, year, open = false, seen = false, s, d, p = 0, goal = 0, v = 0, born = 0, drag, raf = 0, last = 0, shown = -1, wide = 0, clock = 0, tail = 0, drop = 9;
     var SX = .5, SY = .407;                          /* 한 칸 뒤로 갈 때 화면에서 오른쪽·위로 가는 비율 */
     function html() {
       return '<div class="dg-view dr" id="dg-drift"><p class="dr-t"><b></b><span></span></p><div class="dr-in"><div class="dr-w">' + REL.map(function (r, i) { return '<i class="dr-c cv' + i + '" data-k="' + i + '"></i>'; }).join('') + '</div></div><div class="rg-y" aria-hidden="true">' + '<b></b>'.repeat(4) + '</div></div>';
@@ -78,13 +78,15 @@
       api.stage.style.setProperty('--rh', (m ? 480 : 620) + 'px'); draw(1);
     }
     function ease(x) { x = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - x, 4); }
+    /* 줄은 늘 잔잔하게 물결친다. 넘길 때는 멀리 있는 음반일수록 조금 늦게 따라오고, 고르면 그 자리에서 물결이 한 번 퍼진다 */
     function draw(e) {
-      var q = p;
+      var w = MO ? Math.max(-2.2, Math.min(2.2, p - tail)) : 0, ring = drop * 9, amp = MO ? Math.max(0, 1 - drop / 1.3) : 0;
       it.forEach(function (c, i) {
-        var k = i - q, a = Math.abs(k), hide = a > 11;
+        var far = Math.abs(i - p), k = i - p + w * far / (far + 3), a = Math.abs(k), hide = a > 11;
         if (c._h !== hide) { c._h = hide; c.style.visibility = hide ? 'hidden' : ''; } if (hide) return;
         var out = Math.max(0, 1 - a), sp = Math.max(-1, Math.min(1, k)) * .35; out = out * out * (3 - 2 * out);
-        c.style.transform = 'translate3d(' + (out * s * (mob() ? .62 : .8) * e).toFixed(1) + 'px,' + (-out * s * .06).toFixed(1) + 'px,' + (-(k + sp) * d * (.12 + .88 * e)).toFixed(1) + 'px)';
+        var wave = MO ? Math.sin(clock * 1.1 - i * .5) * .022 - amp * amp * .07 * Math.exp(-Math.pow((a - ring) / 1.3, 2)) : 0;
+        c.style.transform = 'translate3d(' + (out * s * (mob() ? .62 : .8) * e).toFixed(1) + 'px,' + ((wave * (1 - out * .55) - out * .06) * s).toFixed(1) + 'px,' + (-(k + sp) * d * (.12 + .88 * e)).toFixed(1) + 'px)' + (MO ? ' rotateZ(' + (Math.sin(clock * .8 - i * .5) * .5 + w * .7).toFixed(2) + 'deg)' : '');
       });
     }
     function paint(i) {
@@ -99,13 +101,15 @@
       var dt = last ? Math.min(3, (t - last) / 16.7) : 1, busy = !!(drag && drag.on), e = MO ? ease((performance.now() - born) / 1300) : 1; last = t;
       if (!drag || !drag.on) { var g = goal - p; if (Math.abs(g) > .002) { p += g * (1 - Math.pow(MO ? .89 : 0, dt)); busy = true; } else p = goal; }
       if (e < 1) busy = true;
-      draw(e); var i = lim(Math.round(p)); paint(i);
+      tail += (p - tail) * (1 - Math.pow(.93, dt)); clock += dt / 60; drop += dt / 60;
+      if (MO) busy = true;
+      var i = lim(Math.round(p)); if (i !== shown && !(drag && drag.on)) drop = 0; draw(e); paint(i);
       if (i !== api.state.focus && !drag && Math.abs(goal - p) < .4) api.setFocus(i, true);
       if (busy) raf = requestAnimationFrame(tick);
     }
     return {
       html: html, init: init,
-      show: function () { open = seen = true; covers(); p = goal = api.state.focus; shown = -1; wide = 0; born = performance.now(); size(); draw(MO ? 0 : 1); paint(p); go(); },
+      show: function () { open = seen = true; covers(); p = goal = tail = api.state.focus; shown = -1; wide = 0; born = performance.now(); size(); draw(MO ? 0 : 1); paint(p); go(); },
       hide: function () { open = false; drag = null; },
       focus: function (i) { if (open && !(drag && drag.on) && Math.round(goal) !== i) { goal = i; go(); } }
     };
