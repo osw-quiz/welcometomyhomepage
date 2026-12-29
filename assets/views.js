@@ -111,7 +111,7 @@
     };
   })();
 
-  /* ── CHILDHOOD: '유년' 라이브 영상의 배경. 필름 틀 안 민트빛 벽에 음반이 멀고 가깝게 흐릿하게 떠다니고, 고른 음반만 또렷해진다 ── */
+  /* ── CHILDHOOD: '유년' 라이브 영상의 배경. 흰 벽에 음반이 흐릿하게 떠다니고, 고른 음반만 또렷해진다 ── */
   V.childhood = (function () {
     var el, box, it, cap, open = false, seen = false, W = 0, H = 0, S = 0, raf = 0, last = 0, clock = 0, cur = -1, drag, push = 0, pan = 0, soft = false;
     function rnd(n) { n = Math.sin(n * 127.1 + 11.7) * 43758.5453; return n - Math.floor(n); }
