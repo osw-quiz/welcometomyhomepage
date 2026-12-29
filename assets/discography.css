@@ -2638,23 +2638,23 @@ body[data-theme="light"] { --guess-ink: #C92A2A; }
    테두리 없이 면의 명도 차이로만 나눈다. 다크·라이트 각각 한 벌.
    ══════════════════════════════════════════════════════════════ */
 .ly-sheet {
-  --ly-bg: #0A0A0D;        /* 본문 바닥 */
-  --ly-top-1: #202026;     /* 맨 위 앨범 전환 바 */
-  --ly-top-2: #17171C;     /* 헤더 · 트랙 탭 */
-  --ly-trkh: #1D1D23;      /* 트랙 헤더 (붙는 머리) */
-  --ly-alt: #111115;       /* 짝수 트랙 바탕 */
-  --ly-text: #F3F3F6;      /* 가사 줄 */
-  --ly-sec: #90909C;       /* [CHORUS] 같은 구간 머리 — 가사보다 한 단계 낮게 */
+  --ly-bg: #07080B;        /* 본문 바닥 */
+  --ly-top-1: #0C1830;     /* 맨 위 앨범 전환 바 */
+  --ly-top-2: #0A111F;     /* 헤더 · 트랙 탭 */
+  --ly-trkh: #0D1728;      /* 트랙 헤더 (붙는 머리) */
+  --ly-alt: #090C13;       /* 짝수 트랙 바탕 */
+  --ly-text: #F1F3F7;      /* 가사 줄 */
+  --ly-sec: #8299C2;       /* [CHORUS] 같은 구간 머리 — 가사보다 한 단계 낮게 */
   background: var(--ly-bg);
 }
 body[data-theme="light"] .ly-sheet {
   --ly-bg: #FFFFFF;
-  --ly-top-1: #E5E3DC;
-  --ly-top-2: #F2F1EB;
-  --ly-trkh: #EDEBE4;
-  --ly-alt: #F6F5F1;
+  --ly-top-1: #D9E3F1;
+  --ly-top-2: #EAF0F8;
+  --ly-trkh: #E3EBF6;
+  --ly-alt: #F6F9FC;
   --ly-text: #111111;
-  --ly-sec: #6B675F;
+  --ly-sec: #46608A;
 }
 .ly-albs { background: var(--ly-top-1); }
 .ly-head { background: var(--ly-top-2); }

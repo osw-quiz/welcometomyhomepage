@@ -809,7 +809,7 @@
         '</dl>' +
         '<div class="dg-d-acts">' +
           '<button class="dg-ghost dg-lybtn" type="button" id="dg-ly">가사 전체보기</button>' +
-          '<button class="dg-cta" type="button" id="dg-open">트랙 ' + r.tracks.length + '곡 보기 <span aria-hidden="true">→</span></button>' +
+          '<button class="dg-cta" type="button" id="dg-open">트랙 ' + r.tracks.length + '곡 보기 <span aria-hidden="true">↓</span></button>' +
           '<button class="dg-ghost" type="button" id="dg-prev2">← 이전</button>' +
           '<button class="dg-ghost" type="button" id="dg-next2">다음 →</button>' +
         '</div>' +
@@ -876,7 +876,7 @@
       tracksBox.style.maxHeight = '0px';
       tracksBox.classList.remove('is-open');
       var b = $('#dg-open', detail);
-      if (b) b.innerHTML = '트랙 ' + REL[state.focus].tracks.length + '곡 보기 <span aria-hidden="true">→</span>';
+      if (b) b.innerHTML = '트랙 ' + REL[state.focus].tracks.length + '곡 보기 <span aria-hidden="true">↓</span>';
       setTimeout(function () { if (!state.open) tracksBox.hidden = true; }, 640);
     }
     syncModeBar();
@@ -964,7 +964,7 @@
           '<button class="dg-ghost dg-lybtn" id="dg-ms-ly" type="button">가사 전체보기</button>' +
           '<button class="dg-cta dg-ms-btn" id="dg-ms-tracks" type="button" aria-expanded="' + open + '">' +
             (open ? '트랙 접기' : '트랙 ' + r.tracks.length + '곡 보기') +
-            ' <span aria-hidden="true">' + (open ? '↑' : '→') + '</span></button>' +
+            ' <span aria-hidden="true">' + (open ? '↑' : '↓') + '</span></button>' +
         '</div>' +
       '</div>' +
       '<div class="dg-ms-tr" id="dg-ms-tr"' + (open ? '' : ' hidden') + '>' +
