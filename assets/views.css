@@ -40,7 +40,7 @@ body[data-theme="light"] .dr-c { box-shadow: 0 2px 6px rgba(20, 22, 30, .14), 14
 body[data-view="mobile"] .dr-t b { font-size: 17px; }
 body[data-view="mobile"] .dr .rg-y { top: auto; bottom: 40px; }
 body[data-view="mobile"] .dr-t { left: auto; right: var(--gut); top: auto; bottom: 90px; max-width: 66%; text-align: right; }
-body[data-view="mobile"] .dr-in { left: 46%; top: 31%; }
+body[data-view="mobile"] .dr-in { left: 58%; top: 28%; }
 
 /* ── CHILDHOOD: 화면 끝까지 이어진 흰 벽 ── */
 body[data-view] .dg-stage[data-mode="childhood"] { height: var(--rh, 620px); overflow: clip; touch-action: pan-y; }

@@ -75,17 +75,17 @@
     /* 배경: 잔잔한 물 위로 스치는 빛. 작은 그림에 그려 크게 펴므로 가볍다. 고른 음반 자리에서 물결이 한 번 퍼진다 */
     var GW = 120, GH = 96;
     function water() {
-      var day = document.body.dataset.theme === 'light', q = pic.data, t = clock * .55, k = 0, asp = wide / (mob() ? 480 : 620), ring = drop * 1.5, amp = MO ? Math.max(0, 1 - drop / 1.8) : 0, x, y;
+      var day = document.body.dataset.theme === 'light', m = mob(), q = pic.data, t = clock * .55, k = 0, asp = wide / (m ? 480 : 620) * (m ? 2.6 : 1), ring = drop * 1.5, amp = MO ? Math.max(0, 1 - drop / 1.8) : 0, x, y;
       for (y = 0; y < GH; y++) {
-        var v = y / (GH - 1), z = 1 / (.42 + v * .9), fade = .5 - .5 * Math.cos(v * 2 * Math.PI);
+        var v = y / (GH - 1), z = 1 / (.42 + v * .9), fade = .5 - .5 * Math.cos(v * 2 * Math.PI); if (m) fade = 1 - Math.pow(1 - fade, 2.4);
         for (x = 0; x < GW; x++, k += 4) {
-          var u = (x / (GW - 1) - .5) * asp, X = u * z, Y = z * 13;
+          var u = (x / (GW - 1) - .5) * asp, X = u * z, Y = z * (m ? 19 : 13);
           var bend = 1.5 * Math.sin(X * 1.25 + Y * .22 + t * .7) + .8 * Math.sin(X * 2.6 - Y * .31 - t * .5);
           var w = Math.sin(Y * 1.15 + bend + t * 1.4) + .45 * Math.sin(Y * 2.1 - bend * 1.4 + X * 1.7 - t);
           if (amp) { var r = Math.sqrt(u * u + (v - .55) * (v - .55) * 5); w += amp * 1.5 * Math.exp(-(r - ring) * (r - ring) * 26); }
-          var c = Math.max(0, .5 + w * .36); c = c * c * (.45 + .55 * Math.sin(X * .9 - t * .35 + Y * .12) * Math.sin(X * .9 - t * .35 + Y * .12));
+          var c = Math.max(0, .5 + w * (m ? .42 : .36)); c = (m ? c * c * c : c * c) * (.45 + .55 * Math.sin(X * .9 - t * .35 + Y * .12) * Math.sin(X * .9 - t * .35 + Y * .12));
           q[k] = day ? 44 : 206; q[k + 1] = day ? 50 : 212; q[k + 2] = day ? 62 : 224;
-          q[k + 3] = Math.min(1, c) * fade * (day ? 58 : 84);
+          q[k + 3] = Math.min(1, c) * fade * (m ? (day ? 128 : 205) : day ? 58 : 84);
         }
       }
       ink.putImageData(pic, 0, 0);
@@ -101,11 +101,11 @@
     function draw(e) {
       var w = MO ? Math.max(-2.2, Math.min(2.2, p - tail)) : 0, ring = drop * 9, amp = MO ? Math.max(0, 1 - drop / 1.3) : 0;
       it.forEach(function (c, i) {
-        var far = Math.abs(i - p), k = i - p + w * far / (far + 3), a = Math.abs(k), hide = a > 11;
+        var far = Math.abs(i - p), k = i - p + w * far / (far + 3), m = mob(), a = Math.abs(k), hide = a > 11;
         if (c._h !== hide) { c._h = hide; c.style.visibility = hide ? 'hidden' : ''; } if (hide) return;
         var out = Math.max(0, 1 - a), sp = Math.max(-1, Math.min(1, k)) * .35; out = out * out * (3 - 2 * out);
         var wave = MO ? Math.sin(clock * 1.1 - i * .5) * .022 - amp * amp * .07 * Math.exp(-Math.pow((a - ring) / 1.3, 2)) : 0;
-        c.style.transform = 'translate3d(' + (out * s * (mob() ? .62 : .8) * e).toFixed(1) + 'px,' + ((wave * (1 - out * .55) - out * .06) * s).toFixed(1) + 'px,' + (-(k + sp) * d * (.12 + .88 * e)).toFixed(1) + 'px)' + (MO ? ' rotateZ(' + (Math.sin(clock * .8 - i * .5) * .5 + w * .7).toFixed(2) + 'deg)' : '');
+        c.style.transform = 'translate3d(' + (out * s * (m ? .5 : .8) * e).toFixed(1) + 'px,' + ((wave * (1 - out * .55) - out * .06) * s).toFixed(1) + 'px,' + ((m ? out * .75 - (k < 0 ? Math.max(k, -1) * .55 : 0) : 0) * d * e - (k + sp) * d * (.12 + .88 * e)).toFixed(1) + 'px)' + (MO ? ' rotateZ(' + (Math.sin(clock * .8 - i * .5) * .5 + w * .7).toFixed(2) + 'deg)' : '');
       });
     }
     function paint(i) {
