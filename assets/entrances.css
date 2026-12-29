@@ -1,13 +1,9 @@
 /* 구역별 등장. entrances.js 가 r-w(대기) · r-go(등장) 를 붙인다 */
 
-/* 디스코그래피: 꽂이에서 돌려 꺼내는 음반 */
-.lp { display: inline-block; transform-origin: 0 50%; }
-.r-lp.r-w .lp { opacity: 0; }
-.r-go.r-lp .lp { animation: rLp 1.1s cubic-bezier(.16, 1, .3, 1) calc(var(--k) * .065s) backwards; }
-@keyframes rLp {
-  from { opacity: 0; transform: perspective(700px) translateX(.5em) rotateY(-88deg); }
-  25% { opacity: 1; }
-}
+/* 디스코그래피: 천천히 켜지는 조명 (움직임 없음) */
+.r-lit.r-w { opacity: 0; }
+.r-go.r-lit { animation: rLit 1.6s cubic-bezier(.45, 0, .3, 1) .1s backwards; }
+@keyframes rLit { from { opacity: 0; } }
 
 /* 아카이브: 넘어가는 색인 + 펼쳐지는 서류철 */
 .fl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

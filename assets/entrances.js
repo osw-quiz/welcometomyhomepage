@@ -22,12 +22,8 @@
   }
   function watch(host, fn) { fn(); new MutationObserver(fn).observe(host, { childList: true }); }
 
-  /* 디스코그래피: 꽂이에서 음반을 한 장씩 돌려 꺼내듯 글자가 차례로 정면을 본다 */
-  var dg = $('#discography .t-en'), name = dg.textContent;
-  dg.innerHTML = '<span class="fl-sr">' + name + '</span>' + name.split('').map(function (c, i) {
-    return '<span class="lp" aria-hidden="true" style="--k:' + i + '">' + c + '</span>';
-  }).join('');
-  add(dg, 'lp', 0);
+  /* 디스코그래피: 조명이 천천히 켜지듯 제목 전체가 한 번에 밝아진다 */
+  add($('#discography .t-en'), 'lit', 0);
 
   /* 아카이브: 색인이 넘어가듯 글자가 돌다가 맞춰지고, 카드는 서류철처럼 펼쳐진다 */
   var ar = $('#archive .t-en'), word = ar.textContent, flip = 0;

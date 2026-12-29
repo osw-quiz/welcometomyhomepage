@@ -162,7 +162,11 @@ body[data-view="mobile"] .hero .wrap { display: flex; flex-direction: column; }
 body[data-view="mobile"] .hero-foot { order: 1; }
 body[data-view="mobile"] .spec { order: 2; margin-top: 46px; }
 
-body #discography .sec-title { justify-content: center; }
+/* 제목은 왼쪽 시작선에, 설명은 같은 줄 오른쪽에 (휴대폰은 아래 줄) */
+body #discography .sec-title .t-en { margin-left: -.045em; }
+body[data-view="pc"] #discography .sec-head { grid-template-areas: "title sub"; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; }
+body[data-view="pc"] #discography :is(.sec-title, .sec-sub) { grid-column: auto; }
+body[data-view="pc"] #discography .sec-sub { margin: 0; }
 body[data-theme="light"] .dr-c { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .14); }
 
 /* 인용문 장면: 크게 떠올랐다가 제자리로 옮겨 앉고, 그 뒤에 시간축이 나타난다 */
