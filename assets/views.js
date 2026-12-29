@@ -113,7 +113,7 @@
 
   /* ── CHILDHOOD: '유년' 라이브 영상의 배경. 흰 벽에 음반이 흐릿하게 떠다니고, 고른 음반만 또렷해진다 ── */
   V.childhood = (function () {
-    var el, box, it, cap, open = false, seen = false, W = 0, H = 0, S = 0, raf = 0, last = 0, clock = 0, cur = -1, drag, push = 0, pan = 0, soft = false;
+    var el, box, it, cap, open = false, seen = false, W = 0, H = 0, S = 0, raf = 0, last = 0, clock = 0, cur = -1, drag, push = 0, pan = 0, soft = false, sharp = false;
     function rnd(n) { n = Math.sin(n * 127.1 + 11.7) * 43758.5453; return n - Math.floor(n); }
     /* 세 줄로 같은 간격. 모두 같은 속도로 흘러 간격이 그대로 유지되고, 크기와 흐림만 조금씩 달라 깊이가 생긴다 */
     var ROW = 3, COL = Math.ceil(N / ROW), PY = .29;
@@ -184,7 +184,8 @@
         if (c._o !== off) { c._o = off; c.style.visibility = off ? 'hidden' : ''; } if (off) return;
         x += (W / 2 - x) * f; y += (H * .41 - y) * f; z += (1 - z) * f; r *= 1 - f;
         c.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + r.toFixed(2) + 'deg) scale(' + z.toFixed(4) + ')';
-        if (c._f !== f) { c._f = f; c.style.setProperty('--f', f.toFixed(3)); }
+        var q = sharp ? f : 0;                     /* 선명한 그림이 준비될 때까지는 흐린 그림을 둔다 */
+        if (c._f !== q) { c._f = q; c.style.setProperty('--f', q.toFixed(3)); }
       });
     }
     function go() { if (!raf && open && seen && !document.hidden) { last = 0; raf = requestAnimationFrame(tick); } }
@@ -197,7 +198,7 @@
     }
     return {
       html: html, init: init,
-      show: function () { open = seen = true; covers(); blur(); cur = -1; size(); pick(api.state.focus); go(); },
+      show: function () { open = seen = true; covers().then(function () { sharp = true; draw(); go(); }); blur(); cur = -1; size(); pick(api.state.focus); go(); },
       hide: function () { open = false; drag = null; },
       focus: function (i) { if (open) pick(i); }
     };

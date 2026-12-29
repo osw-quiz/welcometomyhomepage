@@ -37,10 +37,17 @@ body[data-view="mobile"] .dr .rg-y { top: auto; bottom: 44px; }
 body[data-view="mobile"] .dr-in { left: 40%; top: 48%; }
 
 /* ── CHILDHOOD: 화면 끝까지 이어진 흰 벽 ── */
-body[data-view] .dg-stage[data-mode="childhood"] { height: var(--rh, 620px); overflow: clip; touch-action: pan-y; }
+body[data-view] .dg-stage[data-mode="childhood"] { height: calc(var(--rh, 620px) + 2 * var(--chp, 0px)); overflow: clip; touch-action: pan-y; }
 .ch { cursor: grab; touch-action: pan-y; }
 .ch.is-drag { cursor: grabbing; }
-.ch-f { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(90% 120% at 50% 42%, #FCFCFA, #F6F7F4 60%, #EBEDE9); }
+.ch-f { position: absolute; inset: var(--chp, 0px) 0; }
+.ch::before { content: ''; position: absolute; inset: 0; background: radial-gradient(90% 120% at 50% 42%, #FCFCFA, #F6F7F4 60%, #EBEDE9); }
+/* 어두운 화면: 벽의 위아래가 검은 배경으로 서서히 스며든다. 앨범과 제목은 밝은 자리에 그대로 */
+body:not([data-theme="light"]) .dg-stage[data-mode="childhood"] { --chp: 150px; }
+body[data-view="mobile"]:not([data-theme="light"]) .dg-stage[data-mode="childhood"] { --chp: 96px; }
+body:not([data-theme="light"]) .ch::before {
+  -webkit-mask: var(--chm); mask: var(--chm);
+  --chm: linear-gradient(transparent, rgba(0, 0, 0, .02) calc(var(--chp) * .14), rgba(0, 0, 0, .1) calc(var(--chp) * .3), rgba(0, 0, 0, .3) calc(var(--chp) * .5), rgba(0, 0, 0, .62) calc(var(--chp) * .7), rgba(0, 0, 0, .9) calc(var(--chp) * .88), #000 calc(var(--chp) * 1.04), #000 calc(100% - var(--chp) * 1.04), rgba(0, 0, 0, .9) calc(100% - var(--chp) * .88), rgba(0, 0, 0, .62) calc(100% - var(--chp) * .7), rgba(0, 0, 0, .3) calc(100% - var(--chp) * .5), rgba(0, 0, 0, .1) calc(100% - var(--chp) * .3), rgba(0, 0, 0, .02) calc(100% - var(--chp) * .14), transparent); }
 .ch-c { position: absolute; left: 0; top: 0; width: var(--s); height: var(--s); margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); will-change: transform; cursor: pointer; z-index: 1; }
 .ch-c.t1 { z-index: 2; }
 .ch-c.is-cur { z-index: 4; pointer-events: auto; }
