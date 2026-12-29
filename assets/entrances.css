@@ -4,8 +4,8 @@
 .r-axis { position: relative; }
 .r-axis.r-w { opacity: 0; }
 body .r-axis.r-go .sec-rule { transform: none; transition: none; }
-.r-go.r-axis { animation: rAxis 1.4s cubic-bezier(.45, .05, .35, 1) backwards; }
-.r-go.r-axis::after { content: ''; position: absolute; left: calc(100% - 2px); top: 4%; bottom: 4%; width: 2px; background: var(--accent); opacity: 0; animation: rHead 1.4s cubic-bezier(.45, .05, .35, 1), rOut 1.7s linear; }
+.r-go.r-axis { animation: rAxis 1.05s cubic-bezier(.45, .05, .35, 1) backwards; }
+.r-go.r-axis::after { content: ''; position: absolute; left: calc(100% - 2px); top: 4%; bottom: 4%; width: 2px; background: var(--accent); opacity: 0; animation: rHead 1.05s cubic-bezier(.45, .05, .35, 1), rOut 1.3s linear; }
 @keyframes rAxis { from { clip-path: inset(-10% 100% -10% 0); } to { clip-path: inset(-10% 0 -10% 0); } }
 @keyframes rHead { from { left: 0; } to { left: calc(100% - 2px); } }
 @keyframes rOut { 0%, 80% { opacity: 1; } to { opacity: 0; } }
@@ -17,7 +17,7 @@ body .r-axis.r-go .sec-rule { transform: none; transition: none; }
 .mo .tlc-row.r-time.r-w::before { transform: scaleX(0); transition: none; }
 .mo .tlc-row.r-time.r-go::before { transform: scaleX(var(--p, 0)); transition: none; }
 .r-go.r-time .tlc-y { animation: rLit .3s linear var(--wait) backwards; }
-.r-go.r-time .tlc-l { animation: rLit .6s ease-out calc(var(--wait) + var(--len) * .9) backwards; }
+.r-go.r-time .tlc-l { animation: rLit .45s ease-out calc(var(--wait) + var(--len) * .9) backwards; }
 
 /* 디스코그래피: 천천히 켜지는 조명 (움직임 없음) */
 .r-lit.r-w { opacity: 0; }

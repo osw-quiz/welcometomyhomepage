@@ -33,7 +33,7 @@
   $$('.tlc-row').forEach(function (row, i, all) {
     var y = row.querySelector('.tlc-y'), l = row.querySelector('.tlc-l'), end = +y.textContent;
     var from = i ? +all[i - 1].querySelector('.tlc-y').textContent : end, dot = document.createElement('i'), raf = 0;
-    var len = 520 + Math.min(end - from, 23) * 26;
+    var len = 390 + Math.min(end - from, 23) * 19;
     dot.className = 'tlc-dot'; dot.setAttribute('aria-hidden', 'true'); row.appendChild(dot);
     add(row, 'time', 0, function () {
       cancelAnimationFrame(raf);
