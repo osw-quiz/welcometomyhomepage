@@ -71,8 +71,8 @@ body .r-axis.r-go .sec-rule { transform: none; transition: none; }
 .foot-logo { position: relative; overflow-x: clip; }
 .fg { position: absolute; background: var(--ink); opacity: 0; pointer-events: none; -webkit-mask: var(--logo) center / 100% 100% no-repeat; mask: var(--logo) center / 100% 100% no-repeat; }
 .r-beam.r-w img { opacity: 0; }
-.r-go.r-beam img { animation: rLogo 4.2s linear backwards; }
-.r-go.r-beam .fg { animation: rBlue 4.2s linear backwards; }
+.r-go.r-beam img { animation: rLogo 3.3s linear backwards; }
+.r-go.r-beam .fg { animation: rBlue 3.3s linear backwards; }
 .r-go.r-beam .fg + .fg { animation-name: rOrange; }
 @keyframes rLogo { from, 94% { opacity: 0; } 97%, to { opacity: 1; } }
 @keyframes rBlue {

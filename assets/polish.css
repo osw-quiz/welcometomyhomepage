@@ -203,10 +203,10 @@ body[data-view="mobile"] #grid .card-mob-full-tt { font-size: 17px; line-height:
 .quote { text-align: center; color: var(--ink); }
 .quote-tx { display: block; word-break: keep-all; text-wrap: balance; }
 .quote-song { display: block; font-family: var(--mono); font-size: 12.5px; letter-spacing: .08em; color: var(--dim); }
-body[data-view="pc"] .quote { padding: 104px 0 56px; }
+body[data-view="pc"] .quote { padding: 144px 0 16px; }
 body[data-view="pc"] .quote-tx { font-size: 46px; line-height: 1.35; letter-spacing: -.045em; }
 body[data-view="pc"] .quote-song { margin-top: 22px; }
-body[data-view="mobile"] .quote { order: 3; padding: 72px 0 28px; }
+body[data-view="mobile"] .quote { order: 3; padding: 100px 0 0; }
 body[data-view="mobile"] .quote-tx { font-size: clamp(25px, 7.6vw, 32px); line-height: 1.42; letter-spacing: -.045em; }
 body[data-view="mobile"] .quote-song { margin-top: 18px; }
 
@@ -239,3 +239,31 @@ body[data-view="mobile"] .fm { --fi: 5.6vw; padding-left: calc(var(--gut) + var(
 .fm-c .fs-b :is(a, button) { min-height: 44px; font-size: 14px; }
 .fm-n { margin: 0 calc(-1 * var(--fi, 0px)); }
 @media (max-width: 359px) { .fm-n span { font-size: 12px; } }
+
+/* 분류 색: 첫 화면 조명(파랑, 모브, 주황)에서만 뽑는다. 성격이 비슷한 분류끼리 같은 계열이다.
+   직접 한 말은 주황, 음악은 파랑, 사람 이야기는 모브, 매체는 무채색 */
+body { --c-works: #FF8A4C; --c-interview: #F5AD86; --c-live: #F0683A; --c-sampling: #4A9BE8; --c-performance: #8DBBF0; --c-studio: #8B9FC4; --c-life: #D19185; --c-style: #DDB0B4; --c-saju: #AD9BCB; --c-offair: #BD8399; --c-show: #D8C3B4; --c-article: #AEB4BF;
+  --tone-life: var(--c-life); --tone-music: var(--c-sampling); --tone-studio: var(--c-studio); --tone-style: var(--c-style); --tone-saju: var(--c-saju); --tone-works: var(--c-works); --tone-source: var(--c-article); }
+body[data-theme="light"] { --c-works: #B8430A; --c-interview: #96531F; --c-live: #C23A12; --c-sampling: #0158B9; --c-performance: #2E6BA8; --c-studio: #4A5F8A; --c-life: #97503F; --c-style: #8E4F5B; --c-saju: #66518F; --c-offair: #87415C; --c-show: #6E5A4C; --c-article: #56606D;
+  --tone-life: var(--c-life); --tone-music: var(--c-sampling); --tone-studio: var(--c-studio); --tone-style: var(--c-style); --tone-saju: var(--c-saju); --tone-works: var(--c-works); --tone-source: var(--c-article); }
+.card[data-cat="works"] { --tone: var(--c-works); --tint: color-mix(in srgb, var(--c-works) 13%, transparent); }
+.card[data-cat="interview"] { --tone: var(--c-interview); --tint: color-mix(in srgb, var(--c-interview) 13%, transparent); }
+.card[data-cat="live"] { --tone: var(--c-live); --tint: color-mix(in srgb, var(--c-live) 13%, transparent); }
+.card[data-cat="sampling"] { --tone: var(--c-sampling); --tint: color-mix(in srgb, var(--c-sampling) 13%, transparent); }
+.card[data-cat="performance"] { --tone: var(--c-performance); --tint: color-mix(in srgb, var(--c-performance) 13%, transparent); }
+.card[data-cat="studio"] { --tone: var(--c-studio); --tint: color-mix(in srgb, var(--c-studio) 13%, transparent); }
+.card[data-cat="life"] { --tone: var(--c-life); --tint: color-mix(in srgb, var(--c-life) 13%, transparent); }
+.card[data-cat="style"] { --tone: var(--c-style); --tint: color-mix(in srgb, var(--c-style) 13%, transparent); }
+.card[data-cat="saju"] { --tone: var(--c-saju); --tint: color-mix(in srgb, var(--c-saju) 13%, transparent); }
+.card[data-cat="offair"] { --tone: var(--c-offair); --tint: color-mix(in srgb, var(--c-offair) 13%, transparent); }
+.card[data-cat="show"] { --tone: var(--c-show); --tint: color-mix(in srgb, var(--c-show) 13%, transparent); }
+.card[data-cat="article"] { --tone: var(--c-article); --tint: color-mix(in srgb, var(--c-article) 13%, transparent); }
+.lib-cat[data-cat="인터뷰"] { color: var(--c-interview); border-color: currentColor; }
+.lib-cat[data-cat="라방"] { color: var(--c-live); border-color: currentColor; }
+.lib-cat[data-cat="예능·콘텐츠"] { color: var(--c-show); border-color: currentColor; }
+/* 가사 창 해석 분류: 고를 때와 등록된 뒤가 같은 색 */
+body :is(.la-cat, .la-chip).c-punch { color: var(--c-works); }
+body :is(.la-cat, .la-chip).c-sample { color: var(--c-sampling); }
+body :is(.la-cat, .la-chip).c-homage { color: var(--c-life); }
+body :is(.la-cat, .la-chip).c-guess { color: var(--c-saju); }
+body :is(.la-cat, .la-chip).c-behind { color: var(--c-article); }
