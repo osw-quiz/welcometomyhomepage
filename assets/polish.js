@@ -45,29 +45,3 @@
   new MutationObserver(function () { setTimeout(lay); }).observe(document.body, { attributes: true, attributeFilter: ['data-view'] });
   if (document.fonts) document.fonts.ready.then(lay);
 })();
-
-/* DISCOGRAPHY 장면: 스크롤을 부드럽게 뒤따라가며 크기가 줄어든다 */
-(function () {
-  if (!document.documentElement.classList.contains('mo')) return;
-  var sec = document.getElementById('discography'), head = sec && sec.querySelector('.sec-head'), box = head && head.querySelector('.sec-title'), t = box && box.querySelector('.t-en'); if (!t) return;
-  var hold = document.createElement('div'); hold.className = 'z-box'; box.parentNode.insertBefore(hold, box); hold.appendChild(box);
-  var T, stick, big, cur = null, mid, last = 0, raf = 0, w = 0, h = 0;
-  function lay() {
-    w = innerWidth; h = innerHeight; var mob = document.body.dataset.view === 'mobile', bar = document.querySelector('.bar').offsetHeight, H = box.offsetHeight;
-    T = Math.round(h * .85); big = mob ? 3.1 : 2.5; stick = Math.round(bar + (h - bar * (mob ? 2 : 1) - H) / 2);
-    sec.classList.add('z-run'); sec.style.setProperty('--zt', T + 'px'); sec.style.setProperty('--zr', T + H + 'px'); sec.style.setProperty('--zs', stick + 'px'); draw();
-  }
-  function soft(x) { x = Math.max(0, Math.min(1, x)); return x * x * x * (x * (6 * x - 15) + 10); }
-  function draw(now) {
-    raf = 0; var s = Math.max(-.8, Math.min(1.3, (stick - hold.getBoundingClientRect().top) / T)), dt = Math.min(50, now - last || 16); last = now;
-    if (cur === null || !now || s <= -.8 || s >= 1.3) { cur = mid = s; } else { var f = 1 - Math.exp(-dt / 85); mid += (s - mid) * f; cur += (mid - cur) * f; }
-    if (Math.abs(s - cur) + Math.abs(s - mid) < .0006) { cur = mid = s; last = 0; } else raf = requestAnimationFrame(draw);
-    var m = 1 - soft((cur + .1) / 1.06);
-    t.style.opacity = soft((cur + .42) / .5).toFixed(3);
-    t.style.transform = m > 0 ? 'scale(' + Math.pow(big, m).toFixed(4) + ')' : '';
-  }
-  addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(draw); }, { passive: true });
-  addEventListener('resize', function () { if (innerWidth !== w || Math.abs(innerHeight - h) >= 130) lay(); }); lay();
-  new MutationObserver(function () { setTimeout(lay); }).observe(document.body, { attributes: true, attributeFilter: ['data-view'] });
-  if (document.fonts) document.fonts.ready.then(lay);
-})();

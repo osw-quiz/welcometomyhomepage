@@ -45,7 +45,7 @@ body[data-view="pc"] .tlc-row { padding: 17px 0; }
 body[data-view="mobile"] .tlc-row { padding: 13px 0; }
 
 /* 디스코그래피: 제목이 화면 폭을 다 쓴다 */
-body #discography .sec-title { font-size: min(12.4vw, 152px); line-height: .9; letter-spacing: -.045em; }
+body #discography .sec-title { font-size: min(8.4vw, 100px); line-height: .9; letter-spacing: -.045em; }
 body #discography .sec-rule { display: none; }
 body .dg-bar { border-top: 0; }
 body .dg-detail { padding-top: 22px; }
@@ -142,7 +142,7 @@ body[data-view="mobile"] .tl .sec-head { grid-template-areas: "lede lede" "title
 body[data-view="mobile"] .tl .sec-rule { display: none; }
 body[data-view="mobile"] .tl-toggle { padding: 0 14px; font-size: 13.5px; }
 body .tl-collapsed { border-bottom: 0; }
-body[data-view="mobile"] #discography .sec-title { font-size: min(12.8vw, 104px); }
+body[data-view="mobile"] #discography .sec-title { font-size: min(10.6vw, 84px); }
 body[data-view="mobile"] #discography .sec-sub, body[data-view="mobile"] #submit .sec-sub { grid-column: 1 / -1; }
 body .sform > .fld, body .sform > .sbtn, body .sform > .smsg { grid-row: auto; grid-column: auto; }
 body .sform > .fld-cat, body .sform > .fld-body, body .sform > .smsg { grid-column: 1 / -1; }
@@ -190,11 +190,3 @@ body[data-view="mobile"] #timeline.q-run { scroll-margin-top: calc(30px - var(--
 .viewsw-btn[aria-pressed="true"]::after { transform: none; }
 .mo .viewsw-btn::after { transition: transform .35s cubic-bezier(.16, 1, .3, 1); }
 body[data-view="mobile"] .viewsw-btn::after { bottom: 10px; }
-
-/* DISCOGRAPHY 장면: 화면을 넘치게 크게 떠올랐다가, 물러나듯 작아지며 제자리에 앉는다 */
-.z-run { overflow-x: clip; }
-#discography.z-run { scroll-margin-top: calc(var(--bar) + 12px - var(--zt)); }
-body[data-view="mobile"] #discography.z-run { scroll-margin-top: calc(24px - var(--zt)); }
-.z-box { grid-area: title; height: var(--zr); min-width: 0; }
-#discography.z-run .sec-title { position: sticky; top: var(--zs); pointer-events: none; }
-.z-run .sec-title .t-en { display: inline-block; }
