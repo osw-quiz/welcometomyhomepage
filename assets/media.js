@@ -6,7 +6,7 @@
 window.MEDIA = {
   /* 1991 — 출생 */
   'B01': { items: [
-    { kind: 'photo', kick: 'PORTRAIT · 1991', img: 'assets/justhis-profile.jpg',
+    { kind: 'photo', kick: 'PORTRAIT · 1991', img: 'assets/justhis-profile.webp',
       alt: '저스디스 프로필 — 코발트블루와 오렌지 조명 아래 정면을 바라보는 상반신',
       title: '서울 노원구 상계동 출생 — 본명 허승',
       cap: '서울 노원구 상계동 출생 — 본명 허승', src: '프로필 사진', href: 'https://namu.wiki/w/JUSTHIS' },
