@@ -640,6 +640,8 @@
     }
     var floatWrap = document.getElementById('ar-float-wrap');
     if (floatWrap) floatWrap.hidden = sliced.length <= getArchivePage();
+    var arLess = document.getElementById('ar-less');
+    if (arLess) arLess.hidden = sliced.length <= getArchivePage();
     var empty = document.getElementById('empty');
     if (empty) empty.hidden = list.length !== 0;
 
@@ -774,7 +776,7 @@
       if (moreN) moreN.innerHTML = '<b>' + shown.length + '</b> / ' + matched.length + '건 표시';
       if (moreBtn) {
         moreBtn.hidden = matched.length <= baseN;
-        moreBtn.textContent = srcState.all ? (baseN + '건만 보기') : ('모두 보기 (' + matched.length + '건)');
+        moreBtn.textContent = srcState.all ? '접기 ↑' : ('모두 보기 (' + matched.length + '건)');
       }
     }
   }
@@ -902,6 +904,8 @@
       state.limit = 9999; render();
     });
     var floatFold = document.getElementById('ar-float-fold');
+    var arLess = document.getElementById('ar-less');
+    if (arLess && floatFold) arLess.addEventListener('click', function () { floatFold.click(); });
     if (floatFold) floatFold.addEventListener('click', function () {
       state.limit = getArchivePage();
       render();
@@ -2094,7 +2098,7 @@
   wire();
 
   /* 자동 버전 체크 — 새 버전 배포 시 스크롤 위치 유지하며 자동 새로고침 */
-  var SITE_VER = '294';
+  var SITE_VER = '295';
   (function restoreScrollAfterReload() {
     try {
       var savedY = sessionStorage.getItem('wthp_scroll_y');

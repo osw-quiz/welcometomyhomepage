@@ -27,6 +27,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var REL = D.releases;
+  var DGX = window.DGX;   /* 새 보기 방식(RING 등)과 새 조명: views.js */
   var N = REL.length;
   var FEAT = window.FEATURING || [];
   var REDUCE = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -75,7 +76,7 @@
      SHELF 로 열고, 저장값도 SHELF 로 고쳐 다음 방문부터 그대로 열리게 한다 */
   try {
     var saved = localStorage.getItem('ja_dg_mode');
-    state.mode = (saved === 'grid' || saved === 'feat') ? saved : 'shelf';
+    state.mode = (saved === 'grid' || saved === 'feat' || DGX.has(saved)) ? saved : 'shelf';
   } catch (e) {}
 
   var dgw = 200;
@@ -119,7 +120,7 @@
   /* v257p (#23057) — 피처링 정렬: 오래된 순(기본) · 최신 순 · 가나다순.
      탭 목록과 가사 모달이 같은 상태를 보고, 둘 중 어디서 눌러도 함께 따른다.
      FEAT 자체는 발매일 오름차순이므로 `최신 순`은 뒤집기만 하면 된다. */
-  var featSort = 'asc';
+  var featSort = 'asc', featYear = '';
   var FEAT_SORTS = [['asc', '오래된 순'], ['desc', '최신 순'], ['az', '가나다순']];
   function featIdx() {
     var idx = FEAT.map(function (f, i) { return i; });
@@ -143,7 +144,7 @@
   }
   function featPaintList() {
     var gin = document.getElementById('dg-feat-in');
-    if (gin && FEAT.length) gin.innerHTML = featIdx().map(function (i) { return featRow(FEAT[i], i); }).join('');
+    if (gin && FEAT.length) gin.innerHTML = featIdx().filter(function (i) { return !featYear || String(FEAT[i].year) === featYear; }).map(function (i) { return featRow(FEAT[i], i); }).join('');
     document.querySelectorAll('[data-feat-sort]').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-feat-sort') === featSort));
     });
@@ -190,13 +191,19 @@
       moreBtn.hidden = featOpen || left <= 0;
       moreBtn.setAttribute('aria-expanded', String(!!featOpen));
       moreBtn.setAttribute('aria-controls', 'dg-feat-in');
-      moreBtn.innerHTML = '나머지 ' + left + '곡 더 보기 <span aria-hidden="true">+' + left + '</span>';
+      moreBtn.innerHTML = isMobileView() ? '전체 ' + FEAT.length + '곡 보기 <span aria-hidden="true">↓</span>' : '나머지 ' + left + '곡 더 보기 <span aria-hidden="true">+' + left + '</span>';
     }
     var fl = document.getElementById('dg-feat-fl');
     if (fl) fl.hidden = !featOpen;
     var bf = document.getElementById('dg-feat-fold2');
     if (bf) bf.hidden = !featOpen;
+    if (featYear) {          /* 스카이라인에서 고른 해만 */
+      box.setAttribute('data-collapsed', 'false');
+      if (nEl) nEl.innerHTML = '<b>' + featYear + '</b>년 ' + FEAT.filter(function (f) { return String(f.year) === featYear; }).length + '곡';
+      if (moreBtn) moreBtn.hidden = true; if (fl) fl.hidden = true; if (bf) bf.hidden = true;
+    }
   }
+  function setFeatYear(y) { featYear = y; featOpen = false; featPaintList(); applyFeatChrome(); kick(); }
   function setFeatOpen(open, scrollBack) {
     featOpen = !!open;
     applyFeatChrome();
@@ -322,9 +329,7 @@
       REL.map(function (r, i) {
         return '<div class="dg-gcell dg-item" data-i="' + i + '" role="button" tabindex="0" aria-label="' +
           esc(r.title + ', ' + r.year) + '"><span class="dg-gcell-art"><img src="' + r.cover +
-          '" alt="' + esc(r.title + ' — ' + r.artist) + '" loading="lazy" decoding="async" style="transition-delay:' + (i * 26) + 'ms"><span class="dg-gform">' +
-          esc(TYPE[r.kind] || r.kind) + '</span></span><span class="dg-gcell-meta"><span>' + r.year + '</span><span>' +
-          esc(FORM[r.form]) + '</span></span><span class="dg-gcell-t">' + esc(r.title) + '</span></div>';
+          '" alt="' + esc(r.title + ' — ' + r.artist) + '" loading="lazy" decoding="async" style="transition-delay:' + (i * 26) + 'ms"></span><span class="dg-gcell-t">' + esc(r.title) + '</span><span class="dg-gcell-a">' + esc(r.artist) + '</span><span class="dg-gcell-m"><b>' + esc(TYPE[r.kind] || r.kind) + '</b> ' + r.year + (r.form === 'digital' ? '' : ' · ' + esc(FORM[r.form])) + '</span></div>';
       }).join('') +
       '</div></div>' +
 
@@ -349,6 +354,7 @@
         '</div>' +
       '</div></div>' +
 
+      DGX.html() +
       '<div class="dg-tip" id="dg-tip" role="status">CLICK FOR TRACKS<em>누르면 수록곡</em></div>';
 
     var wrap = stage.parentNode;
@@ -779,6 +785,8 @@
       });
     }
     if (changed) placeLightSoon();
+    DGX.focus(i);
+    if (DGX.has(state.mode)) updateJumps();
   }
 
   /* v293 — 길이를 모르는 트랙(실물 CD·LP에만 실린 트랙 등)은 합산에서 빼고, 빠진 수를 밝힌다 */
@@ -892,7 +900,7 @@
      설명이 뜬다. v232 부터 PC 도 같은 시트를 쓴다 — 화면 바닥에 빈 틈 없이 붙고
      본문 폭에 맞춰 가운데 선다. SHELF·FEATURING 에서는 뜨지 않는다.
      스크롤해서 격자 끝을 지나거나 디스코그래피 영역을 벗어나면 스스로 닫힌다. */
-  function sheetOpenAllowed() { return state.mode === 'grid'; }
+  function sheetOpenAllowed() { return state.mode === 'grid' || state.mode === 'stack'; }
 
   /* 하단 바(.mbar) 실제 높이를 재서 CSS 로 넘긴다 — 시트 아랫변을 바 위에 틈 0 으로 */
   function measureSheetBar() {
@@ -927,7 +935,7 @@
     if (detailInView()) { closeSheet(); return; }
     var line = sheetBarTop();
     var sh = msheet.getBoundingClientRect();
-    var g = views.grid.getBoundingClientRect();
+    var g = (state.mode === 'stack' ? document.getElementById('dg-stack') : views.grid).getBoundingClientRect();
     var sec = dgSec ? dgSec.getBoundingClientRect() : null;
     if (g.bottom <= sh.top + 1 || g.top >= line - 1 || (sec && sec.bottom <= line + 1)) closeSheet();
   }
@@ -1020,12 +1028,12 @@
 
   function setMode(m, instant) {
     /* v148 — 모드는 SHELF · GRID · FEATURING 세 가지. 모르는 값은 SHELF 로 모인다 */
-    if (m !== 'grid' && m !== 'feat') m = 'shelf';
+    if (m !== 'grid' && m !== 'feat' && !DGX.has(m)) m = 'shelf';
     if (m === state.mode && !instant) return;
     state.mode = m;
     stage.dataset.mode = m;
     if (dgSec) dgSec.setAttribute('data-dgmode', m);
-    if (m !== 'grid' && state.sheetOpen) closeSheet();
+    if (state.sheetOpen) closeSheet();
     if (m !== 'shelf') { endDrag(); state.drag = null; }
     try { localStorage.setItem('ja_dg_mode', m); } catch (e) {}
     $$('.dg-mode', document).forEach(function (b) {
@@ -1034,6 +1042,7 @@
     [['shelf', views.shelf], ['grid', views.grid], ['feat', views.feat]].forEach(function (p) {
       if (p[1]) p[1].classList.toggle('is-on', p[0] === m);
     });
+    DGX.mode(m);
     hideTip();
     if (m === 'shelf') {
       shelf.pos = state.focus;
@@ -1137,8 +1146,8 @@
   var jumpFirstEl = null, jumpLastEl = null, navJumpFirstEl = null, navJumpLastEl = null, jumpKey = '';
   function updateJumps() {
     if (!jumpFirstEl || !jumpLastEl) return;
-    var at = shelfAlbum();
-    var shelfOn = state.mode === 'shelf';
+    var shelfOn = state.mode === 'shelf' || state.mode === 'ring' || state.mode === 'drift';
+    var at = state.mode === 'shelf' ? shelfAlbum() : state.focus;
     var key = at + ':' + (shelfOn ? 's' : state.mode);
     if (key === jumpKey) return;
     jumpKey = key;
@@ -1188,7 +1197,7 @@
       }
     }
     /* SHELF 가 아닐 때(GRID·FEATURING)는 예전처럼 두 버튼이 숨어 줄도 사라진다 */
-    navBarEl.hidden = !(mob && state.mode === 'shelf');
+    navBarEl.hidden = !(mob && (state.mode === 'shelf' || state.mode === 'ring' || state.mode === 'drift'));
   }
 
   /* ── 루프 ────────────────────────────────────────────── */
@@ -1616,6 +1625,7 @@
       title: f.title, artist: f.artist,
       sub: f.artist + ' · ' + f.album + ' · ' + featDate(f),
       date: f.date || f.year,
+      cover: f.cover, id: f.id,
       tracks: [{ title: f.title, dur: '', yt: f.url, _ly: featLyKey(f) || '' }]
     };
   }
@@ -1655,6 +1665,7 @@
   function lyTrackHTML(t, i) {
     var s = t._ly ? LY[t._ly] : null;
     var lines = (s && s.lines && s.lines.length) ? s.lines : null;
+    var part = '';
     var isHint = !!t._ly && t._ly === LYHINT;
     var out = '<section class="ly-trk" id="ly-trk-' + i + '">' +
       '<header class="ly-trkh">' +
@@ -1673,11 +1684,12 @@
       out += '<div class="ly-tx' + (isHint ? ' has-hint' : '') + '" data-key="' + esc(t._ly || '') + '">' +
         (isHint ? '<p class="ly-hint"><span class="ly-hint-pc">가사 줄을 클릭·드래그해 해석 보기·작성</span>' +
           '<span class="ly-hint-mb">가사 줄을 탭해 해석 보기·작성</span></p>' : '') +
-        lines.map(function (ln, j) {
+        lines.map(function (ln, j) {   /* 후렴 · 인트로/아웃트로 · 벌스를 톤으로 가른다 */
           /* v257p (#22901) — `[Verse 1]`·`[Hook]` 같은 구간 머리와 빈 줄을 구분해
              단락이 한눈에 갈라져 보이게 한다(줄 번호는 그대로 둔다). */
           var sec = /^\s*\[[^\]]+\]\s*$/.test(ln || '');
-          return '<span class="ly-l' + (sec ? ' is-sec' : '') + (ln ? '' : ' is-gap') + '" data-l="' + (j + 1) + '">' + esc(ln || '\u200b') + '</span>';
+          if (sec) part = /chorus|hook|refrain|후렴|훅/i.test(ln) ? ' is-hk' : (/intro|outro|interlude|skit|sample|인트로|아웃트로/i.test(ln) ? ' is-io' : '');
+          return '<span class="ly-l' + (sec ? ' is-sec' : part) + (ln ? '' : ' is-gap') + '" data-l="' + (j + 1) + '">' + esc(ln || '\u200b') + '</span>';
         }).join('') + '</div>';
     } else {
       out += '<p class="ly-none"><em>가사 없음</em><span>' +
@@ -1693,6 +1705,8 @@
     var box = document.getElementById('ly-scroll'), nav = document.getElementById('ly-nav');
     var tt = document.getElementById('ly-tt'), sub = document.getElementById('ly-sub'), ix = document.getElementById('ly-ix');
     lyBar(relIdx);
+    var sh = box && box.closest('.ly-sheet');
+    if (sh) { sh.style.setProperty('--tone', (r.pal && r.pal.d) || '#8A7F74'); DGX.cover(r, sh); }
     if (tt) tt.textContent = r.title;
     if (ix) ix.textContent = relIdx >= 0
       ? '02 / DISCOGRAPHY · ' + String(relIdx + 1).padStart(2, '0') + ' / ' + N
@@ -2788,6 +2802,7 @@
       }, { rootMargin: '10% 0px' }).observe(stage);
     } else { state.visible = true; }
 
+    DGX.init({ stage: stage, state: state, setFocus: setFocus, tracks: toggleTracks, sheet: openSheet, sheetOff: closeSheet, year: setFeatYear });
     setMode(state.mode, true);
     setFocus(state.focus, false);
     setIdle(true);

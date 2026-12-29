@@ -28,10 +28,11 @@
 <link rel="preload" href="fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/SpaceGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/SpaceMono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/styles.css?v=294">
-<link rel="stylesheet" href="assets/discography.css?v=294">
-<link rel="stylesheet" href="assets/v243.css?v=294">
-<link rel="stylesheet" href="assets/revision.css?v=294">
+<link rel="stylesheet" href="assets/styles.css?v=295">
+<link rel="stylesheet" href="assets/discography.css?v=295">
+<link rel="stylesheet" href="assets/v243.css?v=295">
+<link rel="stylesheet" href="assets/revision.css?v=295">
+<link rel="stylesheet" href="assets/views.css?v=295">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("mo")</script>
 </head>
 <body data-view="pc" data-theme="dark">
@@ -219,8 +220,11 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
       <div class="dg-bar">
         <div class="dg-modes" id="dg-modes" role="group" aria-label="보기 모드">
           <button class="dg-mode" type="button" data-dg-mode="shelf" aria-pressed="false"><i>01</i><span>SHELF</span></button>
-          <button class="dg-mode" type="button" data-dg-mode="grid" aria-pressed="false"><i>02</i><span>GRID</span></button>
-          <button class="dg-mode" type="button" data-dg-mode="feat" aria-pressed="false"><i>03</i><span>FEATURING</span></button>
+          <button class="dg-mode" type="button" data-dg-mode="ring" aria-pressed="false"><i>02</i><span>RING</span></button>
+          <button class="dg-mode" type="button" data-dg-mode="stack" aria-pressed="false"><i>03</i><span>STACK</span></button>
+          <button class="dg-mode" type="button" data-dg-mode="drift" aria-pressed="false"><i>04</i><span>DRIFT</span></button>
+          <button class="dg-mode" type="button" data-dg-mode="grid" aria-pressed="false"><i>05</i><span>GRID</span></button>
+          <button class="dg-mode" type="button" data-dg-mode="feat" aria-pressed="false"><i>06</i><span>FEATURING</span></button>
         </div>
         <div class="dg-nav">
           <button class="dg-arrow" id="dg-prev" type="button" aria-label="이전 음반">←</button>
@@ -284,6 +288,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
         <div class="more-btns">
           <button class="more-more" id="more-btn" type="button">더 보기 <span aria-hidden="true">+5</span></button>
           <button class="more-all" id="more-all" type="button">전체 767건 펼치기</button>
+          <button class="more-all" id="ar-less" type="button" hidden>접기 ↑</button>
         </div>
       </div>
 
@@ -511,6 +516,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
       </button>
     </div>
     <header class="ly-head">
+      <img class="ly-cov" id="ly-cov" alt="" hidden>
       <div class="ly-headtx">
         <p class="ly-ix"><b>LYRICS</b><span id="ly-ix">02 / DISCOGRAPHY</span></p>
         <h2 class="ly-tt" id="ly-tt">—</h2>
@@ -545,12 +551,13 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
   </div>
 </div>
 
-<script src="assets/data.js?v=294"></script>
-<script src="assets/media.js?v=294"></script>
-<script src="assets/discography-data.js?v=294"></script>
-<script src="assets/featuring-data.js?v=294"></script>
-<script src="assets/discography.js?v=294"></script>
-<script src="assets/app.js?v=294"></script>
-<script src="assets/motion.js?v=294"></script>
+<script src="assets/data.js?v=295"></script>
+<script src="assets/media.js?v=295"></script>
+<script src="assets/discography-data.js?v=295"></script>
+<script src="assets/featuring-data.js?v=295"></script>
+<script src="assets/views.js?v=295"></script>
+<script src="assets/discography.js?v=295"></script>
+<script src="assets/app.js?v=295"></script>
+<script src="assets/motion.js?v=295"></script>
 </body>
 </html>

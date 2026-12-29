@@ -718,7 +718,7 @@ body.dg-feat-on .dg-detail, body.dg-feat-on .dg-tracks, body.dg-feat-on .dg-tip 
    시트는 화면 바닥에서 위로 자라고, 내용이 길면 시트 안에서만 스크롤된다.
    SHELF·FEATURING 에서는 display:none 이라 기존 화면을 건드리지 않는다. */
 .dg-mfloat { display: none; }
-#discography[data-dgmode="grid"] .dg-mfloat {
+#discography:is([data-dgmode="grid"], [data-dgmode="stack"]) .dg-mfloat {
   display: flex;
   position: fixed;
   left: 0; right: 0; bottom: 0;
@@ -731,11 +731,11 @@ body.dg-feat-on .dg-detail, body.dg-feat-on .dg-tracks, body.dg-feat-on .dg-tip 
   visibility: hidden;
   transition: opacity .26s ease, visibility .26s ease;
 }
-body[data-view="mobile"] #discography[data-dgmode="grid"] .dg-mfloat {
+body[data-view="mobile"] #discography:is([data-dgmode="grid"], [data-dgmode="stack"]) .dg-mfloat {
   bottom: var(--dg-bar-h, 44.8px);
 }
-#discography[data-dgmode="grid"] .dg-mfloat[hidden] { display: none; }
-#discography[data-dgmode="grid"] .dg-mfloat.is-open { opacity: 1; visibility: visible; }
+#discography:is([data-dgmode="grid"], [data-dgmode="stack"]) .dg-mfloat[hidden] { display: none; }
+#discography:is([data-dgmode="grid"], [data-dgmode="stack"]) .dg-mfloat.is-open { opacity: 1; visibility: visible; }
 .dg-msheet {
   position: relative;
   width: 100%;
@@ -755,7 +755,7 @@ body[data-view="mobile"] #discography[data-dgmode="grid"] .dg-mfloat {
   transform: translateY(10px);
   transition: transform .26s cubic-bezier(.22, 1, .36, 1);
 }
-#discography[data-dgmode="grid"] .dg-mfloat.is-open .dg-msheet { transform: none; }
+#discography:is([data-dgmode="grid"], [data-dgmode="stack"]) .dg-mfloat.is-open .dg-msheet { transform: none; }
 body[data-theme="light"] .dg-msheet { box-shadow: 0 -10px 26px rgba(0, 0, 0, .14); }
 .dg-ms-head {
   display: grid;
@@ -1405,7 +1405,7 @@ body[data-view="mobile"] .dg-l-air { inset: -20%; }
   .dg-mode::after, .dg-gcell, .dg-gcell-art img, .dg-navjump { transition-duration: .01ms !important; }
   .dg-tip, .dg-tip i { animation: none !important; }
   .dg-mfloat, .dg-msheet { transition: none !important; }
-  #discography[data-dgmode="grid"] .dg-mfloat.is-open .dg-msheet { transform: none; }
+  #discography:is([data-dgmode="grid"], [data-dgmode="stack"]) .dg-mfloat.is-open .dg-msheet { transform: none; }
 }
 
 /* 모바일 하단 바 — 음반 항목이 늘어 5칸 */

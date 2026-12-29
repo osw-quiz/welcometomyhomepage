@@ -52,3 +52,24 @@
     v.ready.then(function () { document.documentElement.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + R + 'px at ' + x + 'px ' + y + 'px)'] }, { duration: 520, easing: 'cubic-bezier(.4, 0, .2, 1)', pseudoElement: '::view-transition-new(root)' }); }).catch(function () {});
   }, true);
 })();
+
+/* 아카이브 분류: 기록이 많은 순으로 몇 개만 보이고 나머지는 펼친다 */
+(function () {
+  var host = document.getElementById('tabs'); if (!host) return;
+  var tabs = [].slice.call(host.querySelectorAll('.tab')), more = document.createElement('button'), open = false;
+  function n(b) { return parseInt((b.querySelector('.cnt') || b).textContent.replace(/\D/g, ''), 10) || 0; }
+  tabs.sort(function (a, b) { return n(b) - n(a); }).forEach(function (b) { host.appendChild(b); });
+  more.id = 'cat-more'; more.type = 'button'; host.appendChild(more);
+  function set() {
+    var max = document.body.dataset.view === 'mobile' ? 3 : 7, hid = 0;
+    var on = tabs.filter(function (b) { return b.getAttribute('aria-selected') === 'true'; })[0], late = tabs.indexOf(on) >= max;
+    tabs.forEach(function (b, i) { var x = i >= (late ? max - 1 : max) && b !== on; b.classList.toggle('is-x', x); if (x) hid++; });
+    host.classList.toggle('open', open);
+    more.textContent = open ? '접기 ↑' : '더 보기 +' + hid; more.setAttribute('aria-expanded', String(open));
+  }
+  more.onclick = function () { open = !open; set(); };
+  host.addEventListener('click', function (e) { if (e.target.closest('.tab') && open) { open = false; setTimeout(set); } });
+  new MutationObserver(set).observe(host, { subtree: true, attributes: true, attributeFilter: ['aria-selected'] });
+  new MutationObserver(set).observe(document.body, { attributes: true, attributeFilter: ['data-view'] });
+  set();
+})();
