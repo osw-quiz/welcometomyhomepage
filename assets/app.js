@@ -2101,7 +2101,7 @@
   wire();
 
   /* 자동 버전 체크 — 새 버전 배포 시 스크롤 위치 유지하며 자동 새로고침 */
-  var SITE_VER = '315';
+  var SITE_VER = '316';
   (function restoreScrollAfterReload() {
     try {
       var savedY = sessionStorage.getItem('wthp_scroll_y');
@@ -2879,12 +2879,13 @@
       if (T) { clearInterval(t); renderChips(); }
     }, 200);
   }
-  /* load 이벤트가 늦어져도(광고·분석 요청이 끝나지 않는 경우) 색인은 먼저 받는다 */
-  function start() { idle(boot); }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () { setTimeout(start, 700); });
-  } else {
-    setTimeout(start, 700);
-  }
-  window.addEventListener('load', function () { if (!T && !L) start(); });
+  /* 색인(약 1.4MB)은 첫 화면과 다투지 않게, 라이브러리가 가까워지거나 검색을 시작할 때 받는다 */
+  var began = false;
+  function start() { if (!began) { began = true; idle(boot); } }
+  if ('IntersectionObserver' in window) {
+    var near = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) { near.disconnect(); start(); }
+    }, { rootMargin: '2000px 0px' });
+    near.observe(qEl);
+  } else setTimeout(start, 700);
 })();

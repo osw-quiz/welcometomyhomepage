@@ -1917,14 +1917,18 @@
     }
     /* v255p — 해석 패널·줄 클릭 (한 번만 건다) */
     if (!el._laBound) { el._laBound = true; laInitPanel(); laBindLines(); }
-    /* 유휴 시간에 색인을 미리 받아 둔다 — 라이브러리와 같은 주소라 캐시를 함께 쓴다 */
-    setTimeout(function () {
+    /* 음반 구역이 가까워지면 색인을 미리 받아 둔다 — 라이브러리와 같은 주소라 캐시를 함께 쓴다 */
+    var lyPre = function () {
       lyLoad().then(function (L) {
         if (!L) return;
         if (state.open) renderTracks();
         if (state.sheetOpen) renderSheet();
       });
-    }, 1600);
+    };
+    if ('IntersectionObserver' in window) {
+      var lyNear = new IntersectionObserver(function (es) { if (es.some(function (x) { return x.isIntersecting; })) { lyNear.disconnect(); lyPre(); } }, { rootMargin: '700px 0px' });
+      lyNear.observe(document.getElementById('discography'));
+    } else setTimeout(lyPre, 1500);
   }
 
   /* ──────────────────────────────────────────────────────────────
