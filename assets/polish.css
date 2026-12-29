@@ -437,3 +437,6 @@ body[data-view="mobile"] .hero-foot { grid-template-columns: minmax(0, 1fr); }
   body[data-view="pc"] .m-word { font-size: clamp(56px, 8vw, 88px); }
   body[data-view="pc"] .m-tag { font-size: 20px; }
 }
+/* 글꼴을 바꾸며 작아 보이던 라벨을 원래 크기감으로 */
+body[data-view="pc"] :is(.kicker, .k-fa, .visits, .visits-lb, .viewsw-btn, .th-tx, .brand-sp, .spec li > span, .m-tx, .dg-navjump em, .dg-d-ix span, .dg-d-spec dt, .foot-dl dt, .foot-end, .foot-end span, .foot-end a, .src-d, .src-t em) { font-size: 13.5px; }
+body[data-view="mobile"] :is(.m-tx, .spec li > span, .viewsw-btn, .dg-d-ix span, .dg-d-spec dt, .foot-dl dt, .foot-end span, .src-d, .src-t em, .cnt) { font-size: 13px; }

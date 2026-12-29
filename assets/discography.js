@@ -824,7 +824,7 @@
         '<div class="dg-d-acts">' +
           '<button class="dg-ghost dg-lybtn" type="button" id="dg-ly">가사 전체보기</button>' +
           '<button class="dg-cta" type="button" id="dg-open">트랙 ' + r.tracks.length + '곡 보기</button>' +
-          '<button class="dg-ghost" type="button" id="dg-prev2">← 이전</button>' +
+          '<button class="dg-ghost" type="button" id="dg-prev2">이전</button>' +
           '<button class="dg-ghost" type="button" id="dg-next2">다음</button>' +
         '</div>' +
       '</div>';
