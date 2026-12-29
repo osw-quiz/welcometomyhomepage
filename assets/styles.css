@@ -3002,13 +3002,24 @@ body[data-theme="light"] .bd-stamp.st-done { color: #E55A0A; border-color: #FF6B
   content: ''; position: absolute; inset: 2px; border: 1px solid currentColor; opacity: .3; pointer-events: none;
 }
 
+/* v294 — 운영자 답글이 원글에 달린 대댓글처럼 보이게: 원글 대비 들여쓰기 + 왼쪽 가이드 선(오렌지 2px)
+   + 옅은 배경 틴트 + 머리 앞 └ 꺾쇠(CSS로 그린 ㄴ자). 모서리 0px·그림자 없음. */
 .bd-reply {
   grid-column: 1 / -1;
-  display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 8px 24px;
-  align-items: start; margin-top: 8px; padding-top: 16px;
-  border-top: 1px dashed var(--hair-2);
+  display: block;
+  margin: 10px 0 2px 64px;
+  padding: 13px 20px 15px 18px;
+  border-left: 2px solid var(--accent);
+  background: rgba(255, 255, 255, .035);
+  border-radius: 0;
 }
-.bd-reply-hd { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding-top: 2px; }
+body[data-theme="light"] .bd-reply { background: rgba(0, 0, 0, .028); }
+.bd-reply-hd { display: flex; align-items: center; gap: 8px; padding: 0; }
+.bd-reply-arr {
+  display: inline-block; flex: none; width: 9px; height: 9px;
+  border-left: 1.5px solid var(--accent-ink); border-bottom: 1.5px solid var(--accent-ink);
+  transform: translateY(-2px);
+}
 .bd-reply-tag {
   display: inline-block; font-family: var(--mono); font-weight: 700; font-size: 12px; letter-spacing: 0.088em;
   color: #050505; background: var(--accent); padding: 4px 7px 3px; line-height: 1.2; white-space: nowrap;
@@ -3016,7 +3027,7 @@ body[data-theme="light"] .bd-stamp.st-done { color: #E55A0A; border-color: #FF6B
 body[data-theme="light"] .bd-reply-tag { color: #FFFFFF; }
 .bd-reply-d { font-family: var(--mono); font-weight: 300; font-size: 12px; letter-spacing: 0.05em; color: var(--dim); }
 .bd-reply-tx {
-  margin: 0; font-size: 15.5px; line-height: 1.8; color: var(--ink); letter-spacing: -.008em;
+  margin: 7px 0 0; font-size: 15.5px; line-height: 1.8; color: var(--ink); letter-spacing: -.008em;
   white-space: pre-line; word-break: keep-all; overflow-wrap: anywhere;
 }
 
@@ -3122,9 +3133,9 @@ body[data-theme="light"] .op-modal { background: rgba(5, 5, 5, .38); }
 .op-msg:empty { display: none; }
 
 body[data-view="mobile"] .bd-side { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; margin-top: 2px; }
-body[data-view="mobile"] .bd-reply { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-top: 12px; }
-body[data-view="mobile"] .bd-reply-hd { flex-direction: row; align-items: center; gap: 8px; }
-body[data-view="mobile"] .bd-reply-tx { font-size: 15px; line-height: 1.8; }
+body[data-view="mobile"] .bd-reply { margin: 8px 0 2px 26px; padding: 12px 14px 13px 14px; }
+body[data-view="mobile"] .bd-reply-hd { gap: 7px; }
+body[data-view="mobile"] .bd-reply-tx { margin-top: 6px; font-size: 15px; line-height: 1.8; }
 body[data-view="mobile"] .bd-op { padding: 10px 10px 12px; gap: 9px; }
 body[data-view="mobile"] .bd-op-row { gap: 8px; }
 body[data-view="mobile"] .bd-op-lb { flex-basis: 100%; }

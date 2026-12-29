@@ -1210,7 +1210,7 @@
       var replyHtml = '';
       if (s.admin_reply) {
         replyHtml = '<div class="bd-reply">' +
-          '<div class="bd-reply-hd"><span class="bd-reply-tag">운영자</span>' +
+          '<div class="bd-reply-hd"><span class="bd-reply-arr" aria-hidden="true"></span><span class="bd-reply-tag">운영자</span>' +
           '<span class="bd-reply-d">' + esc(fmtSubDate(s.replied_at || s.created_at)) + '</span></div>' +
           '<p class="bd-reply-tx">' + esc(s.admin_reply) + '</p>' +
           '</div>';
@@ -2094,7 +2094,7 @@
   wire();
 
   /* 자동 버전 체크 — 새 버전 배포 시 스크롤 위치 유지하며 자동 새로고침 */
-  var SITE_VER = '293';
+  var SITE_VER = '294';
   (function restoreScrollAfterReload() {
     try {
       var savedY = sessionStorage.getItem('wthp_scroll_y');
