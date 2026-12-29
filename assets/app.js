@@ -545,7 +545,7 @@
           '<button class="card-mob-btn" type="button" aria-expanded="false">' +
             thumbMini +
             '<span class="card-mob-info">' +
-              '<span class="card-mob-meta"><span class="c-n">[' + it.n + ']</span><span class="c-cat">' + (it.catKo || it.catEn || '') + '</span>' + (it.ev ? '<span class="c-ev">' + it.ev + '</span>' : '') + '</span>' +
+              '<span class="card-mob-meta"><span class="c-cat">' + (it.catKo || it.catEn || '') + '</span>' + (it.ev ? '<span class="c-ev">' + it.ev + '</span>' : '') + '</span>' +
               '<span class="card-mob-tt">' + esc(it.title) + '</span>' +
             '</span>' +
             '<span class="tl-plus card-mob-plus" aria-hidden="true"><i></i><i></i></span>' +
@@ -635,7 +635,7 @@
       }
       if (moreAll) {
         moreAll.hidden = left <= 0;
-        moreAll.textContent = '전체 ' + list.length + '건 펼치기';
+        moreAll.textContent = '전체 펼치기';
       }
     }
     var floatWrap = document.getElementById('ar-float-wrap');
@@ -776,7 +776,7 @@
       if (moreN) moreN.innerHTML = '<b>' + shown.length + '</b> / ' + matched.length + '건 표시';
       if (moreBtn) {
         moreBtn.hidden = matched.length <= baseN;
-        moreBtn.textContent = srcState.all ? '접기 ↑' : ('모두 보기 (' + matched.length + '건)');
+        moreBtn.textContent = srcState.all ? '접기 ↑' : ('모두 보기');
       }
     }
   }

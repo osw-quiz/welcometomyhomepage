@@ -33,6 +33,7 @@
 <link rel="stylesheet" href="assets/v243.css?v=298">
 <link rel="stylesheet" href="assets/revision.css?v=298">
 <link rel="stylesheet" href="assets/views.css?v=298">
+<link rel="stylesheet" href="assets/polish.css?v=298">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("mo")</script>
 </head>
 <body data-view="pc" data-theme="dark">
@@ -110,7 +111,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
     <div class="wrap">
       <div class="hero-top">
         <p class="kicker">
-          <span class="k-duo" aria-hidden="true"><i></i><i></i></span>저스디스 발언·인터뷰 아카이브<span class="k-fa"><span class="k-sep">/</span>FAN ARCHIVE</span><span class="k-sep">/</span><span id="k-count">767</span>건
+          <span class="k-duo" aria-hidden="true"><i></i><i></i></span>저스디스 발언·인터뷰 아카이브<span class="k-fa"><span class="k-sep">/</span>FAN ARCHIVE</span>
         </p>
         <a class="upd-link" id="upd-link" href="updates/">업데이트<b id="upd-d"></b></a>
         <p class="visits">TODAY <b id="v-today">…</b><i aria-hidden="true">·</i>TOTAL <b id="v-total">…</b><span class="visits-lb">VISITORS</span></p>
@@ -129,12 +130,11 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 
       <div class="hero-foot">
         <div class="hero-profile-col">
-          <p class="portrait-hint" id="portrait-hint" aria-hidden="true">사진을 눌러보세요!</p>
           <figure class="hero-portrait" id="hero-portrait" role="button" tabindex="0" aria-pressed="false" aria-label="스튜디오 조명 배경 켜기/끄기">
             <span class="portrait-aura portrait-aura-blue" aria-hidden="true"></span>
             <span class="portrait-aura portrait-aura-orange" aria-hidden="true"></span>
             <img src="assets/justhis-profile.jpg" alt="저스디스 프로필 — 코발트블루와 오렌지 조명 아래 정면을 바라보는 상반신" width="1200" height="800" decoding="async">
-            <span class="portrait-light-tag"><i></i>STAGE LIGHTS</span>
+            <span class="portrait-light-tag" aria-hidden="true"><i></i><span class="lt-off">조명 켜기</span><span class="lt-on">조명 끄기</span></span>
           </figure>
           <ul class="spec" aria-label="아카이브 개요">
             <li><span>Company</span><b>ALL CAPS</b></li>
@@ -150,7 +150,6 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
   <section class="tl" id="timeline" aria-labelledby="tl-h">
     <div class="wrap">
       <div class="sec-head">
-        <p class="sec-no"><span class="sec-idx">01</span></p>
         <h2 class="sec-title" id="tl-h"><span class="t-en">TIMELINE</span><i class="sec-rule" aria-hidden="true"></i></h2>
         <p class="sec-sub">생애와 음악 활동의 연대기.</p>
         <p class="tl-lede">“<b>니가 처음 저스디스를 듣는 사람이라면.</b>”<span class="tl-lede-song">— Motherfucker —</span></p>
@@ -213,7 +212,6 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
   <section class="dg" id="discography" aria-labelledby="dg-h">
     <div class="wrap">
       <div class="sec-head">
-        <p class="sec-no"><span class="sec-idx">02</span></p>
         <h2 class="sec-title" id="dg-h"><span class="t-en">DISCOGRAPHY</span><i class="sec-rule" aria-hidden="true"></i></h2>
         <p class="sec-sub">발매작과 수록곡 목록.</p>
       </div>
@@ -254,7 +252,6 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
   <section class="ar" id="archive" aria-labelledby="ar-h">
     <div class="wrap">
       <div class="sec-head">
-        <p class="sec-no"><span class="sec-idx">03</span></p>
         <h2 class="sec-title" id="ar-h"><span class="t-en">ARCHIVE</span><i class="sec-rule" aria-hidden="true"></i></h2>
         <p class="sec-sub">인터뷰·발언·공연 기록 검색.</p>
       </div>
@@ -263,7 +260,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
         <div class="tabs" id="tabs" role="tablist" aria-label="카테고리"></div>
         <div class="tools">
           <label class="search">
-            <span class="s-ico" aria-hidden="true">⌕</span>
+            <span class="s-ico" aria-hidden="true"></span>
             <input id="q" type="search" autocomplete="off" data-ph-pc="검색 — LIT, 2MH41K, 샘플링, 인디고, VIVID" data-ph-mb="검색 — LIT, 2MH41K, 샘플링, 팔로알토" placeholder="검색 — LIT, 2MH41K, 샘플링, 팔로알토">
           </label>
         </div>
@@ -288,16 +285,10 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
         <p class="more-n" id="more-n">—</p>
         <div class="more-btns">
           <button class="more-more" id="more-btn" type="button">더 보기 <span aria-hidden="true">+5</span></button>
-          <button class="more-all" id="more-all" type="button">전체 767건 펼치기</button>
+          <button class="more-all" id="more-all" type="button">전체 펼치기</button>
           <button class="more-all" id="ar-less" type="button" hidden>접기 ↑</button>
         </div>
       </div>
-
-      <ul class="ar-spec" aria-label="아카이브 수록 규모">
-        <li><span>RECORDS</span><b class="num" id="m-count">767</b></li>
-        <li><span>SOURCES</span><b class="num" id="m-src">163</b></li>
-        <li><span>CATEGORIES</span><b class="num" id="m-cats">12</b></li>
-      </ul>
     </div>
   </section>
 
@@ -305,7 +296,6 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
   <section class="lib" id="library" aria-labelledby="lib-h">
     <div class="wrap">
       <div class="sec-head">
-        <p class="sec-no"><span class="sec-idx">04</span></p>
         <h2 class="sec-title" id="lib-h"><span class="t-en">LIBRARY</span><i class="sec-rule" aria-hidden="true"></i></h2>
         <p class="sec-sub">당신이 저스디스에 대해 찾는 모든 것.</p>
       </div>
@@ -319,7 +309,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 
       <div class="lib-bar">
         <label class="search lib-search">
-          <span class="s-ico" aria-hidden="true">⌕</span>
+          <span class="s-ico" aria-hidden="true"></span>
           <input id="lib-q" type="search" autocomplete="off" enterkeyhint="search" data-ph-pc="예: LIT, 팔로알토, 쇼미더머니" data-ph-mb="예: LIT, 팔로알토, 쇼미더머니" placeholder="예: LIT, 팔로알토, 쇼미더머니">
         </label>
         <div class="sort lib-sort" id="lib-sort" role="group" aria-label="라이브러리 정렬">
@@ -356,7 +346,6 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
   <section class="bd" id="submit" aria-labelledby="bd-h">
     <div class="wrap">
       <div class="sec-head">
-        <p class="sec-no"><span class="sec-idx">05</span></p>
         <p class="sec-meta"><span class="op-tools"><button class="op-toggle" id="op-toggle" type="button" aria-haspopup="dialog" aria-expanded="false" aria-pressed="false">운영자</button><button class="op-logout" id="op-logout" type="button" hidden>로그아웃</button></span></p>
         <h2 class="sec-title" id="bd-h"><span class="t-en">SUBMISSIONS</span><i class="sec-rule" aria-hidden="true"></i></h2>
         <p class="sec-sub">자료 제보 및 오류 수정.</p>
@@ -365,13 +354,12 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
       <div class="submit-in bd-submit">
         <div class="submit-top" aria-hidden="true"><i></i><i></i></div>
         <div class="submit-hd">
-          <p class="submit-en"><span class="se-ix">05</span>SUBMIT A RECORD</p>
           <h3 id="submit-h">제보하기</h3>
           <p class="submit-note">빠진 라방·인터뷰 구간이나 잘못 적힌 내용, 사이트 오류(버그·재생/링크 오류·오탈자)도 알려 주세요. 출처와 타임코드를 함께 적어 주시면 확인 후 반영합니다.</p>
         </div>
         <form class="sform" id="sform" novalidate>
           <label class="fld fld-cat">
-            <span class="fld-lb"><i aria-hidden="true">01</i>제보 종류</span>
+            <span class="fld-lb">제보 종류</span>
             <select id="f-cat" autocomplete="off">
               <option value="아카이브 제보" selected>아카이브 제보 — 빠진 라방·인터뷰</option>
               <option value="오류 제보">오류 제보 — 사이트 버그·재생/링크 오류·오탈자</option>
@@ -379,19 +367,19 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
             </select>
           </label>
           <label class="fld fld-url">
-            <span class="fld-lb"><i aria-hidden="true">02</i>출처 링크</span>
+            <span class="fld-lb">출처 링크</span>
             <input id="f-url" type="url" inputmode="url" autocomplete="off" placeholder="https://youtube.com/watch?v=…">
           </label>
           <label class="fld fld-ts">
-            <span class="fld-lb"><i aria-hidden="true">03</i>타임코드</span>
+            <span class="fld-lb">타임코드</span>
             <input id="f-ts" type="text" inputmode="numeric" autocomplete="off" placeholder="34:25">
           </label>
           <label class="fld fld-body">
-            <span class="fld-lb"><i aria-hidden="true">04</i>내용 <em aria-hidden="true">*</em></span>
+            <span class="fld-lb">내용 <em aria-hidden="true">*</em></span>
             <textarea id="f-body" rows="1" autocomplete="off" placeholder="어떤 발언이 어디에 있는지, 들은 그대로 적어 주세요"></textarea>
           </label>
           <label class="fld fld-nick">
-            <span class="fld-lb"><i aria-hidden="true">05</i>닉네임</span>
+            <span class="fld-lb">닉네임</span>
             <input id="f-nick" type="text" maxlength="20" autocomplete="off" placeholder="익명 (비우면 익명)">
           </label>
           <button class="sbtn" type="submit"><span class="sbtn-duo" aria-hidden="true"><i></i><i></i></span>제보하기 <span aria-hidden="true">→</span></button>
@@ -414,7 +402,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
           <p class="op-modal-note">제보에 도장을 찍고 답글을 달려면 운영자 PIN을 입력해 주세요.</p>
           <form id="op-form" novalidate>
             <label class="fld">
-              <span class="fld-lb"><i aria-hidden="true">01</i>관리자 PIN</span>
+              <span class="fld-lb">관리자 PIN</span>
               <input id="op-pin" type="password" autocomplete="current-password" placeholder="PIN">
             </label>
             <div class="op-modal-btns">
@@ -432,13 +420,12 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
   <section class="src" id="sources" aria-labelledby="src-h">
     <div class="wrap">
       <div class="sec-head">
-        <p class="sec-no"><span class="sec-idx">06</span></p>
         <h2 class="sec-title" id="src-h"><span class="t-en">SOURCES</span><i class="sec-rule" aria-hidden="true"></i></h2>
         <p class="sec-sub">기록의 원문 및 출처.</p>
       </div>
       <div class="src-tools">
         <label class="search src-search">
-          <span class="s-ico" aria-hidden="true">⌕</span>
+          <span class="s-ico" aria-hidden="true"></span>
           <input id="src-q" type="search" autocomplete="off" placeholder="검색 — 채널, 제목, 분류, 날짜">
         </label>
         <div class="sort src-sort" id="src-sort" role="group" aria-label="원문 정렬">
@@ -467,10 +454,8 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
     <div class="foot-cols">
       <p class="foot-note">라이브·인터뷰·팟캐스트 공개 출처를 정리한 팬 아카이브입니다. 원 출처 링크를 함께 표기하며, 수정·삭제 요청은 제보로 받습니다.</p>
       <dl class="foot-dl">
-        <div><dt>VERIFIED</dt><dd>2026.12.14</dd></div>
-        <div><dt>RECORDS</dt><dd><span id="f-count">767</span>건 · 출처 <span id="f-src">163</span></dd></div>
-        <div><dt>DESIGN</dt><dd>light / dark</dd></div>
-        <div><dt>MADE BY</dt><dd>osw</dd></div>
+        <div><dt>UPDATED</dt><dd id="f-upd">2026.12.29</dd></div>
+        <div><dt>MADE BY</dt><dd><button type="button" id="f-op">osw</button></dd></div>
       </dl>
       <nav class="foot-nav" aria-label="바깥 링크">
         <a href="https://osw-quiz.github.io/justhis-lyrics-quiz/" target="_blank" rel="noopener noreferrer">저스디스 가사 퀴즈 <span aria-hidden="true">↗</span></a>
@@ -563,5 +548,6 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <script src="assets/motion.js?v=298"></script>
 <script src="updates/updates-data.js?v=298"></script>
 <script src="assets/upd-link.js?v=298"></script>
+<script src="assets/polish.js?v=298"></script>
 </body>
 </html>

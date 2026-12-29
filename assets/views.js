@@ -47,10 +47,10 @@
 
   /* ── RING: 카드가 원의 중심을 향해 서 있는 고리 ── */
   var ring = V.ring = (function () {
-    var el, w, deck, thumb, year, reps, M, step, R, tilt, p = 0, goal = 0, v = 0, wind = 0, auto = false, raf = 0, last = 0, seen = false, drag, shown = -1, open = false;
+    var el, w, deck, thumb, year, reps, M, step, R, tilt, p = 0, goal = 0, v = 0, wind = 0, face = 0, near = [], auto = false, raf = 0, last = 0, seen = false, drag, shown = -1, open = false;
     function html() {
       return '<div class="dg-view rg" id="dg-ring"><div class="rg-w"><div class="rg-r"></div></div>' +
-        '<button class="rg-t" type="button"><span></span><em style="font-style:normal"></em></button>' +
+        '<button class="rg-t" type="button" tabindex="-1"><span></span><em style="font-style:normal"></em></button>' +
         '<div class="rg-s"><button type="button" data-a="0" aria-pressed="true">Scroll</button><button type="button" data-a="1" aria-pressed="false">Animate</button></div>' +
         '<div class="rg-y" aria-hidden="true">' + '<b></b>'.repeat(4) + '</div></div>';
     }
@@ -73,7 +73,7 @@
         if (!drag || e.pointerId !== drag.id) return;
         var d = drag; drag = null; el.classList.remove('is-drag');
         if (d.on) { if (e.timeStamp - d.t > 90) v = 0; goal = Math.round(p + v * 14); v = 0; }
-        else if (e.type === 'pointerup' && Math.abs(e.clientY - d.y0) < 8 && d.c) { var k = +d.c.dataset.k; goal = k + M * Math.round((p - k) / M); }
+        else if (e.type === 'pointerup' && Math.abs(e.clientY - d.y0) < 8 && d.c) { var k = +d.c.dataset.k; if (mod(k) === mod(Math.round(p)) && Math.abs(goal - p) < .4) api.tracks(!api.state.open); goal = k + M * Math.round((p - k) / M); }
         go();
       }
       addEventListener('pointerup', up); addEventListener('pointercancel', up);
@@ -84,7 +84,7 @@
       new ResizeObserver(function () { if (open) size(); }).observe(api.stage);
     }
     var hotC;
-    function hot(c) { if (hotC === c) return; if (hotC) hotC.classList.remove('at'); hotC = c; if (c) c.classList.add('at'); }
+    function hot(c) { if (hotC === c) return; if (hotC) hotC.classList.remove('at'); hotC = c; if (c) c.classList.add('at'); el.classList.toggle('peek', !!c && +c.dataset.k % N !== mod(Math.round(p))); }
     function mark() { el.querySelectorAll('.rg-s button').forEach(function (b) { b.setAttribute('aria-pressed', String((b.dataset.a === '1') === auto)); }); }
     var wide = 0;
     function size() {
@@ -94,14 +94,25 @@
       if (M !== N * reps) {
         M = N * reps; step = 360 / M; var h = '';
         for (var k = 0; k < M; k++) h += '<div class="rg-c" data-k="' + k + '" style="--a:' + (k * step) + 'deg"><i class="cv' + k % N + '"></i><i class="cv' + k % N + '"></i><b class="cs' + k % N + '"></b><b class="cs' + k % N + '"></b></div>';
-        deck.innerHTML = h;
+        deck.innerHTML = h; near = [];
       }
       el.style.setProperty('--rr', R + 'px'); el.style.setProperty('--sc', m ? 1 / 1.6 : 1 / 1.4); el.style.setProperty('--cs', s * (m ? 1.6 : 1.4) + 'px'); el.style.setProperty('--th', (m ? .8 * 1.6 : 1.2 * 1.4) + 'px'); el.style.setProperty('--rp', R * 1.75 + 'px');
-      var cy = m ? 150 + R * .4 : 142 + R * .3; el.style.setProperty('--cy', cy + 'px');
-      api.stage.style.setProperty('--rh', Math.round(cy + R * (m ? 1.2 : .95) + (m ? 96 : 34)) + 'px');
+      var cy = m ? 92 + R * .4 : 108 + R * .3; el.style.setProperty('--cy', cy + 'px');
+      api.stage.style.setProperty('--rh', Math.round(cy + R * (m ? 1.2 : .95) + (m ? 96 : 62)) + 'px');
       draw();
     }
-    function draw() { w.style.transform = 'rotateX(' + -tilt + 'deg) rotateY(' + (-90 - (p + wind) * step) + 'deg)'; }
+    /* 정면에 온 앨범은 앞으로 돌아서고, 양옆은 그만큼 비켜선다 */
+    function smooth(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
+    function draw() {
+      var f = p + wind, c = Math.round(f), was = near, i, n = mob() ? 1.5 : 1.62, sc = mob() ? 1 / 1.6 : 1 / 1.4; near = [];
+      w.style.transform = 'rotateX(' + -tilt + 'deg) rotateY(' + (-90 - f * step) + 'deg)';
+      if (face > .002) for (i = c - 13; i <= c + 13; i++) {
+        var u = i - f, a = Math.abs(u), k = ((i % M) + M) % M, t = face * smooth(1 - a), s = face * (u < 0 ? -1 : 1) * 14 * Math.min(1, a) * (1 - smooth((a - 1) / 12));
+        near.push(k);
+        deck.children[k].style.transform = 'rotateY(' + (k * step + s).toFixed(2) + 'deg) translateX(' + (R * (1 + .06 * t)).toFixed(1) + 'px) rotateY(' + (90 * t).toFixed(2) + 'deg) rotateX(' + (tilt * t).toFixed(2) + 'deg) scale(' + (sc * (1 + (n - 1) * t)).toFixed(4) + ')';
+      }
+      was.forEach(function (k) { if (near.indexOf(k) < 0) deck.children[k].style.transform = ''; });
+    }
     function paint(i) {
       if (i === shown) return; shown = i; var r = REL[i], s = thumb.firstChild;
       var n = document.createElement('i'); n.className = 'cv' + i; s.appendChild(n); while (s.childNodes.length > 2) s.firstChild.remove();
@@ -115,6 +126,8 @@
       if (auto && !drag) { p += .011 * dt; goal = p; busy = true; }
       else if (!drag) { var d = goal - p; if (Math.abs(d) > .002) { p += d * (1 - Math.pow(MO ? .9 : 0, dt)); busy = true; } else p = goal; }
       if (Math.abs(wind) > .01) { wind *= Math.pow(.94, dt); busy = true; } else wind = 0;
+      var to = el.classList.contains('ok') && Math.abs(wind) < 1 && Math.abs(goal - p) < 5 ? 1 : 0;
+      if (Math.abs(to - face) > .004) { face += (to - face) * (1 - Math.pow(MO ? .89 : 0, dt)); busy = true; } else face = to;
       draw();
       var i = mod(Math.round(p));
       if (!hotC) paint(i);
@@ -125,7 +138,7 @@
       html: html, init: init,
       show: function () {
         open = true; covers(); p = goal = api.state.focus; wide = 0; size(); shown = -1; paint(mod(p));
-        el.classList.remove('in', 'ok'); el.offsetWidth; el.classList.add('in'); setTimeout(function () { el.classList.add('ok'); }, 1500);
+        el.classList.remove('in', 'ok'); el.offsetWidth; el.classList.add('in'); setTimeout(function () { el.classList.add('ok'); go(); }, MO ? 1500 : 0); face = 0;
         if (MO) wind = -7; draw(); seen = true; go();
       },
       hide: function () { open = false; drag = null; auto = false; mark(); },
