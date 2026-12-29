@@ -313,7 +313,7 @@
           esc(r.title + ', ' + r.year) + '"><div class="dg-pop">' +
           /* v177 — 모바일 라이트에서만 보이는 거울 반사판. 앨범과 같은 3D 평면에
              뒤집혀 깔리고, CSS가 블러·페이드를 건다(다른 모드는 display:none) */
-          '<div class="dg-mirror" aria-hidden="true"><img src="' + r.cover + '" alt="" loading="lazy" decoding="async"></div>' +
+          '<div class="dg-mirror" aria-hidden="true"><img src="' + r.cover + '" alt="" loading="lazy" decoding="async"><img src="' + r.cover + '" alt="" loading="lazy" decoding="async"></div>' +
           objHTML(r) + '</div></div>';
       }).join('') +
       '</div>' +
@@ -526,6 +526,7 @@
         반사 페이드 0 지점도 CSS 에서 61%→68%(약 15px 위)로 당겨, 잘린 칼선 없이
         밑선 바로 위에서 스러지게 했다 (픽셀 확인). */
     if (MOB && document.body.getAttribute('data-theme') === 'light') pad = 86;
+    if (!MOB && document.body.getAttribute('data-theme') === 'light') pad = 96;   /* PC 라이트 바닥 반사가 잘리지 않게 */
     /* v206 — PC 라이트 거울 반사를 철회하며 v200 의 반사용 여유(카드 높이 × 0.19)도 함께 걷어냈다.
        PC 라이트 셸프는 v199 이전처럼 바닥 그림자용 기본 여유(pad 72)를 쓴다. */
     var H = stage.clientHeight;

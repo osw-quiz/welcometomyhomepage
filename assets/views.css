@@ -214,6 +214,15 @@ body[data-theme="light"] .dg-shelf .dg-pop::after {
 }
 body[data-theme="light"] .dg-shelf .is-front .dg-pop::after { background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(24, 25, 32, .34), rgba(24, 25, 32, .17) 38%, rgba(24, 25, 32, .05) 70%, transparent); transform: translate3d(0, calc(var(--dgl) * .1), -8px); }
 body[data-theme="light"] .dg-shelf .dg-item.is-front .dg-front { box-shadow: 0 calc(10px * var(--k, 1)) calc(28px * var(--k, 1)) rgba(24, 25, 32, .13); }
-/* 폰 반사: 보이는 만큼(한 변의 34%)만 잘라 깔아 무대 끝에 걸리지 않게 한다 */
-body[data-view="mobile"][data-theme="light"] .dg-mirror { top: 100%; height: calc(var(--dgl) * .34); margin-top: 0; overflow: hidden; transform: translate3d(0, calc(var(--dgl) * .07), -12px) scaleY(-1); opacity: calc(.58 * var(--mop, 1)); -webkit-mask-image: linear-gradient(to bottom, transparent, rgba(0,0,0,.14) 28%, rgba(0,0,0,.42) 60%, rgba(0,0,0,.72) 82%, rgba(0,0,0,.5) 92%, transparent); mask-image: linear-gradient(to bottom, transparent, rgba(0,0,0,.14) 28%, rgba(0,0,0,.42) 60%, rgba(0,0,0,.72) 82%, rgba(0,0,0,.5) 92%, transparent); }
-body[data-view="mobile"][data-theme="light"] .dg-mirror img { position: absolute; left: 0; bottom: 0; height: var(--dgl); }
+/* 라이트 바닥 반사 (PC·폰): 앨범에 가까운 쪽은 또렷하고 멀어질수록 흐려지며 사라진다.
+   커버를 두 겹 깐다. 앞 겹은 또렷하고 짧게, 뒤 겹은 흐리고 길게. 가운데 앨범만 살짝 떠 있어 틈이 있다 */
+body[data-view][data-theme="light"] .dg-shelf .dg-mirror {
+  --gap: .012; display: block; position: absolute; left: 0; top: 100%; width: var(--dgl); height: calc(var(--dgl) * .38); margin: 0; pointer-events: none;
+  transform: translate3d(0, calc(var(--dgl) * var(--gap)), 0) scaleY(-1); transform-origin: 50% 50%;
+  opacity: calc(.62 * var(--mop, 1)); filter: none; -webkit-mask-image: none; mask-image: none; overflow: visible;
+}
+body[data-view][data-theme="light"] .dg-shelf .is-front .dg-mirror { --gap: .055; }
+body[data-view][data-theme="light"] .dg-shelf .dg-mirror img { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; display: block; }
+body[data-view][data-theme="light"] .dg-shelf .dg-mirror img:first-child { filter: blur(5px); -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,.5) 0, rgba(0,0,0,.62) 16%, rgba(0,0,0,.42) 42%, rgba(0,0,0,.16) 70%, rgba(0,0,0,.04) 88%, transparent); mask-image: linear-gradient(to top, rgba(0,0,0,.5) 0, rgba(0,0,0,.62) 16%, rgba(0,0,0,.42) 42%, rgba(0,0,0,.16) 70%, rgba(0,0,0,.04) 88%, transparent); }
+body[data-view][data-theme="light"] .dg-shelf .dg-mirror img:last-child { filter: blur(.8px); -webkit-mask-image: linear-gradient(to top, #000 0, rgba(0,0,0,.8) 12%, rgba(0,0,0,.36) 34%, rgba(0,0,0,.1) 56%, transparent 74%); mask-image: linear-gradient(to top, #000 0, rgba(0,0,0,.8) 12%, rgba(0,0,0,.36) 34%, rgba(0,0,0,.1) 56%, transparent 74%); }
+body[data-theme="light"] .dg-shelf .dg-pop::after { content: none; }
