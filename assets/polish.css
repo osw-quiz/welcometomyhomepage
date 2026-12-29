@@ -194,3 +194,7 @@ body[data-view="mobile"] #timeline.q-run { scroll-margin-top: calc(30px - var(--
 .viewsw-btn[aria-pressed="true"]::after { transform: none; }
 .mo .viewsw-btn::after { transition: transform .35s cubic-bezier(.16, 1, .3, 1); }
 body[data-view="mobile"] .viewsw-btn::after { bottom: 10px; }
+
+/* 타임라인 펼치기: 원래의 주황색. 펼친 뒤 '접기'는 조용한 테두리로 둔다 */
+body .tl-toggle[aria-expanded="false"], body[data-view="mobile"] .tl-toggle[aria-expanded="false"] { background: var(--accent); border-color: var(--accent); color: #0A0A0A; }
+body .tl-toggle[aria-expanded="false"]:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
