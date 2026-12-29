@@ -33,9 +33,14 @@
     var z = (1 + (k - 1) * m) * (.95 + .05 * o), r = 1 + (k - 1) * m - z;
     q.style.opacity = o.toFixed(3);
     q.style.transform = m > 0 || o < 1 ? 'translate3d(' + (dx * m + bw * r / 2).toFixed(2) + 'px,' + (dy * m + bh * r / 2).toFixed(2) + 'px,0) scale(' + z.toFixed(4) + ')' : '';
-    sec.classList.toggle('q-wait', cur < .76);
+    sec.classList.toggle('q-wait', cur < .81);
   }
   addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(draw); }, { passive: true });
+  /* 펼치거나 접을 때 브라우저가 아래 구역을 기준으로 화면을 밀어 내리지 않게 한다 */
+  var hold; sec.addEventListener('click', function () {
+    document.documentElement.style.overflowAnchor = 'none'; clearTimeout(hold);
+    hold = setTimeout(function () { document.documentElement.style.overflowAnchor = ''; }, 1200);
+  }, true);
   addEventListener('resize', size); lay();
   new MutationObserver(function () { setTimeout(lay); }).observe(document.body, { attributes: true, attributeFilter: ['data-view'] });
   if (document.fonts) document.fonts.ready.then(lay);
