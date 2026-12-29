@@ -31,19 +31,19 @@ html { font-synthesis: none; }
   padding-bottom: 14px;
 }
 .c-n {
-  font-family: var(--mono); font-size: 10.5px; font-weight: 400;
-  letter-spacing: .04em; color: var(--dim);
+  font-family: var(--mono); font-size: 12px; font-weight: 400;
+  letter-spacing: 0.04em; color: var(--dim);
 }
 .c-cat {
   margin-left: auto;
   padding: 0; border: 0; background: transparent;
-  font-family: var(--sans); font-size: 11.5px; font-weight: 500;
+  font-family: var(--sans); font-size: 12.5px; font-weight: 500;
   letter-spacing: -.01em; color: var(--tone);
   white-space: nowrap;
 }
 .card:hover .c-cat { background: transparent; filter: none; }
 .c-ev {
-  font-family: var(--sans); font-size: 11px; font-weight: 400;
+  font-family: var(--sans); font-size: 12.5px; font-weight: 400;
   letter-spacing: -.01em; color: var(--dim);
   border: 0; border-left: 1px solid var(--hair-2);
   padding: 0 0 0 10px; margin-left: 0;
@@ -56,7 +56,7 @@ html { font-synthesis: none; }
   align-items: baseline;
 }
 .c-src {
-  font-family: var(--sans); font-size: 11.5px; font-weight: 400;
+  font-family: var(--sans); font-size: 12.5px; font-weight: 400;
   letter-spacing: -.005em; color: var(--dim);
 }
 /* 출처 바로가기 — 테두리·바탕 없이 글자만. 호버에서 밑줄이 생긴다. */
@@ -65,7 +65,7 @@ html { font-synthesis: none; }
   color: var(--ink-2);
 }
 .c-go-tx {
-  font-family: var(--sans); font-size: 11.5px; font-weight: 500;
+  font-family: var(--sans); font-size: 12.5px; font-weight: 500;
   letter-spacing: -.005em;
 }
 .c-go-ar { display: none; }
@@ -79,14 +79,14 @@ html { font-synthesis: none; }
 
 /* 모바일 아코디언 카드 머리도 같은 결로 */
 .card-mob-meta { gap: 10px; align-items: baseline; }
-.card-mob-meta .c-n { font-family: var(--mono); font-size: 10px; color: var(--dim); }
+.card-mob-meta .c-n { font-family: var(--mono); font-size: 12px; color: var(--dim); }
 .card-mob-meta .c-cat {
   margin-left: 0; padding: 0; border: 0; background: transparent;
-  font-family: var(--sans); font-size: 11.5px; font-weight: 500;
+  font-family: var(--sans); font-size: 12.5px; font-weight: 500;
   letter-spacing: -.01em; color: var(--tone);
 }
 .card-mob-meta .c-ev {
-  font-family: var(--sans); font-size: 10.5px; letter-spacing: -.01em;
+  font-family: var(--sans); font-size: 12px; letter-spacing: -.01em;
   border-left: 1px solid var(--hair-2); padding-left: 9px;
 }
 
@@ -98,7 +98,7 @@ html { font-synthesis: none; }
 .sort button {
   padding: 0 0 3px;
   border: 0; border-bottom: 1px solid transparent; background: transparent;
-  font-family: var(--sans); font-size: 12px; font-weight: 400;
+  font-family: var(--sans); font-size: 13px; font-weight: 400;
   letter-spacing: -.005em; color: var(--dim);
   transition: color .16s ease, border-color .16s ease;
 }
@@ -113,7 +113,7 @@ html { font-synthesis: none; }
 .lib-chip {
   padding: 0 0 3px;
   border: 0; border-bottom: 1px solid transparent; background: transparent;
-  font-family: var(--sans); font-size: 12.5px; font-weight: 400;
+  font-family: var(--sans); font-size: 14px; font-weight: 400;
   letter-spacing: -.01em; color: var(--ink-2);
   transition: color .16s ease, border-color .16s ease;
 }
@@ -128,7 +128,7 @@ html { font-synthesis: none; }
 .lib-tabs { gap: 0 24px; border-bottom: 1px solid var(--hair); }
 .lib-tab {
   padding: 10px 0 11px;
-  font-size: 12.5px; letter-spacing: -.01em;
+  font-size: 14px; letter-spacing: -.01em;
   border-bottom: 1px solid transparent;
 }
 .lib-tab + .lib-tab { margin-left: 0; }
@@ -143,13 +143,13 @@ html { font-synthesis: none; }
   padding: 14px 0 7px;
   border: 0; border-bottom: 1px solid transparent;
   background: transparent;
-  font-family: var(--sans); font-size: 12.5px; font-weight: 400;
+  font-family: var(--sans); font-size: 14px; font-weight: 400;
   letter-spacing: -.01em; text-transform: none;
   gap: 7px; color: var(--dim);
   transition: color .16s ease, border-color .16s ease;
 }
 .dg-mode i { display: none; }
-.dg-mode em { font-family: var(--sans); font-size: 12.5px; letter-spacing: -.01em; opacity: 1; }
+.dg-mode em { font-family: var(--sans); font-size: 14px; letter-spacing: -.01em; opacity: 1; }
 .dg-mode::after { display: none; }
 .dg-mode:hover { color: var(--ink); border-bottom-color: var(--hair-2); }
 .dg-mode[aria-pressed="true"] {
@@ -169,19 +169,19 @@ body[data-view="mobile"] .dg-mode:first-child {
   flex: 0 0 auto; justify-content: flex-start;
   padding: 11px 0 8px;
   border: 0; border-bottom: 1px solid transparent;
-  font-size: 11.5px; letter-spacing: -.01em; gap: 6px;
+  font-size: 12.5px; letter-spacing: -.01em; gap: 6px;
 }
-body[data-view="mobile"] .dg-mode em { display: inline; font-size: 11.5px; letter-spacing: -.01em; }
+body[data-view="mobile"] .dg-mode em { display: inline; font-size: 12.5px; letter-spacing: -.01em; }
 body[data-view="mobile"] .dg-mode[aria-pressed="true"] { border-bottom-color: var(--ink); }
 
 /* 더 보기 · 전체 펼치기 */
 .more-more, .more-all {
   border: 0; border-bottom: 1px solid var(--hair-2);
   background: transparent; color: var(--ink-2);
-  padding: 0 0 4px; font-size: 12.5px; font-weight: 500; letter-spacing: -.01em;
+  padding: 0 0 4px; font-size: 14px; font-weight: 500; letter-spacing: -.01em;
 }
 .more-more { gap: 8px; }
-.more-more span { font-family: var(--mono); font-size: 9.5px; opacity: .8; }
+.more-more span { font-family: var(--mono); font-size: 12px; opacity: .8; }
 .more-more:hover, .more-all:hover {
   background: transparent; border-color: transparent;
   border-bottom-color: var(--ink); color: var(--ink);
@@ -199,7 +199,7 @@ body[data-view="pc"] #archive .toolbar .tools .search .s-ico { font-size: 18px; 
 body[data-view="mobile"] #archive .search input,
 body[data-view="mobile"] #archive .toolbar .search input { font-size: 15.5px; padding: 8px 0; }
 body[data-view="mobile"] .lib-search input { font-size: 18px; padding: 9px 0; }
-body[data-view="mobile"] .lib-search input::placeholder { font-size: 13px; }
+body[data-view="mobile"] .lib-search input::placeholder { font-size: 14px; }
 body[data-os="win"] #archive .search input { font-size: 17.5px; }
 body[data-os="win"][data-view="pc"] #archive .toolbar .tools .search input { font-size: 20px; }
 
@@ -210,7 +210,7 @@ body[data-os="win"][data-view="pc"] #archive .toolbar .tools .search input { fon
   margin-left: 10px;
   padding: 0 0 2px;
   border: 0; border-bottom: 1px solid var(--hair-2); background: transparent;
-  font-family: var(--sans); font-size: 10.5px; font-weight: 500; letter-spacing: -.01em;
+  font-family: var(--sans); font-size: 12px; font-weight: 500; letter-spacing: -.01em;
   color: var(--dim); cursor: pointer;
 }
 .bd-op-hint:hover { color: var(--ink); border-bottom-color: var(--ink); }
@@ -240,6 +240,6 @@ body[data-view="pc"] .dg-ms-mid { grid-template-columns: minmax(0, 1fr); }
    크기(42px · 모바일 28px)와 자간(-.025em)은 styles.css 에 있다.
    ──────────────────────────────────────────────────────────────────────── */
 /* v250p — 번호 옆 영어 라벨 자간을 넓혀(index .1em → .32em) 에디토리얼하게. 숫자·슬래시는 그대로 */
-.sec-no { letter-spacing: .32em; }
+.sec-no { letter-spacing: 0.12em; }
 .sec-no .sec-idx, .sec-no .slash { letter-spacing: 0; }
-.sec-meta { letter-spacing: .1em; }
+.sec-meta { letter-spacing: 0.08em; }

@@ -1,0 +1,139 @@
+/* v291: 커진 글자가 넘치지 않게 하는 보정, 휴대폰 간격, 자잘한 모션 */
+.tl-index li .y, .src-d { white-space: nowrap; letter-spacing: 0; }
+body[data-view="pc"] .tabs { gap: 0 11px; }
+body[data-view="mobile"] .src-list li { grid-template-columns: 84px minmax(0, 1fr) 22px; column-gap: 12px; }
+body[data-view="mobile"] :is(.mb-s, .mb-t) { letter-spacing: -.03em; white-space: nowrap; }
+body[data-view="mobile"] .mb-s { font-size: 10.5px; }
+body[data-view="mobile"] .kicker { letter-spacing: -.02em; flex-wrap: nowrap; white-space: nowrap; gap: 6px; }
+body[data-view="mobile"] .result-row { flex-wrap: wrap; }
+body[data-view="mobile"] .result { letter-spacing: 0; }
+body[data-view="mobile"] .result-row .sort { margin-left: auto; }
+body[data-view="mobile"] .viewsw-btn { padding: 0 8px; letter-spacing: 0; }
+@keyframes hintBounceFade { 0%,100% { transform: translateY(0); opacity: .75; } 50% { transform: translateY(-3px); opacity: 1; } }
+body[data-view="mobile"] .mbar .mb-s, body[data-view="mobile"] .mb-s { font-size: 11px !important; letter-spacing: -.07em !important; }
+
+/* ── 휴대폰: 폭과 숨 쉴 자리 ───────────────────────────── */
+body[data-view="mobile"] :is(.wrap, .bar-in, .foot-in) { padding-left: 20px; padding-right: 20px; }
+body[data-view="mobile"] .k-fa { display: none; }
+body[data-view="mobile"] .hero-top { gap: 6px; padding-bottom: 16px; }
+body[data-view="mobile"] .kicker { letter-spacing: 0; font-size: 13px; gap: 7px; }
+body[data-view="mobile"] .mast { margin-top: 26px; }
+body[data-view="mobile"] .hero-portrait { width: 100%; margin-top: 8px; }
+body[data-view="mobile"] .hero-profile-col { gap: 20px; }
+body[data-view="mobile"] .hero-foot { padding-top: 20px; }
+body[data-view="mobile"] .spec li { padding-top: 14px; padding-bottom: 14px; }
+body[data-view="mobile"] .spec b { font-size: 13.5px; letter-spacing: -.02em; }
+body[data-view="mobile"] .spec span { letter-spacing: 0; }
+
+/* 구역 사이 간격을 고르게 */
+body[data-view="mobile"] :is(.tl, .dg, .ar, .lib, #submit, #sources) { padding-bottom: 60px; }
+body[data-view="mobile"] .sec-title { font-size: 31px; }
+body[data-view="mobile"] .sec-sub { font-size: 15px; }
+body[data-view="mobile"] .tl-lede { font-size: 18px; margin-top: 30px; }
+body[data-view="mobile"] .tl-toggle { margin-top: 24px; font-size: 15px; }
+
+/* 시간축 */
+body[data-view="mobile"] .tlc-row { padding: 21px 0; gap: 14px; }
+body[data-view="mobile"] .tlc-l { font-size: 16px; line-height: 1.5; }
+body[data-view="mobile"] .tl-collapsed { margin-top: 32px; }
+
+/* 음반 정보 */
+body[data-view="mobile"] .dg-detail { padding-top: 24px; gap: 24px 0; }
+
+/* 아카이브 */
+body[data-view="mobile"] .toolbar { gap: 20px; }
+body[data-view="mobile"] :is(.tab, .lib-tab) { font-size: 14.5px; }
+body[data-view="mobile"] :is(.tabs, .lib-tabs) { gap: 0 20px; }
+body[data-view="mobile"] :is(#archive .toolbar .search input, .search input, .lib-search input) { font-size: 16px; }
+body[data-view="mobile"] #archive .result-row { padding-top: 8px; }
+body[data-view="mobile"] .card h3 { font-size: 16px; line-height: 1.6; }
+body[data-view="mobile"] .more { margin-top: 28px; }
+body[data-view="mobile"] .ar-spec { margin-top: 32px; }
+
+/* 제보 양식: 상자 안의 상자를 풀어 칸을 넓힌다 */
+body[data-view="mobile"] .sform { padding: 26px 20px 24px; row-gap: 26px; }
+body[data-view="mobile"] .fld :is(input, textarea, select) { font-size: 16px; }
+body[data-view="mobile"] .fld-lb { font-size: 13px; letter-spacing: 0; }
+body[data-view="mobile"] .fld-url, body[data-view="mobile"] .fld-ts { grid-column: 1 / -1; }
+body[data-view="mobile"] .fld-ts { grid-row: 4; }
+body[data-view="mobile"] .fld-body { grid-row: 5; }
+body[data-view="mobile"] .sbtn { grid-row: 6; min-height: 52px; font-size: 15px; }
+
+/* 출처 목록 */
+body[data-view="mobile"] .src-list li { padding: 20px 0; }
+
+/* 바닥글 */
+body[data-view="mobile"] .foot-end { letter-spacing: 0; font-size: 12px; }
+
+/* 하단 메뉴: 칸막이와 보조 글씨를 걷고 이름만 크게 */
+body[data-view="mobile"] .mbar .mbar-btn { border-left: 0; min-height: 54px; padding: 0; display: flex; align-items: center; justify-content: center; color: var(--dim); }
+body[data-view="mobile"] .mbar .mb-s { display: none; }
+body[data-view="mobile"] .mbar .mb-t { font-size: 14px; letter-spacing: -.03em; font-weight: 500; }
+body[data-view="mobile"] .mbar .mbar-btn.on { color: var(--ink); }
+body[data-view="mobile"] .mbar .mbar-btn.on .mb-t { font-weight: 700; }
+.k-fa { display: contents; }
+body[data-view="mobile"] .k-fa { display: none; }
+body[data-view="mobile"] .spec li { padding-left: 12px; padding-right: 0; }
+body[data-view="mobile"] .spec li:first-child { padding-left: 0; }
+body[data-view="mobile"] .spec b.num { letter-spacing: -.08em; white-space: nowrap; }
+@media (max-width: 374px) { body[data-view="mobile"] .spec b { font-size: 12px; } }
+
+/* ── 자잘한 모션 (움직임 줄이기 설정이면 html.mo 가 붙지 않아 모두 꺼진다) ── */
+.bar-link { border-bottom-color: transparent !important; background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 100% / 0 1px; }
+.bar-link:is(:hover, :focus-visible, .on) { background-size: 100% 1px; color: var(--ink); }
+.mb-ind { display: none; }
+body[data-view="mobile"] .mb-ind { display: block; position: absolute; left: 0; top: -1px; width: 20%; height: 2px; opacity: 0; pointer-events: none; }
+.mb-ind::after { content: ''; display: block; width: 44%; height: 100%; margin: 0 auto; background: var(--accent); }
+.mo-sw, .mo-lt { position: absolute; inset: 0; pointer-events: none; opacity: 0; z-index: 3; }
+
+.mo .bar-link { transition: background-size .35s cubic-bezier(.16, 1, .3, 1), color .2s ease; }
+.mo .mb-ind { transition: transform .45s cubic-bezier(.16, 1, .3, 1), opacity .25s ease; }
+.mo .mbar-btn .mb-t { transition: color .2s ease; }
+
+/* 첫 화면: 글자가 올라오고, 선이 그어지고, 파란 조명과 주황 조명이 차례로 켜진다 */
+@keyframes moUp { from { transform: translateY(46%); clip-path: inset(-20% -5% 100% -5%); } to { transform: none; clip-path: inset(-20% -5% -30% -5%); } }
+@keyframes moFade { from { opacity: 0; } }
+@keyframes moLine { from { background-size: 0 1px; } }
+@keyframes moDark { from { opacity: 1; } to { opacity: 0; } }
+.mo .m-word { display: inline-block; animation: moUp .8s cubic-bezier(.16, 1, .3, 1) .1s backwards; }
+.mo .m-tag { animation: moFade .6s ease .65s backwards; }
+.mo .mast { border-bottom-color: transparent !important; background: linear-gradient(var(--ink), var(--ink)) no-repeat 0 100% / 100% 1px border-box; animation: moLine 1s cubic-bezier(.16, 1, .3, 1) .35s backwards; }
+.mo .mo-sw { animation: moDark 1s ease-out .45s backwards; background: linear-gradient(90deg, rgba(5,5,5,.94) 42%, transparent 66%); }
+.mo .mo-sw.o { animation-delay: 1s; background: linear-gradient(270deg, rgba(5,5,5,.94) 34%, transparent 58%); }
+/* PC: 커서를 따라다니는 약한 조명 */
+.mo .mo-lt { background: radial-gradient(circle 230px at var(--mx, 50%) var(--my, 40%), rgba(255,255,255,.55), transparent 72%); mix-blend-mode: soft-light; transition: opacity .4s ease; }
+@media (hover: hover) and (pointer: fine) { .mo .hero-portrait:hover .mo-lt { opacity: 1; } }
+
+/* 선 긋기: 제목 옆 선, 연도와 사건을 잇는 선, 바닥글 두 색 띠 */
+.mo :is(.sec-rule, .tlc-row::before) { transform: scaleX(0); transform-origin: 0 50%; }
+.mo .mo-in .sec-rule, .mo .tlc-row.mo-in::before { transform: none; transition: transform 1s cubic-bezier(.16, 1, .3, 1) .12s; }
+.mo .mast.mo-off { animation: none; background-size: 0 1px; }
+.mo .foot::before { transform: scaleX(0); }
+.mo .foot.mo-in::before { transform: none; transition: transform 1.1s cubic-bezier(.16, 1, .3, 1); }
+
+/* 음반을 넘기면 정보가 살짝 올라온다 */
+@keyframes moSwap { from { opacity: .3; transform: translateY(7px); } }
+.mo .dg-detail > * { animation: moSwap .38s cubic-bezier(.16, 1, .3, 1); }
+
+/* 누르기와 가리키기 */
+.mo :is(.tt-glyph, .aw-more-glyph, .bar-quiz span, .foot-nav a span) { display: inline-block; transition: transform .3s cubic-bezier(.16, 1, .3, 1); }
+.mo :is(.bar-quiz, .foot-nav a):hover span { transform: translate(2px, -2px); }
+.mo :is(.tl-toggle:hover .tt-glyph, .aw-more:hover .aw-more-glyph) { transform: rotate(90deg); }
+.mo :is(.tab, .lib-tab, .dg-mode, .more-more, .more-all, .sbtn, .theme-btn, .mbar-btn):active { scale: .96; }
+.mo .s-ico { display: inline-block; transition: transform .35s cubic-bezier(.16, 1, .3, 1); }
+.mo .search:focus-within .s-ico { transform: rotate(-14deg) scale(1.18); }
+
+/* 라이트·다크: 단추에서부터 번져 나간다 */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+.portrait-light-tag { z-index: 4; }
+/* 아이폰 홈 막대에 하단 메뉴가 가리지 않게 */
+body[data-view="mobile"] .mbar { padding-bottom: env(safe-area-inset-bottom, 0px); }
+/* 휴대폰 가사 창과 검색 결과: 커진 글자가 한 줄에 들어오게 */
+body[data-view="mobile"] .ly-albs { grid-template-columns: auto minmax(0, 1fr) auto !important; gap: 8px; }
+body[data-view="mobile"] .ly-albbtn { font-size: 12px; letter-spacing: -.03em; white-space: nowrap; flex: 0 0 auto; }
+body[data-view="mobile"] .ly-albs .ly-albsel { grid-column: 2; min-width: 0; max-width: 100%; justify-self: stretch; overflow: hidden; }
+body[data-view="mobile"] .ly-albsel select { text-overflow: ellipsis; max-width: 100%; }
+body[data-view="mobile"] .ly-headtx { flex: 1 1 0; min-width: 0; }
+body[data-view="mobile"] .ly-head > .ly-mode { flex: 0 0 auto; font-size: 12px; letter-spacing: 0; white-space: nowrap; }
+body[data-view="mobile"] .ly-sub { letter-spacing: 0; }
+body[data-view="mobile"] .lib-count { letter-spacing: -.03em; word-spacing: -.12em; }
