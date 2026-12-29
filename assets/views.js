@@ -1,4 +1,4 @@
-/* 새 보기 방식(RING · STACK · DRIFT). discography.js 가 정해진 순간마다 불러 쓴다. */
+/* DRIFT 보기 · 피처링 스카이라인 · 음반 조명. discography.js 가 정해진 순간마다 불러 쓴다. */
 (function () {
   var REL = window.DISCO.releases, N = REL.length, api, now = 'shelf';
   var MO = document.documentElement.classList.contains('mo');
@@ -22,9 +22,7 @@
           var t = document.createElement('canvas'); t.width = t.height = 1; t = t.getContext('2d', { willReadFrequently: true });
           t.drawImage(c, 0, 503, 640, 137, 0, 0, 1, 1); var q = t.getImageData(0, 0, 1, 1).data;       /* 옆면 색은 커버 아랫부분에서 */
           css.insertRule('.cs' + i + '{background:rgb(' + q[0] + ',' + q[1] + ',' + q[2] + ');color:' + (.3 * q[0] + .59 * q[1] + .11 * q[2] > 128 ? '#0A0A0A' : '#fff') + '}');
-          var g = c; [140, 48, 18, 60, 180].forEach(function (z) { var n = document.createElement('canvas'), x = n.getContext('2d'); n.width = n.height = z; x.imageSmoothingQuality = 'high'; x.drawImage(g, 0, 0, z, z); g = n; });   /* STACK 에서 초점 밖 앨범에 쓰는 흐린 그림 */
-          css.insertRule('.sk .cv' + i + '::after{background-image:linear-gradient(var(--sv),var(--sv)),url(' + g.toDataURL('image/jpeg', .8) + ')}');
-          c.toBlob(function (b) { b = URL.createObjectURL(b); css.insertRule('.cv' + i + '{background-image:url(' + b + ')}'); css.insertRule('.sk .sk-c.op .cv' + i + '{background-image:url("' + r.cover + '"),url(' + b + ')}'); ok(); }, 'image/jpeg', .92);
+          c.toBlob(function (b) { b = URL.createObjectURL(b); css.insertRule('.cv' + i + '{background-image:url(' + b + ')}'); ok(); }, 'image/jpeg', .92);
         };
         im.src = r.cover;
       });
@@ -44,174 +42,6 @@
     b.onclick = function (e) { e.stopPropagation(); all = !all; set(); if (!all) document.getElementById('dg-modes').scrollIntoView({ behavior: MO ? 'smooth' : 'auto', block: 'center' }); };
     set();
   }
-
-  /* ── RING: 카드가 원의 중심을 향해 서 있는 고리 ── */
-  var ring = V.ring = (function () {
-    var el, w, deck, thumb, year, reps, M, step, R, tilt, p = 0, goal = 0, v = 0, wind = 0, face = 0, near = [], auto = false, raf = 0, last = 0, seen = false, drag, shown = -1, open = false;
-    function html() {
-      return '<div class="dg-view rg" id="dg-ring"><div class="rg-w"><div class="rg-r"></div></div>' +
-        '<button class="rg-t" type="button" tabindex="-1"><span></span><em style="font-style:normal"></em></button>' +
-        '<div class="rg-s"><button type="button" data-a="0" aria-pressed="true">Scroll</button><button type="button" data-a="1" aria-pressed="false">Animate</button></div>' +
-        '<div class="rg-y" aria-hidden="true">' + '<b></b>'.repeat(4) + '</div></div>';
-    }
-    function init() {
-      el = $('#dg-ring'); w = el.querySelector('.rg-w'); deck = w.firstChild; thumb = el.querySelector('.rg-t'); year = el.querySelectorAll('.rg-y b');
-      year.forEach(function (b) { b.textContent = '0\n1\n2\n3\n4\n5\n6\n7\n8\n9'; });
-      thumb.onclick = function () { api.tracks(!api.state.open); };
-      el.querySelector('.rg-s').onclick = function (e) {
-        var b = e.target.closest('button'); if (!b) return;
-        auto = b.dataset.a === '1'; mark(); if (!auto) goal = Math.round(p); go();
-      };
-      el.addEventListener('pointerdown', function (e) { if (e.button || e.target.closest('button')) return; drag = { x: e.clientX, x0: e.clientX, y0: e.clientY, t: e.timeStamp, c: e.target.closest('.rg-c'), id: e.pointerId }; v = 0; });
-      addEventListener('pointermove', function (e) {
-        if (!drag || e.pointerId !== drag.id) return;
-        if (!drag.on) { if (Math.abs(e.clientX - drag.x0) < 6) return; drag.on = true; drag.x = e.clientX; el.classList.add('is-drag'); auto = false; mark(); try { el.setPointerCapture(e.pointerId); } catch (_) {} }
-        var d = -(e.clientX - drag.x) / (R * 1.7) / (step * Math.PI / 180), dt = Math.max(8, e.timeStamp - drag.t);
-        p += d; v = v * .5 + d / dt * 16 * .5; drag.x = e.clientX; drag.t = e.timeStamp; go();
-      });
-      function up(e) {
-        if (!drag || e.pointerId !== drag.id) return;
-        var d = drag; drag = null; el.classList.remove('is-drag');
-        if (d.on) { if (e.timeStamp - d.t > 90) v = 0; goal = Math.round(p + v * 14); v = 0; }
-        else if (e.type === 'pointerup' && Math.abs(e.clientY - d.y0) < 8 && d.c) { var k = +d.c.dataset.k; if (mod(k) === mod(Math.round(p)) && Math.abs(goal - p) < .4) api.tracks(!api.state.open); goal = k + M * Math.round((p - k) / M); }
-        go();
-      }
-      addEventListener('pointerup', up); addEventListener('pointercancel', up);
-      /* 마우스를 올린 카드는 왼쪽 위 그림에 먼저 보인다 */
-      el.addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse' || drag || !(e.movementX || e.movementY)) return; var c = e.target.closest('.rg-c'); hot(c); paint(c ? +c.dataset.k % N : mod(Math.round(p))); });
-      el.addEventListener('pointerleave', function () { hot(null); paint(mod(Math.round(p))); });
-      new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; if (seen) go(); }).observe(el);
-      new ResizeObserver(function () { if (open) size(); }).observe(api.stage);
-    }
-    var hotC;
-    function hot(c) { if (hotC === c) return; if (hotC) hotC.classList.remove('at'); hotC = c; if (c) c.classList.add('at'); el.classList.toggle('peek', !!c && +c.dataset.k % N !== mod(Math.round(p))); }
-    function mark() { el.querySelectorAll('.rg-s button').forEach(function (b) { b.setAttribute('aria-pressed', String((b.dataset.a === '1') === auto)); }); }
-    var wide = 0;
-    function size() {
-      var W = api.stage.clientWidth, m = mob(); if (W === wide || !W) return; wide = W;
-      R = m ? W * .36 : Math.min(W * .25, 330); tilt = m ? 17 : 15; reps = 2;
-      var s = m ? R * .42 : R * .27;
-      if (M !== N * reps) {
-        M = N * reps; step = 360 / M; var h = '';
-        for (var k = 0; k < M; k++) h += '<div class="rg-c" data-k="' + k + '" style="--a:' + (k * step) + 'deg"><i class="cv' + k % N + '"></i><i class="cv' + k % N + '"></i><b class="cs' + k % N + '"></b><b class="cs' + k % N + '"></b></div>';
-        deck.innerHTML = h; near = [];
-      }
-      el.style.setProperty('--rr', R + 'px'); el.style.setProperty('--sc', m ? 1 / 1.6 : 1 / 1.4); el.style.setProperty('--cs', s * (m ? 1.6 : 1.4) + 'px'); el.style.setProperty('--th', (m ? .8 * 1.6 : 1.2 * 1.4) + 'px'); el.style.setProperty('--rp', R * 1.75 + 'px');
-      var cy = m ? 92 + R * .4 : 108 + R * .3; el.style.setProperty('--cy', cy + 'px');
-      api.stage.style.setProperty('--rh', Math.round(cy + R * (m ? 1.2 : .95) + (m ? 96 : 62)) + 'px');
-      draw();
-    }
-    /* 정면에 온 앨범은 앞으로 돌아서고, 양옆은 그만큼 비켜선다 */
-    function smooth(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
-    function draw() {
-      var f = p + wind, c = Math.round(f), was = near, i, n = mob() ? 1.5 : 1.62, sc = mob() ? 1 / 1.6 : 1 / 1.4; near = [];
-      w.style.transform = 'rotateX(' + -tilt + 'deg) rotateY(' + (-90 - f * step) + 'deg)';
-      if (face > .002) for (i = c - 13; i <= c + 13; i++) {
-        var u = i - f, a = Math.abs(u), k = ((i % M) + M) % M, t = face * smooth(1 - a), s = face * (u < 0 ? -1 : 1) * 14 * Math.min(1, a) * (1 - smooth((a - 1) / 12));
-        near.push(k);
-        deck.children[k].style.transform = 'rotateY(' + (k * step + s).toFixed(2) + 'deg) translateX(' + (R * (1 + .06 * t)).toFixed(1) + 'px) rotateY(' + (90 * t).toFixed(2) + 'deg) rotateX(' + (tilt * t).toFixed(2) + 'deg) scale(' + (sc * (1 + (n - 1) * t)).toFixed(4) + ')';
-      }
-      was.forEach(function (k) { if (near.indexOf(k) < 0) deck.children[k].style.transform = ''; });
-    }
-    function paint(i) {
-      if (i === shown) return; shown = i; var r = REL[i], s = thumb.firstChild;
-      var n = document.createElement('i'); n.className = 'cv' + i; s.appendChild(n); while (s.childNodes.length > 2) s.firstChild.remove();
-      thumb.lastChild.textContent = r.title; thumb.setAttribute('aria-label', r.title + ' 트랙 보기');
-      String(r.year).split('').forEach(function (d, j) { year[j].style.setProperty('--dn', d); });
-    }
-    function go() { if (hotC && Math.abs(goal - p) > .4) hot(null); if (!raf && open && seen) { last = 0; raf = requestAnimationFrame(tick); } }
-    function tick(t) {
-      raf = 0; if (!open || !seen || document.hidden) return;
-      var dt = last ? Math.min(3, (t - last) / 16.7) : 1, busy = !!(drag && drag.on); last = t;
-      if (auto && !drag) { p += .011 * dt; goal = p; busy = true; }
-      else if (!drag) { var d = goal - p; if (Math.abs(d) > .002) { p += d * (1 - Math.pow(MO ? .9 : 0, dt)); busy = true; } else p = goal; }
-      if (Math.abs(wind) > .01) { wind *= Math.pow(.94, dt); busy = true; } else wind = 0;
-      var to = el.classList.contains('ok') && Math.abs(wind) < 1 && Math.abs(goal - p) < 5 ? 1 : 0;
-      if (Math.abs(to - face) > .004) { face += (to - face) * (1 - Math.pow(MO ? .89 : 0, dt)); busy = true; } else face = to;
-      draw();
-      var i = mod(Math.round(p));
-      if (!hotC) paint(i);
-      if (i !== api.state.focus && (auto || Math.abs(goal - p) < .4) && !drag) api.setFocus(i, true);
-      if (busy) raf = requestAnimationFrame(tick);
-    }
-    return {
-      html: html, init: init,
-      show: function () {
-        open = true; covers(); p = goal = api.state.focus; wide = 0; size(); shown = -1; paint(mod(p));
-        el.classList.remove('in', 'ok'); el.offsetWidth; el.classList.add('in'); setTimeout(function () { el.classList.add('ok'); go(); }, MO ? 1500 : 0); face = 0;
-        if (MO) wind = -7; draw(); seen = true; go();
-      },
-      hide: function () { open = false; drag = null; auto = false; mark(); },
-      focus: function (i) {
-        if (!open || (auto && mod(Math.round(p)) === i)) return;
-        if (auto) { auto = false; mark(); goal = p; } hot(null);
-        if (mod(Math.round(goal)) !== i) { goal = i + N * Math.floor(Math.round(p) / N); go(); }   /* 1번↔30번도 한 칸이 아니라 발매 순서대로 돌아간다 */
-      }
-    };
-  })();
-
-  /* ── STACK: 눕혀 쌓은 음반. 눈높이 위는 아랫면이, 아래는 윗면이 보인다 ── */
-  V.stack = (function () {
-    var el, box, it, year, open = false, at = -1, gap, w, top0 = 34, mid = -1, raf = 0, native = window.CSS && CSS.supports('animation-timeline: view()');
-    function dim() { it.forEach(function (c, k) { var o = at >= 0 && k !== at; c.classList.toggle('far', o); c.classList.toggle('nb', o && Math.abs(k - at) === 1); }); }
-    function esc(s) { var d = document.createElement('i'); d.textContent = s; return d.innerHTML; }
-    function html() {
-      return '<div class="dg-view sk" id="dg-stack"><div class="sk-v"><div class="sk-y" aria-hidden="true"><div class="rg-y">' + '<b></b>'.repeat(4) + '</div></div><div class="sk-in">' + REL.map(function (r, i) {
-        return '<div class="sk-c" data-k="' + i + '" role="button" tabindex="0" aria-expanded="false" aria-label="' + esc(r.title).replace(/"/g, '&quot;') + ', ' + r.year + '"><div class="sk-m"><i class="sk-t cv' + i + '"></i><i class="sk-u cv' + i + '"></i><span class="sk-s cs' + i + '"><b>' + esc(r.title) + '</b><em>' + esc(r.artist) + '</em></span></div></div>';
-      }).join('') + '</div></div></div>';
-    }
-    function init() {
-      el = $('#dg-stack'); box = el.querySelector('.sk-in'); it = [].slice.call(el.querySelectorAll('.sk-c')); year = el.querySelectorAll('.rg-y b');
-      year.forEach(function (b) { b.textContent = '0\n1\n2\n3\n4\n5\n6\n7\n8\n9'; });
-      box.onclick = function (e) { var c = e.target.closest('.sk-c'); if (c) pick(+c.dataset.k); };
-      box.onkeydown = function (e) { if (e.key !== 'Enter' && e.key !== ' ') return; var c = e.target.closest('.sk-c'); if (c) { e.preventDefault(); e.stopPropagation(); pick(+c.dataset.k); } };
-      addEventListener('scroll', function () { go(); }, { passive: true });
-      new ResizeObserver(function () { if (open) lay(); }).observe(api.stage);
-    }
-    function lay() {
-      var W = api.stage.clientWidth, m = mob(); if (!W) return;
-      w = m ? W * .82 : 430; gap = m ? 68 : 80;
-      el.style.setProperty('--w', w + 'px'); el.style.setProperty('--h', (m ? 17 : 21) + 'px'); el.style.setProperty('--p', w * 1.45 + 'px');
-      it.forEach(function (c, i) { c.style.setProperty('--y', top0 + i * gap + (at >= 0 && i > at ? w * .98 : 0) + 'px'); });
-      var H = top0 + N * gap + (at >= 0 ? w * .98 : 0) + 44 + 'px'; el.style.height = H; el.style.setProperty('--sh', H); go();
-    }
-    /* 고른 뒤 다른 앨범 쪽으로 움직이면 저절로 집어넣는다 */
-    var t0 = 0, base = 0, there = false;
-    addEventListener('scroll', function () {
-      if (!open || at < 0) return; var d = Math.abs(scrollY - base);
-      if (!there) { there = d < 4 || performance.now() - t0 > 1200; if (d < 80 || !there) return; }
-      if (d > 80) pick(at);
-    }, { passive: true });
-    function pick(i) {
-      t0 = performance.now(); there = false;
-      if (at >= 0) { it[at].classList.remove('op'); it[at].setAttribute('aria-expanded', 'false'); }
-      var same = at === i; at = same ? -1 : i;
-      if (same) { dim(); api.sheetOff(); lay(); return; }
-      it[i].classList.add('op'); it[i].setAttribute('aria-expanded', 'true'); dim(); lay();
-      api.setFocus(i, true); api.sheet();
-      base = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, Math.round(el.getBoundingClientRect().top + scrollY + top0 + i * gap - (mob() ? 74 : 96))));
-      scrollTo({ top: base, behavior: MO ? 'smooth' : 'auto' });
-    }
-    function go() { if (!raf && open) raf = requestAnimationFrame(tick); }
-    function tick() {
-      raf = 0; if (!open) return;
-      var r = el.getBoundingClientRect(), eye = innerHeight * .5 - r.top;
-      if (!native) box.style.transform = 'translateY(' + -Math.max(0, Math.min(r.height - innerHeight, -r.top)) + 'px)';
-      var push = at >= 0 ? w * .98 : 0;
-      it.forEach(function (c, k) { var y = top0 + k * gap + (k > at ? push : 0) - eye, off = Math.abs(y) > innerHeight * .5 + w * 1.1; if (c._o !== off) { c._o = off; c.style.visibility = off ? 'hidden' : ''; } });
-      var i = Math.max(0, Math.min(N - 1, Math.round((eye - top0 - (at >= 0 && eye > top0 + (at + 1) * gap ? w * .98 : 0)) / gap)));
-      if (i !== mid) { if (it[mid]) it[mid].classList.remove('mid'); mid = i; it[i].classList.add('mid'); String(REL[i].year).split('').forEach(function (d, j) { year[j].style.setProperty('--dn', d); }); }
-    }
-    return {
-      html: html, init: init,
-      show: function () {
-        open = true; covers(); lay(); tick();
-        el.classList.remove('in'); it.forEach(function (c, i) { c.style.setProperty('--n', i); c.style.setProperty('--f', (mid - i) * gap * .9 + 'px'); c.style.setProperty('--dl', Math.min(8, Math.abs(i - mid)) * 45 + 'ms'); }); el.offsetWidth; el.classList.add('in');
-      },
-      hide: function () { open = false; if (at >= 0) { it[at].classList.remove('op'); it[at].setAttribute('aria-expanded', 'false'); at = -1; } dim(); },
-      focus: function () {}
-    };
-  })();
 
   /* ── DRIFT: 앞에서 뒤로 비스듬히 줄지어 선 음반. 고른 음반이 줄에서 옆으로 빠져나온다 ── */
   V.drift = (function () {

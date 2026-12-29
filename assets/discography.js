@@ -27,7 +27,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var REL = D.releases;
-  var DGX = window.DGX;   /* 새 보기 방식(RING 등)과 새 조명: views.js */
+  var DGX = window.DGX;   /* 새 보기 방식(DRIFT)과 새 조명: views.js */
   var N = REL.length;
   var FEAT = window.FEATURING || [];
   var REDUCE = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -58,7 +58,7 @@
   var FORM = { lp: 'LP', cd: 'CD', digital: 'DIGITAL' };
 
   var state = {
-    mode: 'ring',
+    mode: 'shelf',
     /* v210 — 처음 열었을 때는 첫 번째 앨범(01 / 30)부터 보인다 */
     focus: 0,
     open: false,
@@ -76,7 +76,7 @@
      예전 값(ja_dg_mode)은 고르지 않아도 'shelf' 로 저장돼 있어 쓰지 않는다 */
   try {
     var saved = localStorage.getItem('ja_dg_view');
-    state.mode = (saved === 'shelf' || saved === 'grid' || saved === 'feat' || DGX.has(saved)) ? saved : 'ring';
+    state.mode = (saved === 'shelf' || saved === 'grid' || saved === 'feat' || DGX.has(saved)) ? saved : 'shelf';
   } catch (e) {}
 
   var dgw = 200;
@@ -900,7 +900,7 @@
      설명이 뜬다. v232 부터 PC 도 같은 시트를 쓴다 — 화면 바닥에 빈 틈 없이 붙고
      본문 폭에 맞춰 가운데 선다. SHELF·FEATURING 에서는 뜨지 않는다.
      스크롤해서 격자 끝을 지나거나 디스코그래피 영역을 벗어나면 스스로 닫힌다. */
-  function sheetOpenAllowed() { return state.mode === 'grid' || state.mode === 'stack'; }
+  function sheetOpenAllowed() { return state.mode === 'grid'; }
 
   /* 하단 바(.mbar) 실제 높이를 재서 CSS 로 넘긴다 — 시트 아랫변을 바 위에 틈 0 으로 */
   function measureSheetBar() {
@@ -935,7 +935,7 @@
     if (detailInView()) { closeSheet(); return; }
     var line = sheetBarTop();
     var sh = msheet.getBoundingClientRect();
-    var g = (state.mode === 'stack' ? document.getElementById('dg-stack') : views.grid).getBoundingClientRect();
+    var g = views.grid.getBoundingClientRect();
     var sec = dgSec ? dgSec.getBoundingClientRect() : null;
     if (g.bottom <= sh.top + 1 || g.top >= line - 1 || (sec && sec.bottom <= line + 1)) closeSheet();
   }
@@ -1146,7 +1146,7 @@
   var jumpFirstEl = null, jumpLastEl = null, navJumpFirstEl = null, navJumpLastEl = null, jumpKey = '';
   function updateJumps() {
     if (!jumpFirstEl || !jumpLastEl) return;
-    var shelfOn = state.mode === 'shelf' || state.mode === 'ring' || state.mode === 'drift';
+    var shelfOn = state.mode === 'shelf' || state.mode === 'drift';
     var at = state.mode === 'shelf' ? shelfAlbum() : state.focus;
     var key = at + ':' + (shelfOn ? 's' : state.mode);
     if (key === jumpKey) return;
@@ -1197,7 +1197,7 @@
       }
     }
     /* SHELF 가 아닐 때(GRID·FEATURING)는 예전처럼 두 버튼이 숨어 줄도 사라진다 */
-    navBarEl.hidden = !(mob && (state.mode === 'shelf' || state.mode === 'ring' || state.mode === 'drift'));
+    navBarEl.hidden = !(mob && (state.mode === 'shelf' || state.mode === 'drift'));
   }
 
   /* ── 루프 ────────────────────────────────────────────── */

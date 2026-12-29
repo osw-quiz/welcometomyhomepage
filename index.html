@@ -126,6 +126,11 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
           <span class="m-tag">.page</span>
         </span>
       </h1>
+      <ul class="spec" aria-label="아카이브 개요">
+        <li><span>Company</span><b>ALL CAPS</b></li>
+        <li><span>SUBJECT</span><b>JUSTHIS / 허승</b></li>
+        <li><span>Birth</span><b class="num">1991. 05. 07</b></li>
+      </ul>
       <p class="f11-hint" id="f11-hint" aria-hidden="true">F11 전체화면으로 보시는 걸 추천해요!</p>
 
       <div class="hero-foot">
@@ -136,11 +141,6 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
             <img src="assets/justhis-profile.jpg" alt="저스디스 프로필 — 코발트블루와 오렌지 조명 아래 정면을 바라보는 상반신" width="1200" height="800" decoding="async">
             <span class="portrait-light-tag" aria-hidden="true"><i></i><span class="lt-off">조명 켜기</span><span class="lt-on">조명 끄기</span></span>
           </figure>
-          <ul class="spec" aria-label="아카이브 개요">
-            <li><span>Company</span><b>ALL CAPS</b></li>
-            <li><span>SUBJECT</span><b>JUSTHIS / 허승</b></li>
-            <li><span>Birth</span><b class="num">1991. 05. 07</b></li>
-          </ul>
         </div>
       </div>
     </div>
@@ -152,7 +152,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
       <div class="sec-head">
         <h2 class="sec-title" id="tl-h"><span class="t-en">TIMELINE</span><i class="sec-rule" aria-hidden="true"></i></h2>
         <p class="sec-sub">생애와 음악 활동의 연대기.</p>
-        <p class="tl-lede">“<b>니가 처음 저스디스를 듣는 사람이라면.</b>”<span class="tl-lede-song">— Motherfucker —</span></p>
+        <p class="tl-lede"><span class="q-tx">“<b>니가 처음 <br class="q-br">저스디스를 듣는 <br class="q-br">사람이라면.</b>”</span><span class="tl-lede-song">— Motherfucker —</span></p>
         <button class="tl-toggle" id="tl-toggle" type="button" aria-expanded="false" aria-controls="tl-body">
           <span class="tt-tx" id="tt-tx">핵심 타임라인 펼치기</span>
           <span class="tt-glyph" aria-hidden="true">+</span>
@@ -218,12 +218,10 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 
       <div class="dg-bar">
         <div class="dg-modes" id="dg-modes" role="group" aria-label="보기 모드">
-          <button class="dg-mode" type="button" data-dg-mode="ring" aria-pressed="false"><i>01</i><span>RING</span></button>
-          <button class="dg-mode" type="button" data-dg-mode="stack" aria-pressed="false"><i>02</i><span>STACK</span></button>
-          <button class="dg-mode" type="button" data-dg-mode="shelf" aria-pressed="false"><i>03</i><span>SHELF</span></button>
-          <button class="dg-mode" type="button" data-dg-mode="drift" aria-pressed="false"><i>04</i><span>DRIFT</span></button>
-          <button class="dg-mode" type="button" data-dg-mode="grid" aria-pressed="false"><i>05</i><span>GRID</span></button>
-          <button class="dg-mode" type="button" data-dg-mode="feat" aria-pressed="false"><i>06</i><span>FEATURING</span></button>
+          <button class="dg-mode" type="button" data-dg-mode="shelf" aria-pressed="false"><i>01</i><span>SHELF</span></button>
+          <button class="dg-mode" type="button" data-dg-mode="drift" aria-pressed="false"><i>02</i><span>DRIFT</span></button>
+          <button class="dg-mode" type="button" data-dg-mode="grid" aria-pressed="false"><i>03</i><span>GRID</span></button>
+          <button class="dg-mode" type="button" data-dg-mode="feat" aria-pressed="false"><i>04</i><span>FEATURING</span></button>
         </div>
         <div class="dg-nav">
           <button class="dg-arrow" id="dg-prev" type="button" aria-label="이전 음반">←</button>
