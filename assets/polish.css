@@ -179,3 +179,7 @@ body[data-view="mobile"] #timeline.q-run { scroll-margin-top: calc(30px - var(--
 
 /* 좁은 창에서 PC 화면을 볼 때도 상단 메뉴와 인용문 장면이 고정되게 한다 (가로 스크롤은 html 이 맡는다) */
 @media (max-width: 1140px) { html body[data-view="pc"] { overflow-x: visible !important; } }
+
+/* 스튜디오 조명: 첫 화면 아래 경계에서 잘리지 않고 시간축 쪽으로 자연스럽게 사라진다 (위·좌우는 그대로 자른다) */
+.hero { overflow: visible; overflow-x: clip; clip-path: inset(0 0 -100vh); }
+.hero-stage-lights { overflow: visible; }
