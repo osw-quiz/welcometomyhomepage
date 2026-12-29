@@ -58,7 +58,7 @@
   var FORM = { lp: 'LP', cd: 'CD', digital: 'DIGITAL' };
 
   var state = {
-    mode: 'shelf',
+    mode: 'ring',
     /* v210 — 처음 열었을 때는 첫 번째 앨범(01 / 30)부터 보인다 */
     focus: 0,
     open: false,
@@ -76,7 +76,7 @@
      SHELF 로 열고, 저장값도 SHELF 로 고쳐 다음 방문부터 그대로 열리게 한다 */
   try {
     var saved = localStorage.getItem('ja_dg_mode');
-    state.mode = (saved === 'grid' || saved === 'feat' || DGX.has(saved)) ? saved : 'shelf';
+    state.mode = (saved === 'grid' || saved === 'feat' || DGX.has(saved)) ? saved : 'ring';
   } catch (e) {}
 
   var dgw = 200;
