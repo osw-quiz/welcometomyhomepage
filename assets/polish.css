@@ -337,6 +337,13 @@ body[data-view="pc"] .tl .tl-index .tx { display: grid; gap: 6px; }
 .tl .tl-index .tx > span { position: relative; display: block; padding-left: 20px; }
 .tl .tl-index .tx > span::before { content: ''; position: absolute; left: 0; top: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--track-c); }
 body[data-view="pc"] .tl .tl-index li .tl-plus { top: 26px; right: 6px; transform: none; }
+/* PC: 목록은 '모두 보기'를 눌러야 펼쳐진다. 폰은 목록이 곧 시간축이라 늘 보인다 */
+.tl .tl-allrow { display: none; }
+body[data-view="pc"] .tl .tl-allrow { display: flex; justify-content: center; margin: 26px 0 0; }
+body[data-view="pc"] .tl .tl-allrow:not(.is-open) + .tl-index { display: none; }
+body[data-view="pc"] .tl .tl-allrow.is-open + .tl-index { margin-top: 14px; }
+.mo body[data-view="pc"] .tl .tl-allrow.is-open + .tl-index { animation: tlAll .45s ease both; }
+@keyframes tlAll { from { opacity: 0; } }
 /* 폰: 세로선 하나에 사건이 매달린다 */
 body[data-view="mobile"] .tl .tl-index { padding-top: 14px; }
 body[data-view="mobile"] .tl .tl-index li:not(.xp-wrap) { position: relative; grid-template-columns: 46px minmax(0, 1fr); gap: 38px; align-items: start; padding: 13px 34px 13px 0; border: 0; }

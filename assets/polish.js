@@ -35,3 +35,12 @@
   addEventListener('resize', all);
   if (document.fonts) document.fonts.ready.then(all);
 })();
+
+/* PC 시간축: 연도별 목록 펼치기 */
+(function () {
+  var b = document.getElementById('tl-all'); if (!b) return;
+  b.addEventListener('click', function () {
+    var on = b.parentNode.classList.toggle('is-open');
+    b.textContent = on ? '접기 ↑' : '모두 보기'; b.setAttribute('aria-expanded', on);
+  });
+})();
