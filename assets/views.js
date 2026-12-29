@@ -1,4 +1,4 @@
-/* DRIFT 보기 · 피처링 스카이라인 · 음반 조명. discography.js 가 정해진 순간마다 불러 쓴다. */
+/* DRIFT · CHILDHOOD 보기 · 피처링 스카이라인 · 음반 조명. discography.js 가 정해진 순간마다 불러 쓴다. */
 (function () {
   var REL = window.DISCO.releases, N = REL.length, api, now = 'shelf';
   var MO = document.documentElement.classList.contains('mo');
@@ -108,6 +108,96 @@
       show: function () { open = seen = true; covers(); p = goal = api.state.focus; shown = -1; wide = 0; born = performance.now(); size(); draw(MO ? 0 : 1); paint(p); go(); },
       hide: function () { open = false; drag = null; },
       focus: function (i) { if (open && !(drag && drag.on) && Math.round(goal) !== i) { goal = i; go(); } }
+    };
+  })();
+
+  /* ── CHILDHOOD: '유년' 라이브 영상의 배경. 필름 틀 안 민트빛 벽에 음반이 멀고 가깝게 흐릿하게 떠다니고, 고른 음반만 또렷해진다 ── */
+  V.childhood = (function () {
+    var el, box, it, cap, open = false, seen = false, W = 0, H = 0, S = 0, raf = 0, last = 0, clock = 0, cur = -1, drag, push = 0, pan = 0, soft = false;
+    function rnd(n) { n = Math.sin(n * 127.1 + 11.7) * 43758.5453; return n - Math.floor(n); }
+    /* 세 줄로 같은 간격. 모두 같은 속도로 흘러 간격이 그대로 유지되고, 크기와 흐림만 조금씩 달라 깊이가 생긴다 */
+    var ROW = 3, COL = Math.ceil(N / ROW), PY = .29;
+    var A = REL.map(function (r, i) {
+      var t = [0, 1, 0, 1, 0][(i * 2 + (i / ROW | 0)) % 5], a = rnd(i + 1), row = i % ROW;
+      return { t: t, s: (t ? .4 : .34) + a * .02, x: ((i / ROW | 0) + (row === 1 ? .5 : 0)) / COL, y: .12 + row * PY, w: .3 + a * .2, r: (a - .5) * 4, f: 0, px: t ? 34 : 17 };
+    });
+    function html() {
+      return '<div class="dg-view ch" id="dg-childhood"><div class="ch-f">' + REL.map(function (r, i) { return '<i class="ch-c t' + A[i].t + '" data-k="' + i + '"><u class="cv' + i + '"></u></i>'; }).join('') +
+        '<p class="ch-t"><b></b><span></span></p></div></div>';
+    }
+    /* 초점이 나간 커버: 아주 작게 그렸다가 두 번에 걸쳐 늘린다. 멀리 있는 것은 붉고 푸른 번짐을 얹는다 */
+    function blur() {
+      if (soft) return; soft = true;
+      REL.forEach(function (r, i) {
+        var im = new Image();
+        im.onload = function () {
+          var n = A[i].px, m = Math.round(n * .3), z = n + 2 * m, a = document.createElement('canvas'), b = document.createElement('canvas'), o = document.createElement('canvas'), g = a.getContext('2d'), k;
+          a.width = a.height = z; b.width = b.height = z * 3; o.width = o.height = z * 9;
+          g.imageSmoothingQuality = 'high';
+          if (!A[i].t) { g.fillStyle = 'rgba(255,96,60,.5)'; g.fillRect(m - 1, m - .5, n, n); g.fillStyle = 'rgba(36,104,255,.55)'; g.fillRect(m + 1, m + .5, n, n); g.globalAlpha = .82; }
+          g.drawImage(im, m, m, n, n);
+          k = b.getContext('2d'); k.imageSmoothingQuality = 'high'; k.drawImage(a, 0, 0, z * 3, z * 3);
+          k = o.getContext('2d'); k.imageSmoothingQuality = 'high'; k.drawImage(b, 0, 0, z * 9, z * 9);
+          o.style.cssText = 'left:' + (-m / n * 100) + '%;top:' + (-m / n * 100) + '%;width:' + (z / n * 100) + '%;height:' + (z / n * 100) + '%'; it[i].appendChild(o); it[i].classList.add('ok');
+        };
+        im.src = r.cover;
+      });
+    }
+    function init() {
+      el = $('#dg-childhood'); box = el.firstChild; it = [].slice.call(el.querySelectorAll('.ch-c')); cap = el.querySelector('.ch-t');
+      el.addEventListener('pointerdown', function (e) { if (e.button) return; drag = { x: e.clientX, x0: e.clientX, y0: e.clientY, id: e.pointerId, c: e.target.closest('.ch-c') }; push = 0; });
+      addEventListener('pointermove', function (e) {
+        if (!drag || e.pointerId !== drag.id) return;
+        if (!drag.on) { if (Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 6) return; drag.on = true; el.classList.add('is-drag'); }
+        push = (e.clientX - drag.x) / W; pan += push; drag.x = e.clientX; go();
+      });
+      function up(e) {
+        if (!drag || e.pointerId !== drag.id) return;
+        var g = drag; drag = null; el.classList.remove('is-drag');
+        if (!g.on && e.type === 'pointerup' && g.c) { var k = +g.c.dataset.k; if (k === cur) api.tracks(!api.state.open); else api.setFocus(k, true), pick(k); }
+        go();
+      }
+      addEventListener('pointerup', up); addEventListener('pointercancel', up);
+      new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; if (seen) go(); }).observe(el);
+      new ResizeObserver(function () { if (open) size(); }).observe(api.stage);
+      document.addEventListener('visibilitychange', go);
+    }
+    function size() {
+      var m = mob(); api.stage.style.setProperty('--rh', (m ? 500 : 620) + 'px');
+      W = box.clientWidth; H = box.clientHeight; if (!W) return;
+      S = m ? Math.min(200, W * .54) : 290; el.style.setProperty('--s', S + 'px'); draw();
+    }
+    function pick(i) {
+      if (i === cur) return; cur = i; var r = REL[i];
+      it.forEach(function (c, k) { c.classList.toggle('is-cur', k === i); });
+      cap.firstChild.textContent = r.title; cap.lastChild.textContent = r.artist + ' · ' + r.year;
+      if (MO) { cap.style.animation = 'none'; cap.offsetWidth; cap.style.animation = ''; }
+      go();
+    }
+    function draw() {
+      if (!W) return;
+      it.forEach(function (c, i) {
+        var a = A[i], f = a.f * a.f * (3 - 2 * a.f), wide = Math.max(COL * H * PY, W + S), u = (a.x + (clock * 9 + pan * W) / wide) % 1;
+        if (u < 0) u += 1;
+        var x = u * wide - (wide - W) / 2, y = a.y * H + Math.sin(clock * a.w + i) * 4, z = a.s * (mob() ? 1.22 : 1), r = a.r + Math.sin(clock * a.w * .7 + i * 2);
+        x += (W / 2 - x) * f; y += (H * .41 - y) * f; z += (1 - z) * f; r *= 1 - f;
+        c.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + r.toFixed(2) + 'deg) scale(' + z.toFixed(4) + ')';
+        if (c._f !== f) { c._f = f; c.style.setProperty('--f', f.toFixed(3)); }
+      });
+    }
+    function go() { if (!raf && open && seen && !document.hidden) { last = 0; raf = requestAnimationFrame(tick); } }
+    function tick(t) {
+      raf = 0; if (!open || !seen || document.hidden) return;
+      var dt = last ? Math.min(.05, (t - last) / 1000) : .016, busy = MO; last = t; if (MO) clock += dt;
+      A.forEach(function (a, i) { var g = i === cur ? 1 : 0; if (a.f !== g) { a.f = MO ? Math.max(0, Math.min(1, a.f + (g ? dt : -dt) / 1.1)) : g; busy = true; } });
+      if (!drag && Math.abs(push) > .0002) { pan += push; push *= Math.pow(.05, dt); busy = true; }
+      draw(); if (busy) raf = requestAnimationFrame(tick);
+    }
+    return {
+      html: html, init: init,
+      show: function () { open = seen = true; covers(); blur(); cur = -1; size(); pick(api.state.focus); go(); },
+      hide: function () { open = false; drag = null; },
+      focus: function (i) { if (open) pick(i); }
     };
   })();
 

@@ -1146,7 +1146,7 @@
   var jumpFirstEl = null, jumpLastEl = null, navJumpFirstEl = null, navJumpLastEl = null, jumpKey = '';
   function updateJumps() {
     if (!jumpFirstEl || !jumpLastEl) return;
-    var shelfOn = state.mode === 'shelf' || state.mode === 'drift';
+    var shelfOn = state.mode === 'shelf' || state.mode === 'drift' || state.mode === 'childhood';
     var at = state.mode === 'shelf' ? shelfAlbum() : state.focus;
     var key = at + ':' + (shelfOn ? 's' : state.mode);
     if (key === jumpKey) return;
@@ -1197,7 +1197,7 @@
       }
     }
     /* SHELF 가 아닐 때(GRID·FEATURING)는 예전처럼 두 버튼이 숨어 줄도 사라진다 */
-    navBarEl.hidden = !(mob && (state.mode === 'shelf' || state.mode === 'drift'));
+    navBarEl.hidden = !(mob && (state.mode === 'shelf' || state.mode === 'drift' || state.mode === 'childhood'));
   }
 
   /* ── 루프 ────────────────────────────────────────────── */
