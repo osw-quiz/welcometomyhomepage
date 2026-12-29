@@ -26,13 +26,13 @@
   display: flex; align-items: center; gap: 9px;
   padding: 12px 18px 11px;
   border-right: 1px solid var(--hair);
-  font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em;
-  color: var(--dim); text-transform: uppercase;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0;
+  color: var(--dim); 
   position: relative;
   transition: color .3s ease, background .3s ease;
 }
 .dg-mode:first-child { border-left: 1px solid var(--hair); }
-.dg-mode i { font-style: normal; font-size: 12px; letter-spacing: 0.08em; color: var(--dim); transition: color .3s ease; }
+.dg-mode i { font-style: normal; font-size: 12px; letter-spacing: 0; color: var(--dim); transition: color .3s ease; }
 .dg-mode em { font-style: normal; font-family: var(--sans); font-size: 12px; letter-spacing: 0.02em; color: inherit; opacity: .75; }
 .dg-mode::after {
   content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
@@ -55,7 +55,7 @@
 .dg-arrow:hover { border-color: var(--accent); color: var(--ink); }
 .dg-arrow:active { transform: scale(.94); }
 .dg-count {
-  font-family: var(--mono); font-size: 12px; letter-spacing: 0.096em; color: var(--dim);
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0; color: var(--dim);
   display: flex; align-items: baseline; gap: 5px; min-width: 56px; justify-content: center;
 }
 .dg-count b { font-size: 15px; font-weight: 600; color: var(--ink); letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
@@ -96,7 +96,7 @@
 .dg-navjump.is-show.is-edge {
   opacity: .35; pointer-events: none; cursor: default;
 }
-.dg-navjump em { font-style: normal; font-family: var(--sans); font-size: 12px; letter-spacing: 0.04em; line-height: 1; }
+.dg-navjump em { font-style: normal; font-family: var(--sans); font-size: 12px; letter-spacing: 0; line-height: 1; }
 .dg-navjump .dg-jump-g { font-size: 12.5px; }
 .dg-navjump:hover, .dg-navjump:focus-visible { color: var(--ink); border-bottom-color: var(--accent); }
 .dg-navjump:hover .dg-jump-g, .dg-navjump:focus-visible .dg-jump-g { color: var(--accent-ink); }
@@ -138,8 +138,8 @@ body[data-view="pc"] .dg-navjump.is-last { grid-column: 3; justify-self: end; pa
   display: flex; justify-content: space-between; gap: 16px;
   max-width: var(--maxw); margin: 0 auto;
   padding: 8px calc(var(--gut) + 2px) 6px;
-  font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em;
-  color: var(--dim); text-transform: uppercase;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0;
+  color: var(--dim); 
   pointer-events: none;
 }
 .dg-hintline b { font-weight: 400; color: var(--accent-ink); }
@@ -562,7 +562,7 @@ body[data-view="mobile"][data-theme="light"] .dg-stage[data-mode="shelf"] .dg-si
 .dg-jump.is-first { left: calc(var(--gut) + 2px); }
 .dg-jump.is-last { right: calc(var(--gut) + 2px); }
 .dg-jump-g { font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.02em; line-height: 1; }
-.dg-jump em { font-style: normal; font-family: var(--sans); font-size: 12px; letter-spacing: 0.04em; line-height: 1; }
+.dg-jump em { font-style: normal; font-family: var(--sans); font-size: 12px; letter-spacing: 0; line-height: 1; }
 .dg-jump:hover, .dg-jump:focus-visible { color: var(--ink); border-bottom-color: var(--accent); }
 .dg-jump:hover .dg-jump-g, .dg-jump:focus-visible .dg-jump-g { color: var(--accent-ink); }
 .dg-jump:active { transform: translateY(1px); }
@@ -693,7 +693,7 @@ body[data-view="mobile"] .dg-feat-fl-in { padding: 0 var(--gut); }
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .dg-frow-y {
-  font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; color: var(--dim); opacity: .82;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0; color: var(--dim); opacity: .82;
   font-variant-numeric: tabular-nums;
   transition: color .25s ease, opacity .25s ease;
 }
@@ -772,11 +772,11 @@ body[data-theme="light"] .dg-msheet { box-shadow: 0 -10px 26px rgba(0, 0, 0, .14
 .dg-ms-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .dg-ms-tx { min-width: 0; }
 .dg-ms-ix {
-  font-family: var(--mono); font-size: 12px; letter-spacing: 0.092em; line-height: 1.2;
-  color: var(--dim); text-transform: uppercase;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0; line-height: 1.2;
+  color: var(--dim); 
   display: flex; align-items: baseline; gap: 6px; white-space: nowrap; overflow: hidden;
 }
-.dg-ms-ix b { color: var(--accent-ink); font-size: 12px; letter-spacing: 0.06em; font-weight: 600; }
+.dg-ms-ix b { color: var(--accent-ink); font-size: 12px; letter-spacing: 0; font-weight: 600; }
 .dg-ms-ix span + span::before { content: '·'; margin-right: 6px; color: var(--dim); }
 /* v253p — `/ 30` 을 지워 첫 span 이 숫자 바로 옆에 온다 — 앞에도 점 하나 */
 .dg-ms-ix b + span::before { content: '·'; margin-right: 6px; color: var(--dim); }
@@ -814,8 +814,8 @@ body[data-theme="light"] .dg-msheet { box-shadow: 0 -10px 26px rgba(0, 0, 0, .14
   margin-top: 8px;
 }
 .dg-ms-meta {
-  font-family: var(--mono); font-size: 12px; letter-spacing: 0.084em; color: var(--dim);
-  text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0; color: var(--dim);
+   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .dg-ms-tr {
   margin-top: 9px;
@@ -831,8 +831,8 @@ body[data-theme="light"] .dg-msheet { box-shadow: 0 -10px 26px rgba(0, 0, 0, .14
 .dg-ms-trh {
   display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
   padding: 9px 0 6px;
-  font-family: var(--mono); font-size: 12px; letter-spacing: 0.092em; color: var(--dim);
-  text-transform: uppercase;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0; color: var(--dim);
+  
 }
 .dg-ms-trh em { font-style: normal; color: var(--accent-ink); margin-right: 6px; }
 .dg-ms-tr .dg-tr-list { display: block; padding: 0 0 4px; }
@@ -855,7 +855,7 @@ body[data-view="pc"] .dg-ms-head {
   align-items: center;
 }
 body[data-view="pc"] .dg-ms-cover { width: 64px; height: 64px; }
-body[data-view="pc"] .dg-ms-ix { font-size: 12px; letter-spacing: 0.096em; gap: 8px; }
+body[data-view="pc"] .dg-ms-ix { font-size: 12px; letter-spacing: 0; gap: 8px; }
 body[data-view="pc"] .dg-ms-ix b { font-size: 12.5px; }
 body[data-view="pc"] .dg-ms-tt { font-size: 20px; line-height: 1.16; -webkit-line-clamp: 1; }
 body[data-view="pc"] .dg-ms-sub { font-size: 14px; }
@@ -882,8 +882,8 @@ body[data-view="pc"] .dg-ms-spec {
   font-size: 14px; line-height: 1.55; color: var(--ink-2);
 }
 body[data-view="pc"] .dg-ms-spec dt {
-  font-family: var(--mono); font-size: 12px; letter-spacing: 0.088em; color: var(--dim);
-  text-transform: uppercase; padding-top: 4px;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0; color: var(--dim);
+   padding-top: 4px;
 }
 body[data-view="pc"] .dg-ms-spec dd { margin: 0; }
 body[data-view="pc"] .dg-ms-acts { margin-top: 12px; }
@@ -898,7 +898,7 @@ body[data-view="pc"] .dg-ms-tr .dg-tr {
   padding: 12px 2px;
   font-size: 15px;
 }
-body[data-view="pc"] .dg-ms-tr .dg-tr-n { font-size: 14px; letter-spacing: 0.08em; }
+body[data-view="pc"] .dg-ms-tr .dg-tr-n { font-size: 14px; letter-spacing: 0; }
 body[data-view="pc"] .dg-ms-tr .dg-tr-t { font-size: 15px; letter-spacing: -.01em; }
 body[data-view="pc"] .dg-ms-tr .dg-tr-d { font-size: 14px; }
 body[data-view="pc"] .dg-ms-tr .dg-tr-a { width: 30px; height: 30px; font-size: 12.5px; }
@@ -943,8 +943,8 @@ body[data-view="pc"] .dg-ms-tr .dg-tr-a { width: 30px; height: 30px; font-size: 
 .dg-gcell-meta {
   display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
   margin-top: 8px;
-  font-family: var(--mono); font-size: 12px; letter-spacing: 0.092em; color: var(--dim);
-  text-transform: uppercase;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0; color: var(--dim);
+  
 }
 .dg-gcell-t {
   display: block; margin-top: 3px;
@@ -958,7 +958,7 @@ body[data-view="pc"] .dg-ms-tr .dg-tr-a { width: 30px; height: 30px; font-size: 
   position: absolute; right: 0; top: 0;
   padding: 4px 7px 3px;
   background: rgba(5, 5, 5, .78);
-  font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: 0.04em;
+  font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: 0;
   color: #fff; line-height: 1;
   backdrop-filter: blur(4px);
 }
@@ -969,15 +969,15 @@ body[data-theme="light"] .dg-gform { background: rgba(255, 255, 255, .9); color:
   position: absolute; left: 50%; bottom: 22px; z-index: 30;
   padding: 0; margin: 0;
   background: none; border: 0; box-shadow: none;
-  font-family: var(--mono); font-size: 12px; letter-spacing: 0.108em;
-  color: var(--dim); text-transform: uppercase; opacity: .62;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0;
+  color: var(--dim);  opacity: .62;
   white-space: nowrap;
   transform: translate(-50%, 0);
   animation: dg-tip-float 5s ease-in-out infinite;
   pointer-events: none;
   transition: opacity .5s ease, transform .5s ease;
 }
-.dg-tip em { font-style: normal; letter-spacing: 0.084em; opacity: .72; margin-left: 9px; text-transform: none; }
+.dg-tip em { font-style: normal; letter-spacing: 0; opacity: .72; margin-left: 9px; text-transform: none; }
 .dg-tip i { display: none; }
 .dg-stage[data-mode="shelf"] .dg-tip { bottom: 7%; }
 .dg-tip.is-off { opacity: 0; animation: none; transform: translate(-50%, 6px); }
@@ -1002,12 +1002,12 @@ body[data-theme="light"] .dg-gform { background: rgba(255, 255, 255, .9); color:
 }
 .dg-d-l { border-right: 1px solid var(--hair); padding-right: 44px; }
 .dg-d-ix {
-  font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; color: var(--dim);
-  display: flex; align-items: center; gap: 7px; text-transform: uppercase;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0; color: var(--dim);
+  display: flex; align-items: center; gap: 7px; 
 }
 .dg-d-ix b { color: var(--accent-ink); font-size: 14px; }
 /* v253p — `RELEASE / 30` 을 지운 자리: 숫자와 형태·종류 사이에 옅은 점 하나 */
-.dg-d-ix b + span::before { content: '·'; margin-right: 7px; color: var(--dim); }
+.dg-d-ix b + span { margin-left: 4px; }
 .dg-d-tt {
   margin-top: 10px;
   font-family: 'Wanted Sans', var(--sans);
@@ -1037,8 +1037,8 @@ body[data-theme="light"] .dg-gform { background: rgba(255, 255, 255, .9); color:
   min-height: 72px;
 }
 .dg-d-spec dt {
-  font-family: var(--mono); font-size: 12px; letter-spacing: 0.092em; color: var(--dim);
-  text-transform: uppercase; padding-top: 4px;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0; color: var(--dim);
+   padding-top: 4px;
 }
 .dg-d-spec dd {
   color: var(--ink-2); line-height: 1.55;
@@ -1053,7 +1053,7 @@ body[data-theme="light"] .dg-gform { background: rgba(255, 255, 255, .9); color:
   padding: 11px 16px;
   border: 1px solid var(--accent); color: #050505;
   background: var(--accent);
-  font-family: var(--mono); font-size: 12px; letter-spacing: 0.092em; text-transform: uppercase;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0; 
   transition: background .25s ease, color .25s ease, transform .2s ease;
 }
 .dg-cta:hover { background: transparent; color: var(--accent-ink); }
@@ -1062,7 +1062,7 @@ body[data-theme="light"] .dg-gform { background: rgba(255, 255, 255, .9); color:
   display: inline-flex; align-items: center; gap: 9px;
   padding: 10px 15px;
   border: 1px solid var(--hair-2);
-  font-family: var(--mono); font-size: 12px; letter-spacing: 0.092em; text-transform: uppercase;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0; 
   color: var(--dim);
   transition: border-color .25s ease, color .25s ease;
 }
@@ -1086,15 +1086,15 @@ body[data-theme="light"] .dg-gform { background: rgba(255, 255, 255, .9); color:
   border-bottom: 1px solid var(--hair);
 }
 .dg-tr-h {
-  font-family: var(--mono); font-size: 12px; letter-spacing: 0.112em; color: var(--ink);
-  text-transform: uppercase;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0; color: var(--ink);
+  
   display: flex; align-items: baseline; gap: 10px;
 }
 .dg-tr-h em { font-style: normal; color: var(--accent-ink); }
-.dg-tr-sub { font-family: var(--mono); font-size: 12px; letter-spacing: 0.096em; color: var(--dim); text-transform: uppercase; }
+.dg-tr-sub { font-family: var(--mono); font-size: 12px; letter-spacing: 0; color: var(--dim);  }
 .dg-tr-close {
-  font-family: var(--mono); font-size: 12px; letter-spacing: 0.096em; color: var(--dim);
-  border: 1px solid var(--hair-2); padding: 6px 10px 5px; text-transform: uppercase;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0; color: var(--dim);
+  border: 1px solid var(--hair-2); padding: 6px 10px 5px; 
   transition: color .2s ease, border-color .2s ease;
 }
 .dg-tr-close:hover { color: var(--ink); border-color: var(--ink); }
@@ -1115,9 +1115,9 @@ body[data-theme="light"] .dg-gform { background: rgba(255, 255, 255, .9); color:
   font-size: 14px;
   transition: color .2s ease;
 }
-.dg-tr-n { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; color: var(--dim); }
+.dg-tr-n { font-family: var(--mono); font-size: 12px; letter-spacing: 0; color: var(--dim); }
 .dg-tr-t { color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.dg-tr-d { font-family: var(--mono); font-size: 12px; color: var(--dim); letter-spacing: 0.04em; }
+.dg-tr-d { font-family: var(--mono); font-size: 12px; color: var(--dim); letter-spacing: 0; }
 .dg-tr-a {
   width: 22px; height: 22px; display: grid; place-items: center;
   border: 1px solid var(--hair-2);
@@ -1228,7 +1228,7 @@ body[data-theme="light"] .dg-mode[aria-pressed="true"] { background: var(--panel
 @media (max-width: 900px) {
   .dg-bar { flex-wrap: wrap; }
   .dg-modes { flex-wrap: wrap; }
-  .dg-mode { padding: 10px 12px 9px; font-size: 12px; letter-spacing: 0.084em; }
+  .dg-mode { padding: 10px 12px 9px; font-size: 12px; letter-spacing: 0; }
   .dg-mode em { display: none; }
   .dg-nav { margin-left: auto; }
   .dg-detail { grid-template-columns: minmax(0, 1fr); gap: 18px 0; }
@@ -1255,7 +1255,7 @@ body[data-view="mobile"] .dg-modes {
 body[data-view="mobile"] .dg-mode {
   flex: 1 1 0; justify-content: center; gap: 5px;
   padding: 10px 4px 9px;
-  font-size: 12px; letter-spacing: 0.08em;
+  font-size: 12px; letter-spacing: 0;
   border-left: 0; border-right: 1px solid var(--hair);
 }
 body[data-view="mobile"] .dg-mode:last-child { border-right: 0; }
@@ -1325,7 +1325,7 @@ body[data-view="mobile"] .dg-navb .dg-navjump { padding: 4px 2px 4px; }
 body[data-view="mobile"] .dg-navb .dg-navjump.is-first { justify-self: auto; }
 body[data-view="mobile"] .dg-navb .dg-navjump.is-last { justify-self: auto; }
 body[data-view="mobile"] .dg-stagewrap { margin-top: 12px; }
-body[data-view="mobile"] .dg-hintline { font-size: 12px; letter-spacing: 0.08em; padding-top: 8px; }
+body[data-view="mobile"] .dg-hintline { font-size: 12px; letter-spacing: 0; padding-top: 8px; }
 body[data-view="mobile"] .dg-hintline span:last-child { display: none; }
 body[data-view="mobile"] .dg-stage {
   --dgw: 112px;
@@ -1363,7 +1363,7 @@ body[data-view="mobile"] .dg-d-tt { font-size: 20px; }
 body[data-view="mobile"] .dg-d-note { font-size: 14px; line-height: 1.68; min-height: 6.72em; }
 body[data-view="mobile"] .dg-d-spec { grid-template-columns: max-content minmax(0, 1fr); gap: 7px 10px; font-size: 14px; min-height: 94px; }
 body[data-view="mobile"] .dg-d-spec dd { text-align: right; }
-body[data-view="mobile"] .dg-cta, body[data-view="mobile"] .dg-ghost { padding: 9px 12px; font-size: 12px; letter-spacing: 0.084em; }
+body[data-view="mobile"] .dg-cta, body[data-view="mobile"] .dg-ghost { padding: 9px 12px; font-size: 12px; letter-spacing: 0; }
 body[data-view="mobile"] .dg-tr { grid-template-columns: 20px minmax(0, 1fr) auto auto; gap: 8px; font-size: 13px; padding: 8px 0; }
 body[data-view="mobile"] .dg-tr-list { padding: 6px 0 12px; }
 body[data-view="mobile"] .dg-tr-head { padding: 12px 0 10px; }
@@ -1462,7 +1462,7 @@ body[data-theme="light"] .ly-sheet { box-shadow: 0 24px 60px rgba(0, 0, 0, .18);
   height: 36px; padding: 0 6px 2px;
   border-bottom: 1px solid transparent;
   color: var(--dim);
-  font-family: var(--mono); font-size: 12px; letter-spacing: 0.088em; line-height: 1;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0; line-height: 1;
   white-space: nowrap;
   transition: color .2s ease, border-color .2s ease;
 }
@@ -1484,7 +1484,7 @@ body[data-theme="light"] .ly-sheet { box-shadow: 0 24px 60px rgba(0, 0, 0, .18);
   display: flex; align-items: center; justify-content: center; gap: 9px;
   height: 36px;
 }
-.ly-albsel .lab { flex: 0 0 auto; font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; color: var(--dim); }
+.ly-albsel .lab { flex: 0 0 auto; font-family: var(--mono); font-size: 12px; letter-spacing: 0; color: var(--dim); }
 /* 앨범 제목은 길다 — 자리가 모자라면 줄지어 말줄임되는 칸 하나에 담는다 */
 .ly-albsel .selwrap { position: relative; flex: 0 1 auto; min-width: 0; max-width: min(100%, 380px); display: flex; }
 /* v253p (#22436-4) — 앨범 선택은 박스 없이, 누를 때(선택·포커스)만 밑줄 */
@@ -1525,10 +1525,10 @@ body[data-theme="light"] .ly-sheet { box-shadow: 0 24px 60px rgba(0, 0, 0, .18);
 .ly-headtx { flex: 1 1 auto; min-width: 0; }
 .ly-ix {
   display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
-  font-family: var(--mono); font-size: 12px; letter-spacing: 0.108em; color: var(--dim);
-  text-transform: uppercase;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0; color: var(--dim);
+  
 }
-.ly-ix b { color: var(--accent-ink); font-size: 12px; letter-spacing: 0.104em; font-weight: 700; }
+.ly-ix b { color: var(--accent-ink); font-size: 12px; letter-spacing: 0; font-weight: 700; }
 .ly-ix span { color: var(--dim); }
 .ly-tt {
   margin-top: 7px;
@@ -1539,8 +1539,8 @@ body[data-theme="light"] .ly-sheet { box-shadow: 0 24px 60px rgba(0, 0, 0, .18);
 }
 .ly-sub {
   margin-top: 5px;
-  font-family: var(--mono); font-size: 12px; letter-spacing: 0.088em; color: var(--dim);
-  text-transform: uppercase; word-break: keep-all;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0; color: var(--dim);
+   word-break: keep-all;
   /* v254 (#22566) — `수록 N곡 중 N곡 가사` 제거, 아티스트·발매일만 오른쪽 정렬 */
   text-align: right;
 }
@@ -1549,11 +1549,11 @@ body[data-theme="light"] .ly-sheet { box-shadow: 0 24px 60px rgba(0, 0, 0, .18);
   display: inline-flex; align-items: center; gap: 8px;
   height: 34px; padding: 0 12px;
   border: 1px solid var(--hair-2); color: var(--dim);
-  font-family: var(--mono); font-size: 12px; letter-spacing: 0.092em; line-height: 1;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0; line-height: 1;
   transition: background .18s ease, color .18s ease, border-color .18s ease;
 }
 .ly-close span { font-size: 12.5px; }
-.ly-close em { font-style: normal; font-size: 12px; letter-spacing: 0.088em; opacity: .7; }
+.ly-close em { font-style: normal; font-size: 12px; letter-spacing: 0; opacity: .7; }
 .ly-close:hover, .ly-close:focus-visible { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .ly-close:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
 
@@ -1579,9 +1579,9 @@ body[data-theme="light"] .ly-sheet { box-shadow: 0 24px 60px rgba(0, 0, 0, .18);
   text-align: left;
   transition: color .2s ease, border-color .2s ease, background .2s ease;
 }
-.ly-nvi .n { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; color: var(--dim); }
+.ly-nvi .n { font-family: var(--mono); font-size: 12px; letter-spacing: 0; color: var(--dim); }
 .ly-nvi .t { font-size: 12.5px; letter-spacing: -.005em; max-width: 210px; overflow: hidden; text-overflow: ellipsis; }
-.ly-nvi .k { font-family: var(--mono); font-style: normal; font-size: 12px; letter-spacing: 0.084em; color: var(--dim); text-transform: uppercase; }
+.ly-nvi .k { font-family: var(--mono); font-style: normal; font-size: 12px; letter-spacing: 0; color: var(--dim);  }
 .ly-nvi.is-none .k { opacity: .6; }
 .ly-nvi:hover { color: var(--ink); border-bottom-color: var(--hair-2); }
 .ly-nvi.is-on { color: var(--ink); border-bottom-color: var(--accent); }
@@ -1602,8 +1602,8 @@ body[data-theme="light"] .ly-sheet { box-shadow: 0 24px 60px rgba(0, 0, 0, .18);
 
 .ly-state {
   padding: 60px 0;
-  font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; color: var(--dim);
-  text-transform: uppercase; text-align: center; line-height: 2;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0; color: var(--dim);
+   text-align: center; line-height: 2;
 }
 
 /* ── 트랙 한 곡 ───────────────────────────────────────── */
@@ -1618,7 +1618,7 @@ body[data-theme="light"] .ly-sheet { box-shadow: 0 24px 60px rgba(0, 0, 0, .18);
 }
 .ly-trk-n {
   flex: 0 0 auto;
-  font-family: var(--mono); font-size: 12px; letter-spacing: 0.084em; color: var(--accent-ink); font-weight: 700;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0; color: var(--accent-ink); font-weight: 700;
 }
 .ly-trk-t {
   font-family: 'Wanted Sans', var(--sans);
@@ -1626,7 +1626,7 @@ body[data-theme="light"] .ly-sheet { box-shadow: 0 24px 60px rgba(0, 0, 0, .18);
   color: var(--ink);
   word-break: keep-all; overflow-wrap: anywhere;
 }
-.ly-trk-d { margin-left: auto; flex: 0 0 auto; font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; color: var(--dim); }
+.ly-trk-d { margin-left: auto; flex: 0 0 auto; font-family: var(--mono); font-size: 12px; letter-spacing: 0; color: var(--dim); }
 .ly-trk-a {
   flex: 0 0 auto; width: 21px; height: 21px; display: grid; place-items: center;
   border: 1px solid var(--hair-2); color: var(--dim);
@@ -1648,8 +1648,8 @@ body[data-theme="light"] .ly-sheet { box-shadow: 0 24px 60px rgba(0, 0, 0, .18);
   font-size: 13px; color: var(--dim);
 }
 .ly-none em {
-  font-style: normal; font-family: var(--mono); font-size: 12px; letter-spacing: 0.096em;
-  color: var(--dim); text-transform: uppercase;
+  font-style: normal; font-family: var(--mono); font-size: 12px; letter-spacing: 0;
+  color: var(--dim); 
 }
 
 /* ── PC — 왼쪽 목록(고정) + 오른쪽 가사 ───────────────── */
@@ -1688,7 +1688,7 @@ body[data-view="mobile"] .ly-sheet {
 body[data-view="mobile"] .ly-head { padding: 14px 16px 11px; gap: 12px; }
 /* v253p — 모바일 앨범 전환 바: 이웃 앨범 제목은 접고(폭 절약) 화살표·라벨만 */
 body[data-view="mobile"] .ly-albs { padding: 3px 10px 0; gap: 4px; }
-body[data-view="mobile"] .ly-albbtn { height: 34px; padding: 0 2px 2px; gap: 5px; font-size: 12px; letter-spacing: 0.08em; }
+body[data-view="mobile"] .ly-albbtn { height: 34px; padding: 0 2px 2px; gap: 5px; font-size: 12px; letter-spacing: 0; }
 body[data-view="mobile"] .ly-albbtn .t { display: none; }
 /* v253p (#22436-3) — 앨범 선택은 가운데 정렬 (좌우 이전·다음 버튼 사이 한가운데) */
 body[data-view="mobile"] .ly-albsel { height: 34px; gap: 6px; justify-content: center; }
@@ -1696,10 +1696,10 @@ body[data-view="mobile"] .ly-albsel .selwrap { max-width: 100%; }
 body[data-view="mobile"] .ly-albsel select { font-size: 14px; padding: 2px 16px 3px 1px; text-align: center; }
 body[data-view="mobile"] .ly-albsel .ly-measure { font-size: 14px; }
 body[data-view="mobile"] .ly-albsel .lab { display: none; }
-body[data-view="mobile"] .ly-ix { font-size: 12px; letter-spacing: 0.1em; gap: 8px; }
+body[data-view="mobile"] .ly-ix { font-size: 12px; letter-spacing: 0; gap: 8px; }
 body[data-view="mobile"] .ly-ix span { display: none; }
 body[data-view="mobile"] .ly-tt { margin-top: 5px; font-size: 17px; -webkit-line-clamp: 2; }
-body[data-view="mobile"] .ly-sub { font-size: 12px; letter-spacing: 0.08em; }
+body[data-view="mobile"] .ly-sub { font-size: 12px; letter-spacing: 0; }
 body[data-view="mobile"] .ly-close { height: 30px; padding: 0 9px; }
 body[data-view="mobile"] .ly-close em { display: none; }
 body[data-view="mobile"] .ly-nav { padding: 8px 12px; }
@@ -1725,8 +1725,8 @@ body[data-view="mobile"] .dg-d-acts #dg-next2 { grid-area: 2 / 2; }
 .dg-ms-btns { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
 body[data-view="mobile"] .dg-ms-meta { display: none; }
 body[data-view="mobile"] .dg-ms-btns { flex: 1 1 auto; }
-body[data-view="mobile"] .dg-ms-btns .dg-lybtn { flex: 0 0 auto; padding: 9px 11px; font-size: 12px; letter-spacing: 0.08em; }
-body[data-view="mobile"] .dg-ms-btns .dg-ms-btn { flex: 1 1 auto; justify-content: center; padding: 9px 10px; font-size: 12px; letter-spacing: 0.08em; gap: 8px; }
+body[data-view="mobile"] .dg-ms-btns .dg-lybtn { flex: 0 0 auto; padding: 9px 11px; font-size: 12px; letter-spacing: 0; }
+body[data-view="mobile"] .dg-ms-btns .dg-ms-btn { flex: 1 1 auto; justify-content: center; padding: 9px 10px; font-size: 12px; letter-spacing: 0; gap: 8px; }
 
 /* ── 트랙 행 — 곡명·가사 칩이 가사를 열고 끝의 ↗ 만 유튜브 ── */
 .dg-tr { grid-template-columns: 26px minmax(0, 1fr) auto auto auto; }
@@ -1745,8 +1745,8 @@ body[data-view="mobile"] .dg-tr { grid-template-columns: 20px minmax(0, 1fr) aut
   flex: 0 0 auto;
   padding: 3px 6px 2px;
   border: 1px solid var(--hair-2);
-  font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; color: var(--dim);
-  text-transform: uppercase; white-space: nowrap;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0; color: var(--dim);
+   white-space: nowrap;
   transition: background .18s ease, color .18s ease, border-color .18s ease;
 }
 .dg-tr-ly:hover, .dg-tr-ly:focus-visible { background: var(--accent); border-color: var(--accent); color: #050505; }
@@ -1810,7 +1810,7 @@ body[data-view="mobile"] .ly-l { padding: 1px 0; }
   height: 34px; padding: 0 2px;
   border: 0; border-bottom: 1px solid transparent;
   background: none; color: var(--dim);
-  font-family: var(--mono); font-size: 12px; letter-spacing: 0.088em;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0;
   transition: color .18s ease, border-color .18s ease;
 }
 .ly-count .lct { white-space: nowrap; }
@@ -1837,7 +1837,7 @@ body[data-view="mobile"] .ly-count { height: 30px; font-size: 12px; }
   border-bottom: 1px solid var(--hair);
 }
 .la-phtx { min-width: 0; display: flex; flex-direction: column; gap: 5px; }
-.la-pix { font-family: var(--mono); font-size: 12px; letter-spacing: 0.104em; color: var(--accent-ink); }
+.la-pix { font-family: var(--mono); font-size: 12px; letter-spacing: 0; color: var(--accent-ink); }
 .la-ptt {
   font-size: 14px; line-height: 1.3; letter-spacing: -.01em; color: var(--ink);
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
@@ -1884,7 +1884,7 @@ body[data-view="mobile"] .la-pb { padding: 12px 14px 20px; }
   padding-bottom: 10px; margin-bottom: 12px;
   border-bottom: 1px solid var(--hair);
 }
-.la-fk { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; color: var(--dim); text-transform: uppercase; }
+.la-fk { font-family: var(--mono); font-size: 12px; letter-spacing: 0; color: var(--dim);  }
 .la-vt { font-size: 12.5px; color: var(--dim); letter-spacing: -.005em; }
 .la-card {
   padding: 12px 0 13px;
@@ -1896,12 +1896,12 @@ body[data-view="mobile"] .la-pb { padding: 12px 14px 20px; }
 .la-card.is-new { background: var(--la-sel); }
 .la-cm { display: flex; align-items: center; gap: 8px; }
 .la-ln {
-  font-family: var(--mono); font-size: 12px; letter-spacing: 0.084em; color: var(--dim);
-  text-transform: uppercase;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0; color: var(--dim);
+  
 }
 .la-cat {
-  font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em;
-  padding: 2px 5px 1px; text-transform: uppercase;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0;
+  padding: 2px 5px 1px; 
   border: 1px solid transparent;
 }
 .la-cat.c-punch { color: var(--accent-ink); background: rgba(255, 107, 19, .12); }
@@ -1917,7 +1917,7 @@ body[data-theme="light"] .la-cat.c-punch { background: rgba(255, 107, 19, .14); 
 .la-cf {
   margin-top: 10px;
   display: flex; align-items: center; gap: 9px; flex-wrap: wrap;
-  font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--dim);
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0; color: var(--dim);
 }
 .la-nk { color: var(--dim); }
 .la-dt { color: var(--dim); }
@@ -1926,7 +1926,7 @@ body[data-theme="light"] .la-cat.c-punch { background: rgba(255, 107, 19, .14); 
   display: inline-flex; align-items: center; gap: 4px;
   padding: 3px 6px 2px;
   border: 1px solid var(--hair-2); background: none;
-  font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; color: var(--dim);
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0; color: var(--dim);
   transition: color .16s ease, border-color .16s ease, background .16s ease;
 }
 .la-up b { font-weight: 700; font-size: 12px; }
@@ -1936,7 +1936,7 @@ body[data-theme="light"] .la-cat.c-punch { background: rgba(255, 107, 19, .14); 
 .la-src:hover, .la-src:focus-visible { color: var(--ink); border-bottom-color: var(--accent); }
 .la-del {
   border: 0; background: none; padding: 0;
-  font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--tone-orange, #FF4800);
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0; color: var(--tone-orange, #FF4800);
   border-bottom: 1px solid transparent;
 }
 .la-del:hover, .la-del:focus-visible { border-bottom-color: currentColor; }
@@ -1949,7 +1949,7 @@ body[data-theme="light"] .la-cat.c-punch { background: rgba(255, 107, 19, .14); 
   width: 100%; margin-top: 12px;
   padding: 9px 10px;
   border: 1px solid var(--hair-2); background: none; color: var(--dim);
-  font-family: var(--mono); font-size: 12px; letter-spacing: 0.084em;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0;
   transition: color .18s ease, border-color .18s ease, background .18s ease;
 }
 .la-add:hover, .la-add:focus-visible { border-color: var(--accent); color: var(--accent-ink); }
@@ -1959,7 +1959,7 @@ body[data-theme="light"] .la-cat.c-punch { background: rgba(255, 107, 19, .14); 
 /* ── 해석 작성 폼 ─────────────────────────────────────── */
 .la-form { display: flex; flex-direction: column; gap: 10px; }
 .la-fh { display: flex; align-items: baseline; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--hair); }
-.la-fr { font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.08em; color: var(--accent-ink); }
+.la-fr { font-family: var(--mono); font-size: 12.5px; letter-spacing: 0; color: var(--accent-ink); }
 .la-fstep { margin-left: auto; display: inline-flex; gap: 4px; }
 .la-fstep button {
   width: 22px; height: 22px;
@@ -1971,7 +1971,7 @@ body[data-theme="light"] .la-cat.c-punch { background: rgba(255, 107, 19, .14); 
 .la-chip {
   padding: 4px 7px 3px;
   border: 1px solid var(--hair-2); background: none;
-  font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--dim);
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0; color: var(--dim);
   transition: color .16s ease, border-color .16s ease, background .16s ease;
 }
 .la-chip:hover, .la-chip:focus-visible { color: var(--ink); border-color: var(--ink); }
@@ -1994,7 +1994,7 @@ body[data-theme="light"] .la-cat.c-punch { background: rgba(255, 107, 19, .14); 
 .la-cancel, .la-save, .la-pinok {
   padding: 7px 11px 6px;
   border: 1px solid var(--hair-2); background: none; color: var(--dim);
-  font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0;
 }
 .la-cancel:hover, .la-cancel:focus-visible { color: var(--ink); border-color: var(--ink); }
 .la-save { border-color: var(--accent); color: var(--accent-ink); }
@@ -2005,8 +2005,8 @@ body[data-theme="light"] .la-cat.c-punch { background: rgba(255, 107, 19, .14); 
 .la-opline { margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--hair); }
 .la-optoggle {
   border: 0; background: none; padding: 0;
-  font-family: var(--mono); font-size: 12px; letter-spacing: 0.092em; color: var(--dim);
-  text-transform: uppercase;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0; color: var(--dim);
+  
 }
 .la-optoggle:hover, .la-optoggle:focus-visible { color: var(--dim); }
 .la-op { margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--hair); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -2019,15 +2019,15 @@ body[data-theme="light"] .la-cat.c-punch { background: rgba(255, 107, 19, .14); 
   display: flex; align-items: baseline; justify-content: space-between;
   padding-bottom: 10px; margin-bottom: 12px;
   border-bottom: 1px solid var(--ink);
-  font-family: var(--mono); font-size: 12px; letter-spacing: 0.092em; color: var(--dim);
-  text-transform: uppercase;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0; color: var(--dim);
+  
 }
 .la-listhead b { font-size: 13px; color: var(--accent-ink); letter-spacing: 0.02em; }
 .la-grp { margin-bottom: 14px; }
 .la-grp-t {
   margin-bottom: 4px;
-  font-family: var(--mono); font-size: 12px; letter-spacing: 0.084em; color: var(--dim);
-  text-transform: uppercase;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0; color: var(--dim);
+  
 }
 .la-item {
   display: grid; grid-template-columns: auto auto; align-items: baseline; gap: 5px 7px;
@@ -2115,14 +2115,14 @@ body[data-view="pc"] .ly-l:hover::after { opacity: .62; }
   flex: 0 0 auto;
   padding: 3px 6px 2px;
   border: 1px solid var(--hair-2); background: none;
-  font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0;
   color: var(--dim); white-space: nowrap;
   transition: background .18s ease, color .18s ease, border-color .18s ease;
 }
 .dg-frow-ly:hover, .dg-frow-ly:focus-visible { background: var(--accent); border-color: var(--accent); color: #050505; }
 .dg-frow-ly:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
 .dg-frow-ly.is-off { border-color: transparent; color: var(--dim); cursor: default; }
-body[data-view="mobile"] .dg-frow-ly { padding: 3px 5px 2px; font-size: 12px; letter-spacing: 0.04em; }
+body[data-view="mobile"] .dg-frow-ly { padding: 3px 5px 2px; font-size: 12px; letter-spacing: 0; }
 
 /* ── 가사 모달 — 피처링 한 곡 모드 ─────────────────────────── */
 /* v257p (#22917) — 피처링 모드도 앨범 모달과 같은 상단 전환 바를 쓴다(145곡 사이 이동).
@@ -2145,7 +2145,7 @@ body.ly-feat .ly-nav { display: none !important; }
   padding: 0 0 2px;
   border: 0; border-bottom: 1px solid currentColor;
   background: none !important;
-  font-size: 12px; letter-spacing: 0.04em;
+  font-size: 12px; letter-spacing: 0;
   opacity: .95;
 }
 .la-cat.c-punch { color: var(--accent-ink); }
@@ -2176,15 +2176,15 @@ body.ly-feat .ly-nav { display: none !important; }
 .la-src.is-text:hover { color: var(--dim); border-bottom-color: var(--hair-2); }
 
 /* ── ③ 글씨 크기 — PC 패널 ───────────────────────────────── */
-.la-pix { font-size: 12px; letter-spacing: 0.1em; }
+.la-pix { font-size: 12px; letter-spacing: 0; }
 .la-ptt { font-size: 15.5px; }
 .la-px { width: 30px; height: 30px; font-size: 13px; }
 .la-ph { padding: 18px 18px 14px; }
 .la-pb { padding: 16px 18px 28px; }
 .la-vh { padding-bottom: 12px; margin-bottom: 14px; }
-.la-fk { font-size: 12px; letter-spacing: 0.092em; }
+.la-fk { font-size: 12px; letter-spacing: 0; }
 .la-vt { font-size: 14px; }
-.la-ln { font-size: 12px; letter-spacing: 0.08em; }
+.la-ln { font-size: 12px; letter-spacing: 0; }
 .la-tx { font-size: 15px; line-height: 1.7; margin-top: 10px; }
 .la-cf { font-size: 12.5px; gap: 10px; margin-top: 12px; }
 .la-src { font-size: 12.5px; }
@@ -2193,7 +2193,7 @@ body.ly-feat .ly-nav { display: none !important; }
 .la-del { font-size: 12.5px; }
 .la-card { padding: 14px 0 15px; }
 .la-empty { font-size: 15px; line-height: 1.7; }
-.la-add { font-size: 12.5px; letter-spacing: 0.08em; padding: 12px 10px; }
+.la-add { font-size: 12.5px; letter-spacing: 0; padding: 12px 10px; }
 .la-form { gap: 12px; }
 .la-fh { padding-bottom: 10px; }
 .la-fr { font-size: 14px; }
@@ -2202,13 +2202,13 @@ body.ly-feat .ly-nav { display: none !important; }
 .la-nick::placeholder, .la-body::placeholder, .la-pin::placeholder { font-size: 14px; }
 .la-body { min-height: 104px; line-height: 1.65; }
 .la-msg { font-size: 14px; line-height: 1.55; }
-.la-cancel, .la-save, .la-pinok { font-size: 12.5px; letter-spacing: 0.08em; padding: 9px 13px 8px; }
+.la-cancel, .la-save, .la-pinok { font-size: 12.5px; letter-spacing: 0; padding: 9px 13px 8px; }
 .la-op .la-pin { font-size: 15px; padding: 8px 9px; }
 .la-op .la-msg { font-size: 12.5px; }
 .la-optoggle { font-size: 12.5px; }
 .la-listhead { font-size: 12px; }
 .la-listhead b { font-size: 14.5px; }
-.la-grp-t { font-size: 12px; letter-spacing: 0.08em; }
+.la-grp-t { font-size: 12px; letter-spacing: 0; }
 .la-itx { font-size: 14px; line-height: 1.55; }
 .la-item { padding: 10px 0 9px; }
 
@@ -2454,7 +2454,7 @@ body[data-view="mobile"] .dg-tr-ly { font-size: 12px; }
   display: inline-flex; align-items: center;
   padding: 0 0 4px; margin-right: 6px;
   border: 0; border-bottom: 1px solid transparent; background: none;
-  font-family: var(--mono); font-size: 12px; letter-spacing: 0.088em;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0;
   color: var(--dim); white-space: nowrap;
   transition: color .18s ease, border-color .18s ease;
 }
@@ -2465,10 +2465,10 @@ body[data-view="mobile"] .dg-tr-ly { font-size: 12px; }
 
 /* 닫기 `✕ ESC` — 박스 없이, 글자만 크게 */
 .ly-close span { font-size: 17px; line-height: 1; }
-.ly-close { font-size: 12px; letter-spacing: 0.088em; }
+.ly-close { font-size: 12px; letter-spacing: 0; }
 .ly-close em { font-size: 12px; }
 
-body[data-view="mobile"] .ly-mode { font-size: 12px; letter-spacing: 0.08em; padding: 0 0 3px; margin-right: 2px; }
+body[data-view="mobile"] .ly-mode { font-size: 12px; letter-spacing: 0; padding: 0 0 3px; margin-right: 2px; }
 body[data-view="mobile"] .ly-close span { font-size: 19px; }
 body[data-view="mobile"] .la-px { font-size: 17px; padding: 0 2px 4px; }
 .la-px { font-size: 15px; padding: 0 2px 4px; }
@@ -2490,14 +2490,14 @@ body[data-view="mobile"] .la-px { font-size: 17px; padding: 0 2px 4px; }
    ══════════════════════════════════════════════════════════════ */
 .ly-l.is-sec {
   margin-top: 28px; margin-bottom: 3px;
-  font-family: var(--mono); font-size: 12px; letter-spacing: 0.092em;
-  color: var(--dim); text-transform: uppercase;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0;
+  color: var(--dim); 
   line-height: 1.5;
 }
 .ly-l.is-sec:first-child { margin-top: 2px; }
 .ly-l.is-sec.has-an { color: var(--ink-2); }
 .ly-l.is-gap { margin: 6px 0; }
-body[data-view="mobile"] .ly-l.is-sec { margin-top: 22px; font-size: 12px; letter-spacing: 0.084em; }
+body[data-view="mobile"] .ly-l.is-sec { margin-top: 22px; font-size: 12px; letter-spacing: 0; }
 body[data-view="mobile"] .ly-l.is-gap { margin: 5px 0; }
 
 /* ══════════════════════════════════════════════════════════════
@@ -2548,7 +2548,7 @@ body[data-view="mobile"] .ly-albs .ly-albbtn { overflow: hidden; }
 .ly-sub { text-align: left; }
 
 /* ── v257p (#22985) — `해석 N개` 버튼과 앨범 해석 목록 ─────── */
-.ly-count { font-size: 12px; letter-spacing: 0.084em; height: 38px; }
+.ly-count { font-size: 12px; letter-spacing: 0; height: 38px; }
 .ly-count b { font-size: 15px; padding: 0 3px; }
 body[data-view="mobile"] .ly-count { font-size: 12px; height: 32px; }
 body[data-view="mobile"] .ly-count b { font-size: 14px; }
@@ -2670,7 +2670,7 @@ body[data-theme="light"] .ly-sheet {
 .ly-l.is-sec {
   color: var(--ly-sec);
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0;
 }
 .ly-l.is-sec.has-an { color: var(--ly-sec); }
 
@@ -2685,4 +2685,4 @@ body[data-view="mobile"] .ly-trkh {
   padding-left: 16px; padding-right: 16px;
 }
 body[data-view="mobile"] .ly-tx { font-size: 15.5px; line-height: 2.04; }
-body[data-view="mobile"] .ly-l.is-sec { letter-spacing: 0.092em; }
+body[data-view="mobile"] .ly-l.is-sec { letter-spacing: 0; }

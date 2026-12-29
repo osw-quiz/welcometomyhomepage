@@ -5,9 +5,9 @@
 body .bar-link, body .bar-quiz { font-family: var(--sans); font-size: 14.5px; font-weight: 500; letter-spacing: -.01em; color: var(--ink-2); }
 body .bar-quiz { font-weight: 700; color: var(--ink); }
 body .viewsw { border: 0; gap: 2px; }
-body .viewsw-btn, body .viewsw-btn + .viewsw-btn { border: 0; background: none; color: var(--dim); font-size: 12px; letter-spacing: .04em; padding: 12px 6px; }
+body .viewsw-btn, body .viewsw-btn + .viewsw-btn { border: 0; background: none; color: var(--dim); font-size: 12px; letter-spacing: 0; padding: 12px 6px; }
 body .viewsw-btn[aria-pressed="true"] { background: none; color: var(--ink); font-weight: 700; }
-body .theme-btn { font-size: 12px; letter-spacing: .04em; }
+body .theme-btn { font-size: 12px; letter-spacing: 0; }
 body[data-view="mobile"] .viewsw-btn { padding: 14px 6px; font-size: 12px; }
 
 /* ── 첫 화면 ── */
@@ -15,7 +15,7 @@ body[data-view="mobile"] .hero-top { border-bottom: 0; padding-bottom: 0; }
 body[data-view="pc"] .hero-foot { padding-top: 40px; }
 body .spec { border: 0; }
 body .spec li, body[data-view="mobile"] .spec li { border: 0; padding: 0; }
-body .spec span { text-transform: uppercase; }
+body .spec span {  }
 body[data-view="pc"] .spec b, body[data-view="pc"] .spec b.num { font-size: 19px; font-family: var(--sans); font-weight: 700; letter-spacing: -.02em; }
 body[data-view="mobile"] .spec { grid-template-columns: auto auto auto; justify-content: space-between; }
 .hero-portrait { overflow: visible; }
@@ -166,7 +166,7 @@ body[data-theme="light"] .dr-c { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .14);
 body[data-view="mobile"] #timeline { scroll-margin-top: 30px; }
 
 /* 좁은 창에서 PC 화면을 볼 때도 상단 메뉴가 고정되게 한다 (가로 스크롤은 html 이 맡는다) */
-@media (max-width: 1140px) { html body[data-view="pc"] { overflow-x: visible !important; } }
+@media (max-width: 1140px) and (hover: none) { html body[data-view="pc"] { overflow-x: visible !important; } }
 
 /* 스튜디오 조명: 첫 화면 아래 경계에서 잘리지 않고 시간축 쪽으로 자연스럽게 사라진다 (위·좌우는 그대로 자른다) */
 .hero { overflow: visible; overflow-x: clip; clip-path: inset(0 0 -100vh); }
@@ -202,7 +202,7 @@ body[data-view="mobile"] #grid .card-mob-full-tt { font-size: 17px; line-height:
 /* 히어로 문장: 타임라인에서 떼어 사진 아래 가운데에 둔다 */
 .quote { text-align: center; color: var(--ink); }
 .quote-tx { display: block; word-break: keep-all; text-wrap: balance; }
-.quote-song { display: block; font-family: var(--mono); font-size: 12.5px; letter-spacing: .08em; color: var(--dim); }
+.quote-song { display: block; font-family: var(--mono); font-size: 12.5px; letter-spacing: 0; color: var(--dim); }
 body[data-view="pc"] .quote { padding: 144px 0 16px; }
 body[data-view="pc"] .quote-tx { font-size: 46px; line-height: 1.35; letter-spacing: -.045em; }
 body[data-view="pc"] .quote-song { margin-top: 22px; }
@@ -417,3 +417,23 @@ body[data-view="mobile"] :is(.dg-navjump, .sort button, #more-btn, #more-all, #s
 body[data-view="mobile"] .dg-navjump.is-show { overflow: visible; }
 .lib-chips:empty { min-height: 86px; }
 body[data-view="mobile"] .lib-chips:empty { min-height: 114px; }
+
+/* ── 디자인 점검에서 고친 것 (v317) ── */
+:is(.tlc-y, .tl-yr, .src-d, .aw-y, .cnt, .dg-count, .more-n, .visits b, .lib-tab b, .foot-dl dd) { font-variant-numeric: tabular-nums; }
+:is(h1, h2, h3) { text-wrap: balance; }
+.dg-jump-g { display: none; }
+.visits i { display: inline-block; width: 14px; }
+.foot-end-r { display: inline-flex; flex-wrap: wrap; gap: 6px 22px; }
+.ar-float-fold:hover { background: var(--ink); color: var(--bg); }
+button:disabled, button[disabled] { cursor: not-allowed; }
+:is(.la-save, .op-stamp, .op-save, .op-del, .op-del-yes, .op-del-no, .op-ok):disabled { opacity: 1; background: transparent; border-color: var(--hair-2); color: var(--dim); box-shadow: none; }
+.card:hover .c-thumb img, .dg-gcell:hover .dg-gcell-art img, :is(.dg-frow:hover, .dg-frow:focus-visible) .dg-frow-art img { transform: none; }
+body[data-view="mobile"] .hero-foot { grid-template-columns: minmax(0, 1fr); }
+.portrait-light-tag { transition: color .25s ease, border-color .25s ease; }
+/* 좁은 PC 창: 옆으로 밀리지 않게 */
+@media (max-width: 1140px) and (hover: hover) {
+  html:has(body[data-view="pc"]), html body[data-view="pc"] { overflow-x: clip !important; min-width: 0 !important; }
+  body[data-view="pc"] .bar-brand .brand-sp, body[data-view="pc"] .th-tx { display: none; }
+  body[data-view="pc"] .m-word { font-size: clamp(56px, 8vw, 88px); }
+  body[data-view="pc"] .m-tag { font-size: 20px; }
+}

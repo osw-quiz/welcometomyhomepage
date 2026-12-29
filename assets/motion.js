@@ -86,7 +86,7 @@
     var on = tabs.filter(function (b) { return b.getAttribute('aria-selected') === 'true'; })[0], late = tabs.indexOf(on) >= max;
     tabs.forEach(function (b, i) { var x = i >= (late ? max - 1 : max) && b !== on; b.classList.toggle('is-x', x); if (x) hid++; });
     host.classList.toggle('open', open);
-    more.textContent = open ? '접기 ↑' : '더 보기 +' + hid; more.setAttribute('aria-expanded', String(open));
+    more.textContent = open ? '접기' : '더 보기 +' + hid; more.setAttribute('aria-expanded', String(open));
   }
   more.onclick = function () { open = !open; set(); };
   host.addEventListener('click', function (e) { if (e.target.closest('.tab') && open) { open = false; setTimeout(set); } });

@@ -41,6 +41,6 @@
   var b = document.getElementById('tl-all'); if (!b) return;
   b.addEventListener('click', function () {
     var on = b.parentNode.classList.toggle('is-open');
-    b.textContent = on ? '접기 ↑' : '모두 보기'; b.setAttribute('aria-expanded', on);
+    b.textContent = on ? '접기' : '모두 보기'; b.setAttribute('aria-expanded', on);
   });
 })();

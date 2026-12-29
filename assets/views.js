@@ -38,7 +38,7 @@
   function gridFold() {
     var g = document.getElementById('dg-grid'), b = document.createElement('button'), all = false;
     b.type = 'button'; b.className = 'more-more gx'; g.appendChild(b);
-    function set() { g.classList.toggle('all', all); b.textContent = all ? '접기 ↑' : '전체 ' + N + '장 보기 ↓'; b.setAttribute('aria-expanded', String(all)); }
+    function set() { g.classList.toggle('all', all); b.textContent = all ? '접기' : '전체 ' + N + '장 보기'; b.setAttribute('aria-expanded', String(all)); }
     b.onclick = function (e) { e.stopPropagation(); all = !all; set(); if (!all) document.getElementById('dg-modes').scrollIntoView({ behavior: MO ? 'smooth' : 'auto', block: 'center' }); };
     set();
   }
@@ -193,7 +193,7 @@
     function pick(i) {
       if (i === cur) return; cur = i; var r = REL[i];
       it.forEach(function (c, k) { c.classList.toggle('is-cur', k === i); });
-      cap.firstChild.textContent = r.title; cap.lastChild.textContent = r.artist + ' · ' + r.year;
+      cap.firstChild.textContent = r.title; cap.lastChild.textContent = r.artist + ', ' + r.year;
       if (MO) { cap.style.animation = 'none'; cap.offsetWidth; cap.style.animation = ''; }
       go();
     }
@@ -245,14 +245,14 @@
     function show(i) {
       if (i === cur) return; var o = g.querySelector('i.on'); if (o) o.classList.remove('on');
       cur = i; var f = F[i], c = g.querySelector('i[data-i="' + i + '"]'); c.classList.add('on');
-      art.innerHTML = bigImg(f, E); tb.textContent = f.title; ts.textContent = f.artist + ' · ' + f.year;
-      bt.innerHTML = (f.ly ? '<button type="button" data-feat-ly="' + i + '">가사 보기</button>' : '') + '<a href="' + E(f.url) + '" target="_blank" rel="noopener noreferrer">듣기 ↗</a>' + (sel ? '<button type="button" class="fs-all">전체 ' + F.length + '곡 보기</button>' : '');
+      art.innerHTML = bigImg(f, E); tb.textContent = f.title; ts.textContent = f.artist + ', ' + f.year;
+      bt.innerHTML = (f.ly ? '<button type="button" data-feat-ly="' + i + '">가사 보기</button>' : '') + '<a href="' + E(f.url) + '" target="_blank" rel="noopener noreferrer">듣기</a>' + (sel ? '<button type="button" class="fs-all">전체 ' + F.length + '곡 보기</button>' : '');
     }
     var tp = el.querySelector('.fs-t');
     function tip(c) {              /* 마우스 바로 위에 곡 이름. 고른 뒤에는 큰 제목은 그대로 두고 이 이름만 따라다닌다 */
       tp.classList.toggle('on', !!c); if (!c) return;
       var f = F[+c.dataset.i], r = c.getBoundingClientRect(), o = el.getBoundingClientRect();
-      tp.textContent = f.title + ' · ' + f.artist; var w = tp.offsetWidth / 2;
+      tp.textContent = f.title + ', ' + f.artist; var w = tp.offsetWidth / 2;
       tp.style.left = Math.max(w, Math.min(o.width - w, r.left + r.width / 2 - o.left)) + 'px'; tp.style.top = r.top - o.top - 8 + 'px';
     }
     function near(x, y) {          /* 손가락 아래 가장 가까운 커버 */
@@ -283,7 +283,7 @@
     var fw = fm.querySelector('.fm-w'), fc = fm.querySelector('.fm-c'), fb = fm.querySelectorAll('.fm-n button'), fs = fm.querySelectorAll('.fm-h button');
     function song(i) {
       fp = i; var f = F[i]; [].forEach.call(fw.children, function (b) { b.setAttribute('aria-pressed', String(+b.dataset.i === i)); });
-      fc.innerHTML = '<p><b>' + E(f.title) + '</b><span>' + E(f.artist) + '</span></p><p class="fs-b">' + (f.ly ? '<button type="button" data-feat-ly="' + i + '">가사 보기</button>' : '') + '<a href="' + E(f.url) + '" target="_blank" rel="noopener noreferrer">듣기 ↗</a></p>';
+      fc.innerHTML = '<p><b>' + E(f.title) + '</b><span>' + E(f.artist) + '</span></p><p class="fs-b">' + (f.ly ? '<button type="button" data-feat-ly="' + i + '">가사 보기</button>' : '') + '<a href="' + E(f.url) + '" target="_blank" rel="noopener noreferrer">듣기</a></p>';
     }
     function yr(k, still) {
       k = Math.max(0, Math.min(ys.length - 1, k)); if (k === at) return;

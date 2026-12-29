@@ -32,7 +32,7 @@ html { font-synthesis: none; }
 }
 .c-n {
   font-family: var(--mono); font-size: 12px; font-weight: 400;
-  letter-spacing: 0.04em; color: var(--dim);
+  letter-spacing: 0; color: var(--dim);
 }
 .c-cat {
   margin-left: auto;
@@ -240,6 +240,6 @@ body[data-view="pc"] .dg-ms-mid { grid-template-columns: minmax(0, 1fr); }
    크기(42px · 모바일 28px)와 자간(-.025em)은 styles.css 에 있다.
    ──────────────────────────────────────────────────────────────────────── */
 /* v250p — 번호 옆 영어 라벨 자간을 넓혀(index .1em → .32em) 에디토리얼하게. 숫자·슬래시는 그대로 */
-.sec-no { letter-spacing: 0.12em; }
+.sec-no { letter-spacing: 0; }
 .sec-no .sec-idx, .sec-no .slash { letter-spacing: 0; }
-.sec-meta { letter-spacing: 0.08em; }
+.sec-meta { letter-spacing: 0; }

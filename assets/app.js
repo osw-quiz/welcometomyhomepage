@@ -350,7 +350,7 @@
     host.dataset.collapsed = 'true';
     var tally = document.getElementById('aw-tally');
     if (tally && D.awardStats) {
-      tally.innerHTML = '수상 <b>' + D.awardStats.win + '</b> · 후보 <b>' + D.awardStats.nom + '</b>';
+      tally.innerHTML = '수상 <b>' + D.awardStats.win + '</b>, 후보 <b>' + D.awardStats.nom + '</b>';
     }
     var n = document.getElementById('aw-more-n');
     if (n) n.textContent = '(' + rows.length + '건)';
@@ -522,7 +522,7 @@
         kind = TYPE_KO[it.type] || it.catKo || '자료';
         isMeta = true;
       }
-      if (!body && !kind && it.channel) body = it.channel + (it.date ? ' · ' + fmt(it.date) : '');
+      if (!body && !kind && it.channel) body = it.channel + (it.date ? ', ' + fmt(it.date) : '');
       var src = [it.channel, fmt(it.date), it.ts].filter(Boolean).join(', ');
       var href = it.url || '#archive';
       var vid = ytVid(href);
@@ -535,11 +535,11 @@
                 '<span class="xp-veil" aria-hidden="true"></span>' +
                 '<span class="xp-top"><i class="xp-ava" aria-hidden="true">▶</i><span class="xp-ch">' + esc(it.channel || 'YouTube') + '</span></span>' +
               '</span>' +
-              '<span class="xp-sub">' + esc(src) + ' · ' + footLabel(it) + ' 열기 ↗</span>' +
+              '<span class="xp-sub">' + esc(src) + ', ' + footLabel(it) + ' 열기</span>' +
             '</a>'
           : '<a class="card-mob-ext" href="' + href + '" target="_blank" rel="noopener">' +
               '<span>' + esc(src) + '</span>' +
-              '<span class="c-go"><span class="c-go-tx">' + footLabel(it) + '</span><i class="c-go-ar" aria-hidden="true">↗</i></span>' +
+              '<span class="c-go"><span class="c-go-tx">' + footLabel(it) + '</span></span>' +
             '</a>';
         var thumbMini = vid
           ? '<span class="card-mob-mini"><img src="https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg" alt="" loading="lazy" decoding="async"></span>'
@@ -585,7 +585,7 @@
           : '<p class="c-q">' + (it.quote ? '“' : '') + sentLines(body).map(esc).join('<br>') + (it.quote ? '”' : '') + '</p>') +
         '<div class="c-foot"><span class="c-src">' + esc(src) + '</span>' +
         '<span class="c-go"><span class="c-go-tx">' + footLabel(it) + '</span>' +
-        '<i class="c-go-ar" aria-hidden="true">↗</i></span></div>' +
+        '</span></div>' +
         '</a>';
     }).join('');
 
@@ -653,10 +653,10 @@
       /* v237 — `q` 는 이 함수의 지역 변수가 아니라 #q 입력 요소를 가리키는 전역이었다.
          그래서 검색어가 비어도 `‘’ 검색 ·` 이 늘 붙었다. 지금 검색어로만 판단한다. */
       var hasQ = !!state.q.trim();
-      res.innerHTML = (hasQ ? '‘<b>' + esc(state.q.trim()) + '</b>’ 검색 · ' : '') +
+      res.innerHTML = (hasQ ? '‘<b>' + esc(state.q.trim()) + '</b>’ 검색, ' : '') +
         '<b>' + list.length + '</b>건' +
         (state.cat === 'all' && !hasQ ? '' : ' / 전체 ' + counts.all + '건') +
-        ' · ' + (state.sort === 'rel' ? '관련성순' : state.sort === 'desc' ? '최신순' : '오래된순');
+        ', ' + (state.sort === 'rel' ? '관련성순' : state.sort === 'desc' ? '최신순' : '오래된순');
     }
     syncMobileMeta(list.length);
     /* 새로 렌더된 카드도 같은 페이드 리듬으로 (28ms 스태거) */
@@ -761,7 +761,7 @@
         '<div class="src-xp"><div class="src-xp-clip"><div class="src-xp-card">' +
           '<a class="src-xp-hit" href="' + it.url + '" target="_blank" rel="noopener">' + thumb +
             '<span class="src-xp-foot"><span class="src-xp-meta">' + meta + '</span>' +
-            '<span class="src-xp-go">원문 열기 ↗</span></span></a>' +
+            '<span class="src-xp-go">원문 열기</span></span></a>' +
         '</div></div></div></li>';
     }).join('');
     var colsRendered = cols;
@@ -779,7 +779,7 @@
       if (moreN) moreN.innerHTML = '<b>' + shown.length + '</b> / ' + matched.length + '건 표시';
       if (moreBtn) {
         moreBtn.hidden = matched.length <= baseN;
-        moreBtn.textContent = srcState.all ? '접기 ↑' : ('모두 보기');
+        moreBtn.textContent = srcState.all ? '접기' : ('모두 보기');
       }
     }
   }
@@ -869,7 +869,7 @@
     var thTx = themeBtn ? themeBtn.querySelector('.th-tx') : null;
     function applyTheme(t) {
       document.body.setAttribute('data-theme', t);
-      if (thTx) thTx.textContent = t === 'dark' ? 'LIGHT' : 'DARK';
+      if (thTx) thTx.textContent = t === 'dark' ? 'Light' : 'Dark';
       try { localStorage.setItem('ja2_theme', t); } catch (e) {}
     }
     var savedTheme = 'dark';
@@ -1810,11 +1810,11 @@
         var tm = trackMeta[ev.track] || { ko: ev.track, en: '' };
         var hasCard = (D.items || []).some(function (x) { return x.id === ev.id; });
         var acts = '';
-        if (hasCard) acts += '<button class="xp-btn" type="button" data-xp-card="' + ev.id + '">기록 카드 ↓</button>';
-        if (ev.track === 'award') acts += '<button class="xp-btn" type="button" data-xp-aw="' + ev.year + '">수상 전적 ↓</button>';
+        if (hasCard) acts += '<button class="xp-btn" type="button" data-xp-card="' + ev.id + '">기록 카드</button>';
+        if (ev.track === 'award') acts += '<button class="xp-btn" type="button" data-xp-aw="' + ev.year + '">수상 전적</button>';
         if (ev.track === 'award' && AWARD_LINKS[ev.year]) {
           acts += '<a class="xp-btn xp-btn-go" href="' + AWARD_LINKS[ev.year] + '" target="_blank" rel="noopener">' +
-            '시상식 결과 ↗</a>';
+            '시상식 결과</a>';
         }
         var title = (mode === 'rail' || mode === 'side') ? '<h4 class="xp-tt">' + ev.text + '</h4>' : '';
         var closeBtn = (mode === 'side' && idx === 0) ? '<button class="xp-close" type="button" aria-label="세부정보 닫기">×</button>' : '';
@@ -2101,7 +2101,7 @@
   wire();
 
   /* 자동 버전 체크 — 새 버전 배포 시 스크롤 위치 유지하며 자동 새로고침 */
-  var SITE_VER = '316';
+  var SITE_VER = '317';
   (function restoreScrollAfterReload() {
     try {
       var savedY = sessionStorage.getItem('wthp_scroll_y');
@@ -2388,9 +2388,9 @@
     }
     var pending = tm.pendingVideos || 0;
     /* 두 덩이로 나눠 둔다 — PC는 `|`로 한 줄, 모바일은 두 줄로 각각 왼쪽에서 시작 */
-    setState('<span class="lstat-a">영상 대사 <b>' + nfmt(vid) + '</b>편 · <b>' + nfmt(seg) + '</b>구간' +
+    setState('<span class="lstat-a">영상 대사 <b>' + nfmt(vid) + '</b>편, <b>' + nfmt(seg) + '</b>구간' +
       (pending ? ' <em>· 색인 전 ' + nfmt(pending) + '편</em>' : '') + '</span>' +
-      '<span class="lstat-b">가사 <b>' + nfmt(songs) + '</b>곡 · <b>' + nfmt(lines) + '</b>줄</span>');
+      '<span class="lstat-b">가사 <b>' + nfmt(songs) + '</b>곡, <b>' + nfmt(lines) + '</b>줄</span>');
   }
   function paintTabs() {
     if (!tabsEl) return;
@@ -2693,7 +2693,7 @@
         '<p class="libr-meta">' + (h.v.channel ? '<span>' + esc(h.v.channel) + '</span>' : '') +
           (date ? '<i>·</i><span>' + date + '</span>' : '') + '</p>' +
         '<p class="libr-say">' + paint(h.text, h.ranges) + '</p>' +
-        '<a class="libr-go" href="' + link + '" target="_blank" rel="noopener">▶ ' + mmss(h.sec) + ' 바로 보기 <span aria-hidden="true">↗</span></a>' +
+        '<a class="libr-go" href="' + link + '" target="_blank" rel="noopener">▶ ' + mmss(h.sec) + ' 바로 보기</a>' +
       '</div></article>';
   }
 
@@ -2718,7 +2718,7 @@
     }
     var badge = s.kind === '피처링' ? '피처링' : (s.kind || '곡');
     var where = s.kind === '피처링'
-      ? (esc(s.ar || '') + (s.album ? ' · ' + esc(s.album) : ''))
+      ? (esc(s.ar || '') + (s.album ? ', ' + esc(s.album) : ''))
       : esc(s.album || '');
     var link = s.u || ('https://www.youtube.com/results?search_query=' +
       encodeURIComponent('JUSTHIS ' + (s.title || '')));
@@ -2732,7 +2732,7 @@
         '<p class="libr-meta">' + (where ? '<span>' + where + '</span>' : '') +
           (s.y ? '<i>·</i><span>' + esc(s.y) + '</span>' : '') + '</p>' +
         '<p class="libr-say lyr-say">' + parts.join('<br>') + '</p>' +
-        '<a class="libr-go" href="' + esc(link) + '" target="_blank" rel="noopener">▶ 곡 듣기 <span aria-hidden="true">↗</span></a>' +
+        '<a class="libr-go" href="' + esc(link) + '" target="_blank" rel="noopener">▶ 곡 듣기</a>' +
       '</div></article>';
   }
 
@@ -2752,8 +2752,8 @@
     }
     countEl.hidden = false;
     countEl.innerHTML = '“<b>' + esc(Q) + '</b>” — ' +
-      (ntr ? '영상 <b>' + Object.keys(nv).length + '</b>편 · 순간 <b>' + ntr + '</b>곳' : '') +
-      (ntr && nl ? ' · ' : '') +
+      (ntr ? '영상 <b>' + Object.keys(nv).length + '</b>편, 순간 <b>' + ntr + '</b>곳' : '') +
+      (ntr && nl ? ', ' : '') +
       (nl ? '가사 <b>' + nl + '</b>곡' : '') +
       ' <span style="opacity:.7">(' + ELAPSED + 'ms)</span>';
 

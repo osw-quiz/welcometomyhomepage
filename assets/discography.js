@@ -55,7 +55,7 @@
     if (r.kind === 'album' && /&/.test(r.artist || '')) return '합작 정규';
     return TYPE[r.kind] || r.kind;
   }
-  var FORM = { lp: 'LP', cd: 'CD', digital: 'DIGITAL' };
+  var FORM = { lp: 'LP', cd: 'CD', digital: 'Digital' };
 
   var state = {
     mode: 'shelf',
@@ -97,7 +97,7 @@
     return '<div class="dg-frow" data-frow="' + i + '">' +
       '<a class="dg-frow-hit" href="' + esc(f.url) + '" target="_blank" rel="noopener noreferrer"' +
         ' data-src="' + (yt ? 'yt' : 'am') + '" aria-label="' + esc(f.title + ', ' + f.artist + ', ' + f.year + ' — 새 창에서 원본 열기') + '"' +
-        ' title="' + esc(f.album + ' · ' + featDate(f) + ' · ' + srcName) + '"></a>' +
+        ' title="' + esc(f.album + ', ' + featDate(f) + ', ' + srcName) + '"></a>' +
       '<span class="dg-frow-art">' +
         (f.cover ? '<img src="' + f.cover + '" alt="" width="44" height="44" loading="lazy" decoding="async"' +
           ' style="transition-delay:' + ((i % 24) * 12) + 'ms">' : '') +
@@ -113,7 +113,7 @@
 
   /* ── 03 FEATURING — 접기/펼치기 (v149) ─────────────────
      처음에는 5줄(PC 10곡 · 모바일 5곡)만, 펼치면 전체 곡. 펼친 동안에는
-     하단 '접기'와 함께 화면 아래에 플로팅 '접기 ↑'가 따라다닌다(03/아카이브와 같은 방식). */
+     하단 '접기'와 함께 화면 아래에 플로팅 '접기'가 따라다닌다(03/아카이브와 같은 방식). */
   var FEAT_ROWS = 5;          /* 접힌 상태에서 남기는 줄 수 */
   var featOpen = false;
 
@@ -191,7 +191,7 @@
       moreBtn.hidden = featOpen || left <= 0;
       moreBtn.setAttribute('aria-expanded', String(!!featOpen));
       moreBtn.setAttribute('aria-controls', 'dg-feat-in');
-      moreBtn.innerHTML = isMobileView() ? '전체 ' + FEAT.length + '곡 보기 <span aria-hidden="true">↓</span>' : '나머지 ' + left + '곡 더 보기 <span aria-hidden="true">+' + left + '</span>';
+      moreBtn.innerHTML = isMobileView() ? '전체 ' + FEAT.length + '곡 보기' : '나머지 ' + left + '곡 더 보기 <span aria-hidden="true">+' + left + '</span>';
     }
     var fl = document.getElementById('dg-feat-fl');
     if (fl) fl.hidden = !featOpen;
@@ -273,13 +273,13 @@
     var thin = r.form === 'digital' ? ' data-thin="1"' : '';
     /* 뒷면도 같은 커버 — 링 반대편에서 음반 뒤가 카메라를 향할 때 커버가 그대로 보인다 */
     return '<span class="dg-obj" data-form="' + r.form + '"' + thin + ' style="' + st + '">' +
-      '<span class="dg-f dg-back" style="background-image:url(\'' + r.cover + '\')" aria-hidden="true"></span>' +
+      '<span class="dg-f dg-back" data-bg="' + r.cover + '" aria-hidden="true"></span>' +
       '<span class="dg-f dg-spine"><span class="dg-spine-tx">' + lbl + '</span></span>' +
       '<span class="dg-f dg-mouth" aria-hidden="true"></span>' +
       '<span class="dg-f dg-topf" aria-hidden="true"></span>' +
       '<span class="dg-f dg-botf" aria-hidden="true"></span>' +
       /* 링·셸프 커버는 eager + sync — 돌리는 순간 빈 카드가 뜨지 않게(init 에서 미리 디코드) */
-      '<span class="dg-f dg-front"><img src="' + r.cover + '" alt="' + esc(r.title + ' — ' + r.artist) +
+      '<span class="dg-f dg-front"><img data-src="' + r.cover + '" alt="' + esc(r.title + ' — ' + r.artist) +
       '" loading="eager" decoding="sync" draggable="false" width="900" height="900"></span>' +
       '</span>';
   }
@@ -329,7 +329,7 @@
       REL.map(function (r, i) {
         return '<div class="dg-gcell dg-item" data-i="' + i + '" role="button" tabindex="0" aria-label="' +
           esc(r.title + ', ' + r.year) + '"><span class="dg-gcell-art"><img src="' + r.cover +
-          '" alt="' + esc(r.title + ' — ' + r.artist) + '" loading="lazy" decoding="async" style="transition-delay:' + (i * 26) + 'ms"></span><span class="dg-gcell-t">' + esc(r.title) + '</span><span class="dg-gcell-a">' + esc(r.artist) + '</span><span class="dg-gcell-m"><b>' + esc(TYPE[r.kind] || r.kind) + '</b> ' + r.year + (r.form === 'digital' ? '' : ' · ' + esc(FORM[r.form])) + '</span></div>';
+          '" alt="' + esc(r.title + ' — ' + r.artist) + '" loading="lazy" decoding="async" style="transition-delay:' + (i * 26) + 'ms"></span><span class="dg-gcell-t">' + esc(r.title) + '</span><span class="dg-gcell-a">' + esc(r.artist) + '</span><span class="dg-gcell-m"><b>' + esc(TYPE[r.kind] || r.kind) + '</b> ' + r.year + (r.form === 'digital' ? '' : ', ' + esc(FORM[r.form])) + '</span></div>';
       }).join('') +
       '</div></div>' +
 
@@ -338,7 +338,7 @@
          펼치면 하단 접기 + 따라다니는 플로팅 접기 */
       '<div class="dg-view dg-feat" id="dg-feat" data-collapsed="true">' +
       '<div class="dg-feat-fl" id="dg-feat-fl" hidden><div class="dg-feat-fl-in">' +
-        '<button class="ar-float-fold" id="dg-feat-fold" type="button">접기 ↑</button>' +
+        '<button class="ar-float-fold" id="dg-feat-fold" type="button">접기</button>' +
       '</div></div>' +
       featSortHTML() +
       '<div class="dg-feat-in" id="dg-feat-in">' +
@@ -349,7 +349,7 @@
           '<p class="more-n" id="dg-feat-n">—</p>' +
           '<div class="more-btns">' +
             '<button class="more-more" id="dg-feat-more" type="button">나머지 곡 더 보기 <span aria-hidden="true">+</span></button>' +
-            '<button class="more-all" id="dg-feat-fold2" type="button" hidden>접기 ↑</button>' +
+            '<button class="more-all" id="dg-feat-fold2" type="button" hidden>접기</button>' +
           '</div>' +
         '</div>' +
       '</div></div>' +
@@ -811,21 +811,21 @@
     detail.innerHTML =
       '<div class="dg-d-l">' +
         /* v253p — 사용자 지시(#22227): 숫자 옆 `RELEASE / 30` 을 지우고 `01 · DIGITAL · 믹스테입` 만 */
-        '<p class="dg-d-ix"><b>' + num + '</b><span>' + (FORM[r.form]) + ' · ' + esc(TYPE[r.kind] || r.kind) + '</span></p>' +
+        '<p class="dg-d-ix"><b>' + num + '</b><span>' + (FORM[r.form]) + ', ' + esc(TYPE[r.kind] || r.kind) + '</span></p>' +
         '<h3 class="dg-d-tt">' + esc(r.title) + '</h3>' +
         '<p class="dg-d-ko">' + esc(r.artist) + '</p>' +
       '</div>' +
       '<div class="dg-d-r">' +
         '<dl class="dg-d-spec">' +
-          '<dt>발매</dt><dd>' + r.date.replace(/-/g, '.') + ' · ' + esc(r.label) + '</dd>' +
-          '<dt>수록</dt><dd>' + r.tracks.length + '곡 · ' + runtime(r) + '</dd>' +
-          '<dt>판본</dt><dd>' + esc(r.edShort || (r.editions || []).join(' · ')) + '</dd>' +
+          '<dt>발매</dt><dd>' + r.date.replace(/-/g, '.') + ', ' + esc(r.label) + '</dd>' +
+          '<dt>수록</dt><dd>' + r.tracks.length + '곡, ' + runtime(r) + '</dd>' +
+          '<dt>판본</dt><dd>' + esc(r.edShort || (r.editions || []).join(', ')) + '</dd>' +
         '</dl>' +
         '<div class="dg-d-acts">' +
           '<button class="dg-ghost dg-lybtn" type="button" id="dg-ly">가사 전체보기</button>' +
-          '<button class="dg-cta" type="button" id="dg-open">트랙 ' + r.tracks.length + '곡 보기 <span aria-hidden="true">↓</span></button>' +
+          '<button class="dg-cta" type="button" id="dg-open">트랙 ' + r.tracks.length + '곡 보기</button>' +
           '<button class="dg-ghost" type="button" id="dg-prev2">← 이전</button>' +
-          '<button class="dg-ghost" type="button" id="dg-next2">다음 →</button>' +
+          '<button class="dg-ghost" type="button" id="dg-next2">다음</button>' +
         '</div>' +
       '</div>';
     var o = $('#dg-open', detail);
@@ -869,7 +869,7 @@
     tracksBox.innerHTML =
       '<div class="dg-tr-head">' +
         '<p class="dg-tr-h"><em>TRACKLIST</em>' + esc(r.title) + '</p>' +
-        '<p class="dg-tr-sub">' + r.tracks.length + '곡 · 유튜브 ' + lk + '곡 연결</p>' +
+        '<p class="dg-tr-sub">' + r.tracks.length + '곡, 유튜브 ' + lk + '곡 연결</p>' +
       '</div>' +
       '<div class="dg-tr-list" style="--rows:' + half + '">' + rows + '</div>';
   }
@@ -885,12 +885,12 @@
         tracksBox.style.maxHeight = tracksBox.scrollHeight + 'px';
       });
       var o = $('#dg-open', detail);
-      if (o) o.textContent = '트랙 접기 ↑';
+      if (o) o.textContent = '트랙 접기';
     } else {
       tracksBox.style.maxHeight = '0px';
       tracksBox.classList.remove('is-open');
       var b = $('#dg-open', detail);
-      if (b) b.innerHTML = '트랙 ' + REL[state.focus].tracks.length + '곡 보기 <span aria-hidden="true">↓</span>';
+      if (b) b.innerHTML = '트랙 ' + REL[state.focus].tracks.length + '곡 보기';
       setTimeout(function () { if (!state.open) tracksBox.hidden = true; }, 640);
     }
     syncModeBar();
@@ -961,15 +961,15 @@
           /* v253p — GRID 시트도 `01 · DIGITAL · 믹스테입` (`/ 30` 제거) */
           '<p class="dg-ms-ix"><b>' + num + '</b><span>' + esc(FORM[r.form] || r.form) + '</span><span>' + esc(typeLabel(r)) + '</span></p>' +
           '<h3 class="dg-ms-tt">' + esc(r.title) + '</h3>' +
-          '<p class="dg-ms-sub">' + esc(r.artist) + ' · ' + r.date.replace(/-/g, '.') + '</p>' +
+          '<p class="dg-ms-sub">' + esc(r.artist) + ', ' + r.date.replace(/-/g, '.') + '</p>' +
         '</div>' +
         '<button class="dg-ms-close" id="dg-ms-close" type="button" aria-label="설명 닫기"><span aria-hidden="true">✕</span></button>' +
       '</div>' +
       '<div class="dg-ms-mid">' +
         '<dl class="dg-ms-spec">' +
-          '<dt>발매</dt><dd>' + r.date.replace(/-/g, '.') + ' · ' + esc(r.label) + '</dd>' +
-          '<dt>수록</dt><dd>' + r.tracks.length + '곡 · ' + runtime(r) + '</dd>' +
-          '<dt>판본</dt><dd>' + esc(r.edShort || (r.editions || []).join(' · ')) + '</dd>' +
+          '<dt>발매</dt><dd>' + r.date.replace(/-/g, '.') + ', ' + esc(r.label) + '</dd>' +
+          '<dt>수록</dt><dd>' + r.tracks.length + '곡, ' + runtime(r) + '</dd>' +
+          '<dt>판본</dt><dd>' + esc(r.edShort || (r.editions || []).join(', ')) + '</dd>' +
         '</dl>' +
       '</div>' +
       '<div class="dg-ms-acts">' +
@@ -978,7 +978,7 @@
           '<button class="dg-ghost dg-lybtn" id="dg-ms-ly" type="button">가사 전체보기</button>' +
           '<button class="dg-cta dg-ms-btn" id="dg-ms-tracks" type="button" aria-expanded="' + open + '">' +
             (open ? '트랙 접기' : '트랙 ' + r.tracks.length + '곡 보기') +
-            ' <span aria-hidden="true">' + (open ? '↑' : '↓') + '</span></button>' +
+            '</button>' +
         '</div>' +
       '</div>' +
       '<div class="dg-ms-tr" id="dg-ms-tr"' + (open ? '' : ' hidden') + '>' +
@@ -1559,9 +1559,9 @@
     var lab = document.querySelector('.ly-albsel .lab');
     var mt = document.getElementById('ly-mode-tx'), mb = document.getElementById('ly-mode');
     var pem = pb ? pb.querySelector('em') : null, nem = nb ? nb.querySelector('em') : null;
-    if (mt) mt.textContent = feat ? 'DISCOGRAPHY →' : 'FEATURING →';
+    if (mt) mt.textContent = feat ? 'Discography' : 'Featuring';
     if (mb) mb.setAttribute('aria-label', feat ? '디스코그래피 가사로 전환' : '피처링 가사로 전환');
-    if (lab) lab.textContent = feat ? 'FEATURING' : 'ALBUM';
+    if (lab) lab.textContent = feat ? 'Featuring' : 'Album';
     if (pem) pem.textContent = feat ? '이전 곡' : '이전 앨범';
     if (nem) nem.textContent = feat ? '다음 곡' : '다음 앨범';
     if (feat) {
@@ -1623,7 +1623,7 @@
     if (!f) return null;
     return {
       title: f.title, artist: f.artist,
-      sub: f.artist + ' · ' + f.album + ' · ' + featDate(f),
+      sub: f.artist + ', ' + f.album + ', ' + featDate(f),
       date: f.date || f.year,
       cover: f.cover, id: f.id,
       tracks: [{ title: f.title, dur: '', yt: f.url, _ly: featLyKey(f) || '' }]
@@ -1706,8 +1706,8 @@
     var sh = box && box.closest('.ly-sheet');
     if (sh) { sh.style.setProperty('--tone', (r.pal && r.pal.d) || '#8A7F74'); DGX.cover(r, sh); }
     if (tt) tt.textContent = r.title;
-    if (ix) ix.textContent = relIdx >= 0 ? 'DISCOGRAPHY' : 'FEATURING';
-    if (sub) sub.textContent = r.sub || (r.artist + ' · ' + String(r.date || '').replace(/-/g, '.'));
+    if (ix) ix.textContent = relIdx >= 0 ? 'Discography' : 'Featuring';
+    if (sub) sub.textContent = r.sub || (r.artist + ', ' + String(r.date || '').replace(/-/g, '.'));
 
     function paint() {
       lyData(r);
@@ -1718,7 +1718,7 @@
         if (ht._ly && LY[ht._ly] && LY[ht._ly].lines && LY[ht._ly].lines.length) { LYHINT = ht._ly; break; }
       }
       /* v254 (#22566) — 머리 줄은 아티스트·발매일만(오른쪽 정렬), `수록 N곡 중 N곡 가사` 제거 */
-      if (sub) sub.textContent = r.sub || (r.artist + ' · ' + String(r.date || '').replace(/-/g, '.'));
+      if (sub) sub.textContent = r.sub || (r.artist + ', ' + String(r.date || '').replace(/-/g, '.'));
       if (nav) {
         /* v254 (#22592) — 곡명 옆 `가사` 라벨 제거. 가사가 없는 트랙만 흐리게 `—`. */
         nav.innerHTML = r.tracks.map(function (t, i) {
@@ -2296,10 +2296,10 @@
     if (!u) return '';
     var s = String(u).trim();
     if (/^https?:\/\//i.test(s)) {
-      return '<a class="la-src" href="' + esc(s) + '" target="_blank" rel="noopener noreferrer">출처 ↗</a>';
+      return '<a class="la-src" href="' + esc(s) + '" target="_blank" rel="noopener noreferrer">출처</a>';
     }
     var short = s.length > 34 ? s.slice(0, 34) + '…' : s;
-    return '<span class="la-src is-text" title="' + esc(s) + '">출처 · ' + esc(short) + '</span>';
+    return '<span class="la-src is-text" title="' + esc(s) + '">출처: ' + esc(short) + '</span>';
   }
 
   function laCard(a) {
@@ -2404,7 +2404,7 @@
     var ix = document.getElementById('la-pix'), tt = document.getElementById('la-ptt');
     if (AN.mode === 'list') {
       if (ix) ix.textContent = 'ANNOTATIONS';
-      if (tt) tt.textContent = (lyRel(LYREL) ? lyRel(LYREL).title : '') + ' · ' + AN.list.length;
+      if (tt) tt.textContent = (lyRel(LYREL) ? lyRel(LYREL).title : '') + ', ' + AN.list.length;
       b.innerHTML = laListHTML();
     } else {
       var key = AN.sel ? AN.sel.key : '';
@@ -2731,8 +2731,16 @@
 
   /* ── 초기화 ──────────────────────────────────────────── */
   function init() {
-    warmCovers();   /* 커버 13장 프리로드·디코드 — 링을 빨리 돌려도 빈 카드가 없다 */
     build();
+    /* 커버는 첫 화면이 다 뜬 뒤(또는 음반 구역이 가까워지면) 한꺼번에 받는다. 그 전에는 자리만 잡아 둔다 */
+    var fed = false;
+    function feed() {
+      if (fed) return; fed = true; warmCovers();
+      stage.querySelectorAll('img[data-src]').forEach(function (m) { m.src = m.getAttribute('data-src'); m.removeAttribute('data-src'); });
+      stage.querySelectorAll('[data-bg]').forEach(function (m) { m.style.backgroundImage = "url('" + m.getAttribute('data-bg') + "')"; m.removeAttribute('data-bg'); });
+    }
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es, o) { if (es.some(function (e) { return e.isIntersecting; })) { o.disconnect(); feed(); } }, { rootMargin: '600px 0px' }).observe(stage);
+    if (document.readyState === 'complete') setTimeout(feed, 300); else addEventListener('load', function () { setTimeout(feed, 300); });
     cacheSecText();
     var meta = document.getElementById('dg-meta');
     if (meta) meta.textContent = N + ' RELEASES';
