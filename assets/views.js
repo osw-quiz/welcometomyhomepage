@@ -1,4 +1,4 @@
-/* DRIFT · CHILDHOOD 보기 · 피처링 스카이라인 · 음반 조명. discography.js 가 정해진 순간마다 불러 쓴다. */
+/* WAVE(data-mode 는 drift) · CHILDHOOD 보기 · 피처링 스카이라인 · 음반 조명. discography.js 가 정해진 순간마다 불러 쓴다. */
 (function () {
   var REL = window.DISCO.releases, N = REL.length, api, now = 'shelf';
   var MO = document.documentElement.classList.contains('mo');
@@ -43,15 +43,15 @@
     set();
   }
 
-  /* ── DRIFT: 앞에서 뒤로 비스듬히 줄지어 선 음반. 고른 음반이 줄에서 옆으로 빠져나온다 ── */
+  /* ── WAVE: 앞에서 뒤로 비스듬히 줄지어 선 음반. 고른 음반이 줄에서 옆으로 빠져나온다 ── */
   V.drift = (function () {
-    var el, box, it, cap, year, open = false, seen = false, s, d, p = 0, goal = 0, v = 0, born = 0, drag, raf = 0, last = 0, shown = -1, wide = 0, clock = 0, tail = 0, drop = 9;
+    var el, box, it, cap, year, open = false, seen = false, s, d, p = 0, goal = 0, v = 0, born = 0, drag, raf = 0, last = 0, shown = -1, wide = 0, clock = 0, tail = 0, drop = 9, ink, pic, odd = 0;
     var SX = .5, SY = .407;                          /* 한 칸 뒤로 갈 때 화면에서 오른쪽·위로 가는 비율 */
     function html() {
-      return '<div class="dg-view dr" id="dg-drift"><p class="dr-t"><b></b><span></span></p><div class="dr-in"><div class="dr-w">' + REL.map(function (r, i) { return '<i class="dr-c cv' + i + '" data-k="' + i + '"></i>'; }).join('') + '</div></div><div class="rg-y" aria-hidden="true">' + '<b></b>'.repeat(4) + '</div></div>';
+      return '<div class="dg-view dr" id="dg-drift"><canvas class="dr-bg" aria-hidden="true"></canvas><p class="dr-t"><b></b><span></span></p><div class="dr-in"><div class="dr-w">' + REL.map(function (r, i) { return '<i class="dr-c cv' + i + '" data-k="' + i + '"></i>'; }).join('') + '</div></div><div class="rg-y" aria-hidden="true">' + '<b></b>'.repeat(4) + '</div></div>';
     }
     function init() {
-      el = $('#dg-drift'); box = el.querySelector('.dr-in'); it = [].slice.call(el.querySelectorAll('.dr-c')); cap = el.querySelector('.dr-t'); year = el.querySelectorAll('.rg-y b');
+      el = $('#dg-drift'); box = el.querySelector('.dr-in'); it = [].slice.call(el.querySelectorAll('.dr-c')); cap = el.querySelector('.dr-t'); ink = el.querySelector('.dr-bg'); ink.width = GW; ink.height = GH; ink = ink.getContext('2d'); pic = ink.createImageData(GW, GH); year = el.querySelectorAll('.rg-y b');
       year.forEach(function (b) { b.textContent = '0\n1\n2\n3\n4\n5\n6\n7\n8\n9'; });
       el.addEventListener('pointerdown', function (e) { if (e.button) return; drag = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t: e.timeStamp, c: e.target.closest('.dr-c'), id: e.pointerId }; v = 0; });
       addEventListener('pointermove', function (e) {
@@ -72,6 +72,25 @@
       new ResizeObserver(function () { if (open) size(); }).observe(api.stage);
     }
     function lim(i) { return Math.max(0, Math.min(N - 1, i)); }
+    /* 배경: 잔잔한 물 위로 스치는 빛. 작은 그림에 그려 크게 펴므로 가볍다. 고른 음반 자리에서 물결이 한 번 퍼진다 */
+    var GW = 120, GH = 96;
+    function water() {
+      var day = document.body.dataset.theme === 'light', q = pic.data, t = clock * .55, k = 0, asp = wide / (mob() ? 480 : 620), ring = drop * 1.5, amp = MO ? Math.max(0, 1 - drop / 1.8) : 0, x, y;
+      for (y = 0; y < GH; y++) {
+        var v = y / (GH - 1), z = 1 / (.42 + v * .9), fade = .5 - .5 * Math.cos(v * 2 * Math.PI);
+        for (x = 0; x < GW; x++, k += 4) {
+          var u = (x / (GW - 1) - .5) * asp, X = u * z, Y = z * 13;
+          var bend = 1.5 * Math.sin(X * 1.25 + Y * .22 + t * .7) + .8 * Math.sin(X * 2.6 - Y * .31 - t * .5);
+          var w = Math.sin(Y * 1.15 + bend + t * 1.4) + .45 * Math.sin(Y * 2.1 - bend * 1.4 + X * 1.7 - t);
+          if (amp) { var r = Math.sqrt(u * u + (v - .55) * (v - .55) * 5); w += amp * 1.5 * Math.exp(-(r - ring) * (r - ring) * 26); }
+          var c = Math.max(0, .5 + w * .36); c = c * c * (.45 + .55 * Math.sin(X * .9 - t * .35 + Y * .12) * Math.sin(X * .9 - t * .35 + Y * .12));
+          q[k] = day ? 44 : 206; q[k + 1] = day ? 50 : 212; q[k + 2] = day ? 62 : 224;
+          q[k + 3] = Math.min(1, c) * fade * (day ? 58 : 84);
+        }
+      }
+      ink.putImageData(pic, 0, 0);
+    }
+    new MutationObserver(function () { if (open) water(); }).observe(document.body, { attributes: true, attributeFilter: ['data-theme'] });
     function size() {
       var W = api.stage.clientWidth, m = mob(); if (!W || W === wide) return; wide = W;
       s = m ? W * .46 : 270; d = s * .56; el.style.setProperty('--s', s + 'px');
@@ -103,13 +122,13 @@
       if (e < 1) busy = true;
       tail += (p - tail) * (1 - Math.pow(.93, dt)); clock += dt / 60; drop += dt / 60;
       if (MO) busy = true;
-      var i = lim(Math.round(p)); if (i !== shown && !(drag && drag.on)) drop = 0; draw(e); paint(i);
+      var i = lim(Math.round(p)); if (i !== shown && !(drag && drag.on)) drop = 0; draw(e); if (MO && (odd = !odd)) water(); paint(i);
       if (i !== api.state.focus && !drag && Math.abs(goal - p) < .4) api.setFocus(i, true);
       if (busy) raf = requestAnimationFrame(tick);
     }
     return {
       html: html, init: init,
-      show: function () { open = seen = true; covers(); p = goal = tail = api.state.focus; shown = -1; wide = 0; born = performance.now(); size(); draw(MO ? 0 : 1); paint(p); go(); },
+      show: function () { open = seen = true; covers(); p = goal = tail = api.state.focus; shown = -1; wide = 0; born = performance.now(); size(); draw(MO ? 0 : 1); water(); paint(p); go(); },
       hide: function () { open = false; drag = null; },
       focus: function (i) { if (open && !(drag && drag.on) && Math.round(goal) !== i) { goal = i; go(); } }
     };
