@@ -781,13 +781,18 @@
     if (changed) placeLightSoon();
   }
 
+  /* v293 — 길이를 모르는 트랙(실물 CD·LP에만 실린 트랙 등)은 합산에서 빼고, 빠진 수를 밝힌다 */
   function runtime(r) {
-    var s = 0;
+    var s = 0, n = 0;
     r.tracks.forEach(function (t) {
-      var p = String(t.dur || '0:0').split(':');
+      if (!t.dur) return;
+      var p = String(t.dur).split(':');
       s += (+p[0] || 0) * 60 + (+p[1] || 0);
+      n++;
     });
-    return Math.floor(s / 60) + '분 ' + String(s % 60).padStart(2, '0') + '초';
+    if (!n) return '';
+    var tx = Math.floor(s / 60) + '분 ' + String(s % 60).padStart(2, '0') + '초';
+    return n < r.tracks.length ? tx + ' (' + n + '곡 기준)' : tx;
   }
 
   function renderDetail() {
@@ -1474,7 +1479,7 @@
      같은 제목이 여러 곡이면 앨범·연도가 맞는 쪽을 쓰고, 끝까지 갈리면 붙이지 않는다. */
   function lyMatch(r, t) {
     if (!LY || !t) return '';
-    if (/instrumental|\binst\.?\b/i.test(t.title)) return '';
+    if (/instrumental|\binst\.?\b|cd only/i.test(t.title)) return '';
     var f = lyFull(t.title), b = lyBase(t.title), ra = lyBase(r.title);
     /* 인스트루멘탈·리믹스 음반은 같은 제목의 원곡 가사를 붙이면 안 된다 — 앨범까지 맞을 때만 */
     var strict = /instrumental|remix/i.test(r.title);

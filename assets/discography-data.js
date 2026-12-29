@@ -508,13 +508,13 @@ window.DISCO = {
    "date": "2017-08-17",
    "year": "2017",
    "kind": "remix",
-   "form": "digital",
+   "form": "cd",
    "label": "JUSTHIS",
-   "note": "1집의 인스트루멘털 4곡과 리믹스 3곡. ‘Sell The Soul’·‘씹새끼’·‘Welcome to My HOME’을 다른 보컬로 다시 앉힌 판본.",
+   "note": "1집의 인스트루멘털과 리믹스를 모은 실물 CD. 온라인에는 7곡(인스트루멘털 4곡 · 리믹스 3곡)만 공개됐고, CD에는 ‘씹새끼’·‘HOME. 3’·‘Veni, Vidi, Bitch’·‘Sell The Soul’·‘Doppelgänger’·‘Welcome to My HOME’·‘JUSTHIS’ 인스트루멘털 7곡이 CD Only로 더 실려 총 14곡이다. 온라인용 커버와 음반용 커버가 다르다.",
    "editions": [
-    "실물 판본 없음 — 디지털 음원"
+    "1CD · 2017.08.17 · JUSTHIS / Kakao Entertainment · Cat.No L100005373 · Disc 1장 · CD Only 인스트루멘털 7곡 포함 14곡 · 절판"
    ],
-   "edShort": "실물 없음 · 디지털 (인스트루멘털 & 리믹스)",
+   "edShort": "1CD (2017 · 절판 · CD Only 7곡)",
    "lp": null,
    "pal": {
     "l": "#62F09F",
@@ -532,11 +532,19 @@ window.DISCO = {
      "ytCh": "THISISJUSTHIS"
     },
     {
+     "title": "씹새끼 (Motherfucker Pt. 2) (CD Only)",
+     "dur": ""
+    },
+    {
      "title": "노원 (No One) (feat. 선우정아) [Instrumental]",
      "dur": "3:48",
      "yt": "https://www.youtube.com/watch?v=e7GNWweJgag",
      "ytTitle": "Nowon (No One) (Instrumental)",
      "ytCh": "THISISJUSTHIS"
+    },
+    {
+     "title": "HOME. 3 [Instrumental] (CD Only)",
+     "dur": ""
     },
     {
      "title": "I Ain't Got None (feat. DJ Djanga) [Instrumental]",
@@ -546,11 +554,31 @@ window.DISCO = {
      "ytCh": "THISISJUSTHIS"
     },
     {
+     "title": "Veni, Vidi, Bitch [Instrumental] (CD Only)",
+     "dur": ""
+    },
+    {
+     "title": "Sell The Soul [Instrumental] (CD Only)",
+     "dur": ""
+    },
+    {
+     "title": "Doppelgänger [Instrumental] (CD Only)",
+     "dur": ""
+    },
+    {
      "title": "아뜰리에 (Atelier) (Instrumental)",
      "dur": "3:26",
      "yt": "https://www.youtube.com/watch?v=U-NNNRrmkNw",
      "ytTitle": "Atelier (Instrumental)",
      "ytCh": "THISISJUSTHIS"
+    },
+    {
+     "title": "Welcome to My HOME (CD Only)",
+     "dur": ""
+    },
+    {
+     "title": "JUSTHIS [Instrumental] (CD Only)",
+     "dur": ""
     },
     {
      "title": "Sell The Soul (feat. Suda & Illinit) [Remix]",
