@@ -93,7 +93,7 @@
     new MutationObserver(function () { if (open) water(); }).observe(document.body, { attributes: true, attributeFilter: ['data-theme'] });
     function size() {
       var W = api.stage.clientWidth, m = mob(); if (!W || W === wide) return; wide = W;
-      s = m ? W * .46 : 270; d = s * .56; el.style.setProperty('--s', s + 'px');
+      s = m ? W * .4 : 270; d = s * (m ? .5 : .56); el.style.setProperty('--s', s + 'px');
       api.stage.style.setProperty('--rh', (m ? 480 : 620) + 'px'); draw(1);
     }
     function ease(x) { x = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - x, 4); }
@@ -105,7 +105,7 @@
         if (c._h !== hide) { c._h = hide; c.style.visibility = hide ? 'hidden' : ''; } if (hide) return;
         var out = Math.max(0, 1 - a), sp = Math.max(-1, Math.min(1, k)) * .35; out = out * out * (3 - 2 * out);
         var wave = MO ? Math.sin(clock * 1.1 - i * .5) * .022 - amp * amp * .07 * Math.exp(-Math.pow((a - ring) / 1.3, 2)) : 0;
-        c.style.transform = 'translate3d(' + (out * s * (m ? .5 : .8) * e).toFixed(1) + 'px,' + ((wave * (1 - out * .55) - out * .06) * s).toFixed(1) + 'px,' + ((m ? out * .75 - (k < 0 ? Math.max(k, -1) * .55 : 0) : 0) * d * e - (k + sp) * d * (.12 + .88 * e)).toFixed(1) + 'px)' + (MO ? ' rotateZ(' + (Math.sin(clock * .8 - i * .5) * .5 + w * .7).toFixed(2) + 'deg)' : '');
+        c.style.transform = 'translate3d(' + (out * s * (m ? .5 : .8) * e).toFixed(1) + 'px,' + ((wave * (1 - out * .55) - out * .06) * s).toFixed(1) + 'px,' + ((m ? out * .5 - (k < 0 ? Math.max(k, -1) * .3 : 0) : 0) * d * e - (k + sp) * d * (.12 + .88 * e)).toFixed(1) + 'px)' + (MO ? ' rotateZ(' + (Math.sin(clock * .8 - i * .5) * .5 + w * .7).toFixed(2) + 'deg)' : '');
       });
     }
     function paint(i) {
