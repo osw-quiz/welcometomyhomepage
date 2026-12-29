@@ -198,3 +198,11 @@ body[data-view="mobile"] .viewsw-btn::after { bottom: 10px; }
 /* 타임라인 펼치기: 원래의 주황색. 펼친 뒤 '접기'는 조용한 테두리로 둔다 */
 body .tl-toggle[aria-expanded="false"], body[data-view="mobile"] .tl-toggle[aria-expanded="false"] { background: var(--accent); border-color: var(--accent); color: #0A0A0A; }
 body .tl-toggle[aria-expanded="false"]:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+
+/* 가사 박스: 번호·길이를 뺀 자리 정리 */
+body[data-view="pc"] .ly-nvi { grid-template-columns: minmax(0, 1fr) auto; }
+.ly-trk-t { margin-right: auto; }
+
+/* 아카이브 분류 끝의 '더 보기 / 접기'에도 아래쪽 더 보기와 같은 밑줄 */
+body #cat-more { text-decoration: underline 1px var(--dim); text-underline-offset: 7px; }
+body #cat-more:hover { text-decoration-color: var(--ink); }

@@ -1532,7 +1532,6 @@
         sel.innerHTML = featIdx().map(function (i, pos) {
           var f = FEAT[i];
           return '<option value="' + pos + '">' +
-            String(pos + 1).padStart(3, '0') + ' / ' + FEAT.length + ' · ' +
             esc(f.title) + ' (' + esc(f.artist) + ')</option>';
         }).join('');
       }
@@ -1541,7 +1540,7 @@
     if (!sel.options.length || sel.options.length !== N) {
       sel.innerHTML = REL.map(function (r, i) {
         return '<option value="' + i + '">' +
-          String(i + 1).padStart(2, '0') + ' · ' + esc(r.title) + '</option>';
+          esc(r.title) + '</option>';
       }).join('');
     }
     return sel;
@@ -1661,7 +1660,7 @@
     }
   }
 
-  /* 가사 한 트랙 — 머리(번호·제목·시간·원문)는 스크롤해도 위에 붙는다 */
+  /* 가사 한 트랙 — 머리(제목·원문)는 스크롤해도 위에 붙는다 */
   function lyTrackHTML(t, i) {
     var s = t._ly ? LY[t._ly] : null;
     var lines = (s && s.lines && s.lines.length) ? s.lines : null;
@@ -1669,9 +1668,7 @@
     var isHint = !!t._ly && t._ly === LYHINT;
     var out = '<section class="ly-trk" id="ly-trk-' + i + '">' +
       '<header class="ly-trkh">' +
-        '<span class="ly-trk-n">' + String(i + 1).padStart(2, '0') + '</span>' +
         '<h3 class="ly-trk-t">' + esc(t.title) + '</h3>' +
-        '<span class="ly-trk-d">' + esc(t.dur || '') + '</span>' +
         (t.yt ? '<a class="ly-trk-a" href="' + esc(t.yt) + '" target="_blank" rel="noopener noreferrer" aria-label="유튜브에서 듣기">↗</a>' : '') +
         /* v256p (#22727) — 해석이 하나도 없는 곡에서도 바로 보이게, 트랙 머리에 상시 버튼 */
         (lines ? '<button class="ly-trk-add" type="button" data-la-add="' + i + '" aria-label="' + esc(t.title) + ' 가사에 해석 달기">' +
@@ -1708,9 +1705,7 @@
     var sh = box && box.closest('.ly-sheet');
     if (sh) { sh.style.setProperty('--tone', (r.pal && r.pal.d) || '#8A7F74'); DGX.cover(r, sh); }
     if (tt) tt.textContent = r.title;
-    if (ix) ix.textContent = relIdx >= 0
-      ? '02 / DISCOGRAPHY · ' + String(relIdx + 1).padStart(2, '0') + ' / ' + N
-      : '02 / DISCOGRAPHY · FEATURING ' + (FEATI + 1) + ' / ' + FEAT.length;
+    if (ix) ix.textContent = relIdx >= 0 ? 'DISCOGRAPHY' : 'FEATURING';
     if (sub) sub.textContent = r.sub || (r.artist + ' · ' + String(r.date || '').replace(/-/g, '.'));
 
     function paint() {
@@ -1727,7 +1722,6 @@
         /* v254 (#22592) — 곡명 옆 `가사` 라벨 제거. 가사가 없는 트랙만 흐리게 `—`. */
         nav.innerHTML = r.tracks.map(function (t, i) {
           return '<button class="ly-nvi' + (t._ly ? '' : ' is-none') + '" type="button" data-ly-go="' + i + '">' +
-            '<span class="n">' + String(i + 1).padStart(2, '0') + '</span>' +
             '<span class="t">' + esc(t.title) + '</span>' +
             (t._ly ? '' : '<em class="k">—</em>') + '</button>';
         }).join('');
