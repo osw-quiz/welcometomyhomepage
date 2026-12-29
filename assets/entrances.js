@@ -71,6 +71,15 @@
     $$('#src-list .src-t').slice(0, 12).forEach(function (n, i) { add(n, 'mark', mob() ? 0 : i % 2); });
   });
 
-  /* 로고: 파란빛과 주황빛이 양쪽에서 모인다 */
-  add($('.foot-logo'), 'beam', 0);
+  /* 로고: 파랑과 주황이 합쳐져 모브가 되었다가 흰색이 된다. 색을 입힌 로고 두 장을 원래 로고 위에 겹쳐 둔다 */
+  var logo = $('.foot-logo'), im = logo.querySelector('img'), tint = [0, 1].map(function () {
+    var s = document.createElement('span'); s.className = 'fg'; s.setAttribute('aria-hidden', 'true'); return s;
+  });
+  logo.style.setProperty('--logo', 'url("' + im.src + '")');
+  tint.forEach(function (s) { logo.appendChild(s); });
+  function fit() {
+    tint.forEach(function (s) { s.style.left = im.offsetLeft + 'px'; s.style.top = im.offsetTop + 'px'; s.style.width = im.offsetWidth + 'px'; s.style.height = im.offsetHeight + 'px'; });
+  }
+  fit(); im.addEventListener('load', fit); new ResizeObserver(fit).observe(logo);
+  add(logo, 'beam', 0, fit);
 })();

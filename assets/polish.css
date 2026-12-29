@@ -206,3 +206,18 @@ body[data-view="pc"] .ly-nvi { grid-template-columns: minmax(0, 1fr) auto; }
 /* 아카이브 분류 끝의 '더 보기 / 접기'에도 아래쪽 더 보기와 같은 밑줄 */
 body #cat-more { text-decoration: underline 1px var(--dim); text-underline-offset: 7px; }
 body #cat-more:hover { text-decoration-color: var(--ink); }
+
+/* 아카이브 카드: 제목이 먼저 읽히게 크기·굵기를 올리고 본문은 한 단계 낮춘다 */
+body[data-view="pc"] #grid .card h3 { font-size: 20px; line-height: 1.42; font-weight: 700; letter-spacing: -.018em; margin: 12px 0 16px; text-wrap: pretty; }
+body[data-view="pc"] #grid .card .c-q { color: var(--dim); line-height: 1.8; }
+body[data-view="mobile"] #grid .card-mob-tt { font-size: 16.5px; line-height: 1.42; font-weight: 700; letter-spacing: -.015em; -webkit-line-clamp: 3; text-wrap: pretty; }
+body[data-view="mobile"] #grid .card-mob-info { gap: 7px; }
+body[data-view="mobile"] #grid .card-mob-full-tt { font-size: 17px; line-height: 1.45; font-weight: 700; }
+
+/* 히어로 문장: 가사가 재생되듯 왼쪽부터 밝아진다 (--x 빛의 앞머리, --soft 번지는 폭) */
+.q-play .q-s {
+  --off: color-mix(in srgb, var(--ink) 17%, var(--bg));
+  background: linear-gradient(90deg, var(--ink) calc(var(--x) - var(--soft)), color-mix(in srgb, var(--accent) 80%, var(--ink)) calc(var(--x) - var(--soft) * .4), var(--off) var(--x));
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+}
+.q-play .q-s b { color: inherit; }
