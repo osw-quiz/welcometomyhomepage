@@ -267,3 +267,31 @@ body :is(.la-cat, .la-chip).c-sample { color: var(--c-sampling); }
 body :is(.la-cat, .la-chip).c-homage { color: var(--c-life); }
 body :is(.la-cat, .la-chip).c-guess { color: var(--c-saju); }
 body :is(.la-cat, .la-chip).c-behind { color: var(--c-article); }
+
+/* 폰 맨 위: 메뉴와 제목만 남긴다. 소개 문구는 빼고, 업데이트는 제목 줄 오른쪽, 방문자 수는 사진 아래로 */
+body[data-view="mobile"] .hero-top { display: contents; }
+body[data-view="mobile"] .hero-top .kicker { display: none; }
+body[data-view="mobile"] .hero-top .upd-link { align-self: flex-end; z-index: 3; margin: 33px 0 -46px; }
+body[data-view="mobile"] .hero .mast { margin-top: 30px; }
+body[data-view="mobile"] .hero-top .upd-link + .visits { order: 3; align-self: stretch; justify-content: flex-start; margin: 22px 0 0; padding-top: 14px; border-top: 1px solid var(--hair); text-align: left; }
+body[data-view="mobile"] .quote { padding-top: 84px; }
+body[data-view="mobile"] .theme-btn { min-width: 44px; min-height: 44px; margin-right: -12px; padding: 0 12px; justify-content: flex-end; }
+body[data-view="mobile"] .theme-btn .th-tx { display: none; }
+body[data-view="mobile"] .theme-btn .th-glyph { margin: 0; font-size: 18px; }
+
+/* 폰 스튜디오 조명: 빛을 미리 그려 두고 밝기만 바꾼다. 흐림·크기·그림자를 움직이면 매 순간 다시 그려서 버벅인다 */
+body[data-view="mobile"] .hero-stage-lights { transform: none; transition: opacity 1.4s ease-out; will-change: opacity; }
+body[data-view="mobile"] :is(.light-beam-blue, .light-beam-orange) { display: none; }
+body[data-view="mobile"] :is(.light-cone-blue, .light-cone-orange, .light-wall-glow) { filter: none; mix-blend-mode: normal; opacity: 1; }
+body[data-view="mobile"] .light-wall-glow { display: none; }
+body[data-view="mobile"] :is(.light-cone-blue, .light-cone-orange) { width: 120%; height: 150%; top: -8%; }
+body[data-view="mobile"] .light-cone-blue { left: -50%; background: radial-gradient(closest-side, rgba(0, 82, 255, 0.5) 0%, rgba(0, 82, 255, 0.465) 14%, rgba(0, 82, 255, 0.38) 28%, rgba(0, 82, 255, 0.27) 42%, rgba(0, 82, 255, 0.17) 55%, rgba(0, 82, 255, 0.085) 68%, rgba(0, 82, 255, 0.035) 80%, rgba(0, 82, 255, 0.01) 91%, rgba(0, 82, 255, 0.0) 100%); }
+body[data-view="mobile"] .light-cone-orange { right: -50%; background: radial-gradient(closest-side, rgba(255, 82, 12, 0.46) 0%, rgba(255, 82, 12, 0.428) 14%, rgba(255, 82, 12, 0.35) 28%, rgba(255, 82, 12, 0.248) 42%, rgba(255, 82, 12, 0.156) 55%, rgba(255, 82, 12, 0.078) 68%, rgba(255, 82, 12, 0.032) 80%, rgba(255, 82, 12, 0.009) 91%, rgba(255, 82, 12, 0.0) 100%); }
+body[data-view="mobile"] .portrait-aura { filter: none; transform: none; transition: opacity 1.4s ease-out; will-change: opacity; }
+body[data-view="mobile"] .portrait-aura-blue { background: radial-gradient(closest-side at 56% 48%, rgba(0, 82, 255, 0.95) 0%, rgba(0, 82, 255, 0.883) 14%, rgba(0, 82, 255, 0.722) 28%, rgba(0, 82, 255, 0.513) 42%, rgba(0, 82, 255, 0.323) 55%, rgba(0, 82, 255, 0.162) 68%, rgba(0, 82, 255, 0.067) 80%, rgba(0, 82, 255, 0.019) 91%, rgba(0, 82, 255, 0.0) 100%); }
+body[data-view="mobile"] .portrait-aura-orange { background: radial-gradient(closest-side at 44% 48%, rgba(255, 82, 12, 0.9) 0%, rgba(255, 82, 12, 0.837) 14%, rgba(255, 82, 12, 0.684) 28%, rgba(255, 82, 12, 0.486) 42%, rgba(255, 82, 12, 0.306) 55%, rgba(255, 82, 12, 0.153) 68%, rgba(255, 82, 12, 0.063) 80%, rgba(255, 82, 12, 0.018) 91%, rgba(255, 82, 12, 0.0) 100%); }
+body[data-view="mobile"] .hero-portrait img, body[data-view="mobile"].is-stage-lit .hero-portrait img { box-shadow: none; transition: none; }
+body[data-theme="light"][data-view="mobile"] .light-cone-blue { background: radial-gradient(closest-side, rgba(1, 88, 185, 0.2) 0%, rgba(1, 88, 185, 0.186) 14%, rgba(1, 88, 185, 0.152) 28%, rgba(1, 88, 185, 0.108) 42%, rgba(1, 88, 185, 0.068) 55%, rgba(1, 88, 185, 0.034) 68%, rgba(1, 88, 185, 0.014) 80%, rgba(1, 88, 185, 0.004) 91%, rgba(1, 88, 185, 0.0) 100%); }
+body[data-theme="light"][data-view="mobile"] .light-cone-orange { background: radial-gradient(closest-side, rgba(255, 107, 19, 0.2) 0%, rgba(255, 107, 19, 0.186) 14%, rgba(255, 107, 19, 0.152) 28%, rgba(255, 107, 19, 0.108) 42%, rgba(255, 107, 19, 0.068) 55%, rgba(255, 107, 19, 0.034) 68%, rgba(255, 107, 19, 0.014) 80%, rgba(255, 107, 19, 0.004) 91%, rgba(255, 107, 19, 0.0) 100%); }
+body[data-theme="light"][data-view="mobile"] .portrait-aura-blue { background: radial-gradient(closest-side at 56% 48%, rgba(1, 88, 185, 0.6) 0%, rgba(1, 88, 185, 0.558) 14%, rgba(1, 88, 185, 0.456) 28%, rgba(1, 88, 185, 0.324) 42%, rgba(1, 88, 185, 0.204) 55%, rgba(1, 88, 185, 0.102) 68%, rgba(1, 88, 185, 0.042) 80%, rgba(1, 88, 185, 0.012) 91%, rgba(1, 88, 185, 0.0) 100%); }
+body[data-theme="light"][data-view="mobile"] .portrait-aura-orange { background: radial-gradient(closest-side at 44% 48%, rgba(255, 107, 19, 0.55) 0%, rgba(255, 107, 19, 0.512) 14%, rgba(255, 107, 19, 0.418) 28%, rgba(255, 107, 19, 0.297) 42%, rgba(255, 107, 19, 0.187) 55%, rgba(255, 107, 19, 0.094) 68%, rgba(255, 107, 19, 0.039) 80%, rgba(255, 107, 19, 0.011) 91%, rgba(255, 107, 19, 0.0) 100%); }
