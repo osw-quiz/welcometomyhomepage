@@ -18,4 +18,4 @@ v246p에서 제목을 본문과 같은 `IBM Plex Sans KR 600` 으로 낮췄고, 
 v250p에서는 히어로 `.page`(`.m-tag`)만 라이브 v240과 똑같이 `Space Mono` 로 되돌렸습니다.
 모두 무료로 임베드해 쓸 수 있는 라이선스이며, 폰트 파일 자체를 재판매하는 것만 금지됩니다.
 
-- Hahmlet 600 (`hahmlet-quote-kr.woff2`, `hahmlet-quote-la.woff2`): SIL Open Font License 1.1, `hahmlet-OFL.txt`. 히어로 문장에 쓰는 글자만 담은 부분 글꼴.
+- Black Han Sans (`blackhan-quote-kr.woff2`, `blackhan-quote-la.woff2`): SIL Open Font License 1.1, `blackhan-OFL.txt`. 히어로 문장에 쓰는 글자만 담은 부분 글꼴.
