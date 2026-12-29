@@ -156,3 +156,13 @@ body .tl-name::before { width: 3px; }
 .mo .tl-row:nth-child(5) .tl-plot::before { animation-delay: .4s; }
 .mo .tl-ev { animation: tlPop .45s cubic-bezier(.34, 1.56, .64, 1) .55s backwards; }
 .mo .tl-cap { animation: tlFade .5s ease .8s backwards; }
+
+/* 맨 위 줄 업데이트 링크 */
+.upd-link { position: relative; margin-left: auto; margin-right: 26px; font: 500 13px/1 var(--sans); color: var(--ink-2); white-space: nowrap; text-decoration: none; transition: color .2s ease; }
+.upd-link b { font: 500 13px/1 var(--mono); margin-left: 7px; color: var(--ink); }
+.upd-link::before { content: ''; position: absolute; inset: -16px -8px; }
+.upd-link:hover, .upd-link:hover b { color: var(--accent-ink); }
+.upd-link.is-new::after { content: ''; position: absolute; right: -10px; top: -3px; width: 6px; height: 6px; background: var(--accent); }
+.hero-top .upd-link + .visits { margin-left: 0; }
+body[data-view="mobile"] .upd-link { margin: 0; }
+body[data-view="mobile"] .hero-top .upd-link + .visits { margin-left: auto; }

@@ -68,3 +68,9 @@ Supabase `archive_submissions` 테이블에 익명 INSERT. 로그인 없이 등�
 원 출처 링크를 함께 표기하며, 수정·삭제 요청 시 즉시 반영합니다.
 
 made by osw
+
+## 업데이트 기록 (`updates/`)
+
+새 버전에서 눈에 띄는 변화가 있으면 `updates/updates-data.js` 맨 위에 한 묶음을 더하고, 화면 사진을
+`updates/shots/이름-pc.webp`(1800×1125)와 `이름-m.webp`(640×1385)로 넣습니다. 첫 화면 맨 위 줄의 날짜와 새 소식 점은
+이 파일의 첫 묶음을 읽어 저절로 바뀝니다. 첫날/지금 비교의 '지금' 사진은 `now-pc.webp`, `now-m.webp`입니다.

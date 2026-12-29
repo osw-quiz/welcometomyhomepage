@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>업데이트 기록 | Welcome to My HOME.page</title>
+<meta name="description" content="저스디스 팬 아카이브 Welcome to My HOME.page가 첫날부터 바뀌어 온 모습을 그때의 화면 사진으로 봅니다.">
+<link rel="canonical" href="https://osw-quiz.github.io/welcometomyhomepage/updates/">
+<link rel="icon" href="../og-image.png">
+<meta property="og:title" content="업데이트 기록 | Welcome to My HOME.page">
+<meta property="og:image" content="https://osw-quiz.github.io/welcometomyhomepage/og-image.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="updates.css?v=298">
+</head>
+<body data-theme="dark">
+<script>try{if(localStorage.getItem("ja2_theme")==="light")document.body.dataset.theme="light"}catch(e){}</script>
+<header class="top"><div class="in">
+  <img src="../assets/thisisjusthis-logo.png" alt="THISISJUSTHIS" width="800" height="147">
+  <a href="../">홈으로 돌아가기</a>
+</div></header>
+<main class="in">
+  <h1>UPDATES<i aria-hidden="true"></i></h1>
+  <p class="lede">2026년 12월 14일에 문을 연 뒤, 이 사이트가 바뀌어 온 모습입니다.</p>
+
+  <section class="cmp" aria-label="첫날과 지금 화면 비교">
+    <div class="cmp-box" id="cmp">
+      <picture><source media="(max-width:700px)" srcset="shots/now-m.webp"><img src="shots/now-pc.webp" alt="지금의 첫 화면"></picture>
+      <picture class="old"><source media="(max-width:700px)" srcset="shots/01-m.webp"><img src="shots/01-pc.webp" alt="12월 14일 첫날의 화면"></picture>
+      <span class="bar" aria-hidden="true"><b>↔</b></span>
+      <input id="cmp-r" type="range" min="0" max="100" value="50" aria-label="첫날과 지금 화면의 경계 옮기기">
+    </div>
+    <p class="cmp-l"><span>첫날 <small>12.14</small></span><span>지금 <small>12.29</small></span></p>
+  </section>
+
+  <div class="bar2">
+    <h2>바뀐 순간들</h2>
+    <div class="sort" role="group" aria-label="정렬">
+      <button id="s-new" type="button" aria-pressed="true">최신순</button><button id="s-old" type="button" aria-pressed="false">처음부터</button>
+    </div>
+  </div>
+
+  <div class="log">
+    <aside class="view" id="view" aria-hidden="true"></aside>
+    <ol id="list"></ol>
+  </div>
+</main>
+<dialog id="zoom" aria-label="사진 크게 보기">
+  <button id="z-x" type="button" aria-label="닫기">✕</button>
+  <img id="z-i" alt="">
+  <p><button id="z-p" type="button" aria-label="이전 사진">←</button><span id="z-t"></span><button id="z-n" type="button" aria-label="다음 사진">→</button></p>
+</dialog>
+<script src="updates-data.js?v=298"></script>
+<script src="updates.js?v=298"></script>
+</body>
+</html>
