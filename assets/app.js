@@ -89,11 +89,12 @@
     gapMark.textContent = '···';
     years.appendChild(gapMark);
 
-    var marks = [START, 2010, 2014, 2018, 2022, END];
+    var marks = [START], major = [START, 2010, 2014, 2018, 2022, END];
+    for (var my = MID; my <= END; my++) marks.push(my);
     marks.forEach(function (m) {
       var s = document.createElement('span');
       s.className = 'tl-yr' + (m === START || m === END ? ' edge' : '') +
-        (m === START ? ' at-start' : '');
+        (m === START ? ' at-start' : '') + (major.indexOf(m) < 0 ? ' is-sub' : '');
       s.style.left = pct(m) + '%';
       s.textContent = m;
       years.appendChild(s);
@@ -113,7 +114,7 @@
     grid.className = 'tl-grid';
     marks.forEach(function (m) {
       var g = document.createElement('i');
-      g.className = 'tl-gridline' + (m === START || m === END ? ' edge' : '');
+      g.className = 'tl-gridline' + (m === START || m === END ? ' edge' : '') + (major.indexOf(m) < 0 ? ' is-sub' : '');
       g.style.left = pct(m) + '%';
       grid.appendChild(g);
     });
@@ -232,17 +233,18 @@
       return a.year - b.year || order.indexOf(a.track) - order.indexOf(b.track);
     });
     if (document.body.dataset.view === 'mobile') {
-      ol.innerHTML = sorted.map(function (e) {
+      ol.innerHTML = sorted.map(function (e, i) {
         var tm = trackMeta[e.track] || { en: '' };
         var key = e.id || (e.track === 'award' ? 'aw:' + e.year : '');
         var cls = [];
         if (e.track === 'award') cls.push('is-award');
         if (key) cls.push('is-link');
+        if (i && sorted[i - 1].year === e.year) cls.push('is-same');
         return '<li' + (cls.length ? ' class="' + cls.join(' ') + '"' : '') +
           ' data-year="' + e.year + '" data-track="' + e.track + '"' +
           (key ? ' data-xp-key="' + key + '" tabindex="0" role="button" aria-expanded="false"' +
             ' aria-label="' + esc(e.year + ' ' + e.text.replace(/<[^>]+>/g, '') + ' — 눌러서 펼치기') + '"' : '') + '>' +
-          '<span class="y">[' + e.year + ']<i class="tg">' + tm.en + '</i></span>' +
+          '<span class="y">' + e.year + '<i class="tg">' + tm.en + '</i></span>' +
           '<span class="tx">' + e.text + '</span>' +
           (key ? '<span class="tl-plus" aria-hidden="true"><i></i><i></i></span>' : '') + '</li>';
       }).join('');
@@ -271,6 +273,7 @@
         (keys.length ? ' data-xp-keys="' + keys.join(',') + '" tabindex="0" role="button" aria-expanded="false"' +
           ' aria-label="' + yr + '년 기록 ' + list.length + '건 — 눌러서 펼치기"' : '') + '>' +
         '<span class="y">' + yr + '</span>' +
+        '<span class="tx">' + list.map(function (e) { return '<span data-track="' + e.track + '">' + e.text + '</span>'; }).join('') + '</span>' +
         (keys.length ? '<span class="tl-plus" aria-hidden="true"><i></i><i></i></span>' : '') + '</li>';
     }).join('');
   }
@@ -1895,7 +1898,7 @@
           setTimeout(function () {
             if (tlMain.scrollTo) tlMain.scrollTo({ left: targetLeft, behavior: REDUCE ? 'auto' : 'smooth' });
             else tlMain.scrollLeft = targetLeft;
-          }, REDUCE ? 0 : 80);
+          }, REDUCE ? 0 : 400);
         }
         setTimeout(relayoutAxisCaptions, REDUCE ? 0 : 370);
         return;

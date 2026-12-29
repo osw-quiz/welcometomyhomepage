@@ -295,3 +295,54 @@ body[data-theme="light"][data-view="mobile"] .light-cone-blue { background: radi
 body[data-theme="light"][data-view="mobile"] .light-cone-orange { background: radial-gradient(closest-side, rgba(255, 107, 19, 0.2) 0%, rgba(255, 107, 19, 0.186) 14%, rgba(255, 107, 19, 0.152) 28%, rgba(255, 107, 19, 0.108) 42%, rgba(255, 107, 19, 0.068) 55%, rgba(255, 107, 19, 0.034) 68%, rgba(255, 107, 19, 0.014) 80%, rgba(255, 107, 19, 0.004) 91%, rgba(255, 107, 19, 0.0) 100%); }
 body[data-theme="light"][data-view="mobile"] .portrait-aura-blue { background: radial-gradient(closest-side at 56% 48%, rgba(1, 88, 185, 0.6) 0%, rgba(1, 88, 185, 0.558) 14%, rgba(1, 88, 185, 0.456) 28%, rgba(1, 88, 185, 0.324) 42%, rgba(1, 88, 185, 0.204) 55%, rgba(1, 88, 185, 0.102) 68%, rgba(1, 88, 185, 0.042) 80%, rgba(1, 88, 185, 0.012) 91%, rgba(1, 88, 185, 0.0) 100%); }
 body[data-theme="light"][data-view="mobile"] .portrait-aura-orange { background: radial-gradient(closest-side at 44% 48%, rgba(255, 107, 19, 0.55) 0%, rgba(255, 107, 19, 0.512) 14%, rgba(255, 107, 19, 0.418) 28%, rgba(255, 107, 19, 0.297) 42%, rgba(255, 107, 19, 0.187) 55%, rgba(255, 107, 19, 0.094) 68%, rgba(255, 107, 19, 0.039) 80%, rgba(255, 107, 19, 0.011) 91%, rgba(255, 107, 19, 0.0) 100%); }
+
+/* 시간축 펼친 화면 ─ 색은 예전 그대로(생애 보라, 음악 코발트, 수상 주황) */
+.tl { --tone-life: #9D4EDD; --tone-music: #0158B9; }
+body[data-theme="light"] .tl { --tone-life: #6B2D9E; }
+.tl [data-track="life"] { --track-c: var(--tone-life); }
+.tl [data-track="music"] { --track-c: var(--tone-music); }
+.tl [data-track="award"] { --track-c: var(--accent); }
+/* 안내: 겹치던 범례와 문구를 하나로 */
+.tl .lg:has(.lg-t), .tl .dots-hint { display: none; }
+.tl .tl-legend, .tl .tl-action-hint { font-family: var(--sans); font-size: 13.5px; letter-spacing: -.01em; }
+.tl .lg-win { width: 9px; height: 9px; border-radius: 50%; }
+.tl .lg-nom { width: 9px; height: 9px; border: 2px solid var(--accent); border-radius: 50%; }
+/* 축과 줄 */
+body .tl .tl-axis { background-image: none; }
+.tl .tl-yr { font-size: 12.5px; font-weight: 400; letter-spacing: 0; }
+.tl .tl-yr:not(.is-sub) { color: var(--ink); }
+.tl :is(.tl-minor, .tl-yr-cont, .tl-nodata span, .tl-cap .cy, .tl-name span) { display: none; }
+body .tl .tl-name::before, .tl .tl-yr::after { display: none; }
+.tl .tl-gridline.is-sub { display: none; }
+.tl .tl-row { height: 104px; }
+.tl .tl-name { flex-direction: row; align-items: center; justify-content: flex-start; gap: 10px; padding-left: 0; }
+.tl .tl-name b { font-size: 16px; color: var(--ink); }
+.tl .tl-name b::before { content: ''; display: inline-block; width: 9px; height: 9px; margin-right: 10px; border-radius: 50%; background: var(--track-c); }
+.tl .tl-ev, .tl .tl-ev.is-win { width: 15px; height: 15px; border-radius: 50%; box-shadow: 0 0 0 5px var(--bg); }
+.tl .tl-ev.is-nom { box-shadow: inset 0 0 0 2.5px var(--accent), 0 0 0 5px var(--bg) !important; }
+.tl .tl-cap { font-size: 13.5px; font-weight: 500; color: var(--ink); }
+.tl .tl-cap.row-up { bottom: calc(50% + 15px); }
+.tl .tl-cap.row-dn { top: calc(50% + 15px); }
+.tl .tl-cap::before { display: none; }
+.mo .tl .has-panel .tl-cap { animation: none; }
+body .tl .tl-gridline.edge { border-left: 0; }
+/* 연도별 기록 */
+body[data-view="pc"] .tl .tl-index { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row dense; gap: 0 56px; margin-top: 0; padding-top: 0; }
+body[data-view="pc"] .tl .tl-index li:not(.xp-wrap) { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: start; padding: 20px 40px 20px 0; border: 0; border-bottom: 1px solid var(--hair); background: none; }
+.tl .tl-index li .y, .tl .tl-index li.is-award .y { padding: 0; font-size: 15px; line-height: 24px; font-weight: 600; color: var(--ink); }
+.tl .tl-index li.is-link:is(:hover, .is-active) .y { color: var(--accent-ink); }
+.tl .tl-index .tx { font-size: 14.5px; line-height: 24px; }
+.tl .tl-index b, .tl .tl-index li.is-award b { color: var(--ink); text-decoration: none; }
+body[data-view="pc"] .tl .tl-index .tx { display: grid; gap: 6px; }
+.tl .tl-index .tx > span { position: relative; display: block; padding-left: 20px; }
+.tl .tl-index .tx > span::before { content: ''; position: absolute; left: 0; top: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--track-c); }
+body[data-view="pc"] .tl .tl-index li .tl-plus { top: 26px; right: 6px; transform: none; }
+/* 폰: 세로선 하나에 사건이 매달린다 */
+body[data-view="mobile"] .tl .tl-index { padding-top: 14px; }
+body[data-view="mobile"] .tl .tl-index li:not(.xp-wrap) { position: relative; grid-template-columns: 46px minmax(0, 1fr); gap: 38px; align-items: start; padding: 13px 34px 13px 0; border: 0; }
+body[data-view="mobile"] .tl .tl-index li:not(.xp-wrap)::after { content: ''; position: absolute; left: 62px; top: 0; bottom: 0; width: 1px; background: var(--hair-2); }
+body[data-view="mobile"] .tl .tl-index li:first-child::after { top: 24px; }
+body[data-view="mobile"] .tl .tl-index li:last-child::after { bottom: calc(100% - 24px); }
+body[data-view="mobile"] .tl .tl-index li:not(.xp-wrap)::before { content: ''; position: absolute; z-index: 1; left: 57px; top: 20px; width: 11px; height: 11px; border-radius: 50%; background: var(--track-c); box-shadow: 0 0 0 4px var(--bg); }
+.tl .tl-index li.is-same .y { visibility: hidden; }
+body[data-view="mobile"] .tl .tl-index .tl-plus { top: 19px; }

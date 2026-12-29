@@ -13163,6 +13163,33 @@ window.ARCHIVE = {
       "date": "1991-05-07"
     },
     {
+      "year": 2012,
+      "track": "life",
+      "rail": "예명 JUSTHIS",
+      "text": "예명을 <b>JUSTHIS</b>로 변경 — 꿈에서 본 자화상의 제목",
+      "res": "",
+      "id": "B11",
+      "date": "2012"
+    },
+    {
+      "year": 2022,
+      "track": "life",
+      "rail": "턱 부상",
+      "text": "녹음 중 <b>턱 부상</b> — 이후 랩을 8개월 쉼",
+      "res": "",
+      "id": "S21",
+      "date": "2022-12"
+    },
+    {
+      "year": 2024,
+      "track": "life",
+      "rail": "작업실 옆으로 이사",
+      "text": "집을 <b>작업실 바로 옆</b>으로 이사",
+      "res": "",
+      "id": "B45",
+      "date": "2024-10-02"
+    },
+    {
       "year": 2010,
       "track": "music",
       "rail": "첫 피처링",
