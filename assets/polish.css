@@ -367,3 +367,38 @@ body[data-view="mobile"] .ly-head > .ly-close { grid-column: 5; position: relati
 body[data-view="mobile"] .ly-head > .ly-close::after { content: ''; position: absolute; inset: -12px -14px; }
 body[data-view="mobile"] .ly-fsort { grid-column: 1 / -1; grid-row: 4; }
 @media (max-width: 374px) { body[data-view="mobile"] .ly-ix b { display: none; } }
+/* 폰에서 해석 쓰기: 전체 화면. 취소·등록은 맨 위에 고정하고, 고른 가사와 글 쓰는 칸이 먼저 온다 */
+.la-q, .la-fmove { display: none; }
+body[data-view="mobile"] .la-panel[data-mode="form"] { top: var(--la-top, 0px); max-height: none; border-top: 0; box-shadow: none; }
+body[data-view="mobile"] .la-panel[data-mode="form"] .la-ph { display: none; }
+body[data-view="mobile"] .la-panel[data-mode="form"] .la-pb { padding: 0 16px 28px; }
+body[data-view="mobile"] .la-form { gap: 0; }
+body[data-view="mobile"] .la-fa { order: 1; position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 0 -16px; padding: 4px 16px 0; background: var(--ly-bg, var(--bg)); border-bottom: 1px solid var(--hair); }
+body[data-view="mobile"] .la-fa :is(.la-cancel, .la-save) { min-height: 48px; padding: 0; border: 0; font-family: var(--sans); font-size: 16px; letter-spacing: 0; }
+body[data-view="mobile"] .la-fa .la-cancel { justify-self: start; padding-right: 24px; }
+body[data-view="mobile"] .la-fa .la-save { justify-self: end; padding-left: 24px; font-weight: 700; }
+body[data-view="mobile"] .la-fa .la-msg { grid-row: 2; grid-column: 1 / -1; padding: 0 0 10px; }
+body[data-view="mobile"] .la-fa .la-msg:empty { display: none; }
+body[data-view="mobile"] .la-q { order: 2; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; margin: 14px 0 0; font-size: 16px; line-height: 1.5; font-weight: 600; color: var(--ink); white-space: pre-line; }
+body[data-view="mobile"] .la-fh { order: 3; display: flex; align-items: center; gap: 0; padding: 0; border: 0; }
+body[data-view="mobile"] .la-fh :is(.la-fk, .la-fr) { display: none; }
+body[data-view="mobile"] .la-fmove { display: flex; order: 1; }
+body[data-view="mobile"] .la-fstep { order: 2; margin: 0 -14px 0 auto; gap: 0; }
+body[data-view="mobile"] .la-fh button { width: auto; min-width: 44px; height: 44px; padding: 0 14px; border: 0; font-family: var(--sans); font-size: 14px; letter-spacing: 0; color: var(--dim); background: none; }
+body[data-view="mobile"] .la-fmove { margin-left: -14px; }
+body[data-view="mobile"] .la-fstep button { font-size: 0; }
+body[data-view="mobile"] .la-fstep button::after { content: '줄 빼기'; font-size: 14px; }
+body[data-view="mobile"] .la-fstep button + button::after { content: '줄 더하기'; }
+body[data-view="mobile"] .la-fh button + button { padding-left: 4px; }
+body[data-view="mobile"] .la-panel button { -webkit-tap-highlight-color: transparent; }
+body[data-view="mobile"] .la-body { order: 4; min-height: 128px; padding: 12px; font-size: 16px; line-height: 1.6; resize: none; field-sizing: content; max-height: 46vh; }
+body[data-view="mobile"] .la-cats { order: 5; gap: 0; justify-content: space-between; margin: 6px 0 4px; padding: 0; }
+body[data-view="mobile"] .la-cats .la-chip { height: 44px; padding: 0 2px; border: 0; font-size: 14px; }
+body[data-view="mobile"] .la-cats .la-chip[aria-pressed="true"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; }
+body[data-view="mobile"] .la-src-in { order: 6; font-size: 16px; min-height: 48px; }
+body[data-view="mobile"] .la-nick { order: 7; margin-top: 10px; font-size: 16px; min-height: 48px; }
+/* 읽는 창의 단추도 손가락 크기로 */
+body[data-view="mobile"] .la-add { position: relative; padding: 0 0 4px; font-size: 16px; }
+body[data-view="mobile"] .la-add::after { content: ''; position: absolute; inset: -12px -16px; }
+body[data-view="mobile"] .la-px { position: relative; }
+body[data-view="mobile"] .la-px::after { content: ''; position: absolute; inset: -11px; }

@@ -2148,6 +2148,7 @@
   }
   function laClose(keepSel) {
     var p = laPanelEl();
+    laKeepDraft();
     LA_ON = false;
     AN.mode = '';
     AN.form = null;
@@ -2160,11 +2161,46 @@
     laKeyboard();
   }
 
+  /* 쓰던 글은 같은 줄을 다시 열면 이어 쓴다. 닉네임은 한 번 등록하면 다음부터 채워 둔다 */
+  function laNewForm() {
+    var d = AN.draft, s = AN.sel, nick = '';
+    if (d && s && d.key === s.key && d.s === s.s) { AN.draft = null; AN.sel.e = Math.max(s.e, d.e); return d.form; }
+    try { nick = localStorage.getItem('la-nick') || ''; } catch (e) {}
+    return { cat: '비하인드', nick: nick, src: '', body: '', busy: false, msg: '' };
+  }
+  function laKeepDraft() {
+    var f = AN.form, s = AN.sel;
+    if (f && s && !f.busy && String(f.body).trim()) { f.msg = ''; AN.draft = { key: s.key, s: s.s, e: s.e, form: f }; }
+  }
+  /* 다시 그리지 않고 고친다. 폰에서 키보드가 닫혔다 열리지 않게 */
+  function laFormSync() {
+    var b = laBodyEl(), f = AN.form, s = AN.sel;
+    if (!b || !f || !s) return;
+    var need = laSrcNeeded(f.cat), si = b.querySelector('.la-src-in'), q = b.querySelector('.la-q'), fr = b.querySelector('.la-fr');
+    $$('.la-chip', b).forEach(function (c) {
+      var on = c.getAttribute('data-cat') === f.cat;
+      c.classList.toggle('is-on', on); c.setAttribute('aria-pressed', on);
+    });
+    if (si) { si.placeholder = laSrcLabel(f.cat); si.required = need; si.setAttribute('aria-label', '출처 (' + (need ? '필수' : '선택') + ')'); }
+    if (q) q.textContent = laLineText(s.key, s.s, s.e);
+    if (fr) fr.textContent = laSelRange(s.s, s.e);
+  }
+  function laMoveLine(d) {
+    var s = AN.sel, n = s.s + d;
+    while (n >= 1 && laLineEl(s.key, n) && !laLineText(s.key, n, n).trim()) n += d;
+    if (n < 1 || !laLineEl(s.key, n)) return;
+    s.s = s.e = n; laSelPaint(); laFormSync(); laReveal(false);
+  }
+  function laLineEl(key, n) {
+    var box = document.getElementById('ly-scroll');
+    return box && box.querySelector('.ly-tx[data-key="' + String(key).replace(/"/g, '\\"') + '"] .ly-l[data-l="' + n + '"]');
+  }
+
   function laSelect(key, s, e, mode) {
     if (!key) return;
     AN.sel = { key: key, s: Math.max(1, Math.min(s, e)), e: Math.max(s, e) };
     laSelPaint();
-    if (mode === 'form' && !AN.form) AN.form = { cat: '비하인드', nick: '', src: '', body: '', busy: false, msg: '' };
+    if (mode === 'form' && !AN.form) AN.form = laNewForm();
     laOpen(mode || 'view');
     /* 패널(모바일 시트)이 자리를 잡은 뒤에 고른 줄이 가려지지 않게 다시 맞춘다 */
     requestAnimationFrame(function () { laReveal(false); });
@@ -2206,7 +2242,7 @@
       for (j = n - 2; j >= 0 && !found; j--) if (String(lines[j] || '').trim()) found = j + 1;
       n = found || 1;
     }
-    AN.form = { cat: '비하인드', nick: '', src: '', body: '', busy: false, msg: '' };
+    AN.form = null;
     laSelect(t._ly, n, n, 'form');
   }
 
@@ -2302,12 +2338,14 @@
   function laFormHTML() {
     var s = AN.sel;
     if (!s) return '';
-    var f = AN.form || (AN.form = { cat: '비하인드', nick: '', src: '', body: '', busy: false, msg: '' });
+    var f = AN.form || (AN.form = laNewForm());
     var needSrc = laSrcNeeded(f.cat);
     return '<div class="la-form">' +
+      '<p class="la-q">' + esc(laLineText(s.key, s.s, s.e)) + '</p>' +
       '<div class="la-fh"><span class="la-fk">LINE</span><b class="la-fr">' + laSelRange(s.s, s.e) + '</b>' +
       '<span class="la-fstep"><button type="button" data-step="-1" aria-label="한 줄 줄이기">−</button>' +
-      '<button type="button" data-step="1" aria-label="한 줄 늘리기">+</button></span></div>' +
+      '<button type="button" data-step="1" aria-label="한 줄 늘리기">+</button></span>' +
+      '<span class="la-fmove"><button type="button" data-move="-1">윗줄</button><button type="button" data-move="1">아랫줄</button></span></div>' +
       '<div class="la-cats">' + LA_CATS.map(function (c) {
         return '<button type="button" class="la-chip ' + laCatClass(c) + (f.cat === c ? ' is-on' : '') + '" data-cat="' + esc(c) + '" aria-pressed="' + (f.cat === c) + '">' + esc(c) + '</button>';
       }).join('') + '</div>' +
@@ -2356,6 +2394,7 @@
   function laRender() {
     var p = laPanelEl(), b = laBodyEl();
     if (!p || !b) return;
+    p.setAttribute('data-mode', AN.mode);
     LA_SEQ = laSeqMap();
     var ix = document.getElementById('la-pix'), tt = document.getElementById('la-ptt');
     if (AN.mode === 'list') {
@@ -2368,7 +2407,8 @@
       if (tt) tt.textContent = laTrackOf(key) || '';
       b.innerHTML = AN.mode === 'form' ? laFormHTML() : laViewHTML();
       var ta = b.querySelector ? b.querySelector('.la-body') : null;
-      if (ta) setTimeout(function () { try { ta.focus({ preventScroll: true }); } catch (e) {} }, 30);
+      if (ta && document.body.dataset.view === 'mobile') { try { ta.focus({ preventScroll: true }); } catch (e) {} }
+      else if (ta) setTimeout(function () { try { ta.focus({ preventScroll: true }); } catch (e) {} }, 30);
     }
   }
 
@@ -2426,7 +2466,7 @@
       f.msg = '출처(URL 또는 근거)를 적어 주세요 — ' + f.cat + ' 해석은 근거 없이 올릴 수 없습니다.';
       laRender();
       var si = laBodyEl() ? laBodyEl().querySelector('.la-src-in') : null;
-      if (si) setTimeout(function () { try { si.focus({ preventScroll: true }); } catch (e) { } }, 30);
+      if (si) setTimeout(function () { try { si.focus({ preventScroll: true }); if (document.body.dataset.view === 'mobile') si.scrollIntoView({ block: 'center' }); } catch (e) { } }, 30);
       return;
     }
     if (src.length > 400) { f.msg = '출처는 400자까지 쓸 수 있습니다.'; laRender(); return; }
@@ -2453,7 +2493,8 @@
       AN.list = AN.list.concat([row]);
       if (AN.sig) AN.cache[AN.sig] = AN.list;
       laIndexTranslations(AN.list);
-      AN.form = null;
+      try { localStorage.setItem('la-nick', nick); } catch (e) {}
+      AN.form = AN.draft = null;
       AN.mode = 'view';
       laMark(); laCountUI(); laRender();
       var card = laBodyEl().querySelector('[data-card="' + row.id + '"]');
@@ -2531,12 +2572,13 @@
   function laKeyboard() {
     var root = document.documentElement;
     if (!root || document.body.dataset.view !== 'mobile' || !window.visualViewport) {
-      if (root) root.style.setProperty('--la-kb', '0px');
+      if (root) { root.style.setProperty('--la-kb', '0px'); root.style.setProperty('--la-top', '0px'); }
       return;
     }
     var vv = window.visualViewport;
     var kb = Math.round(window.innerHeight - (vv.height + vv.offsetTop));
     root.style.setProperty('--la-kb', (kb > 90 && LA_ON) ? kb + 'px' : '0px');
+    root.style.setProperty('--la-top', LA_ON ? Math.max(0, Math.round(vv.offsetTop)) + 'px' : '0px');
   }
 
   function laInitPanel() {
@@ -2563,11 +2605,13 @@
       if (step && AN.sel) {
         var d = +step.getAttribute('data-step');
         var e2 = Math.max(AN.sel.s, Math.min(AN.sel.e + d, AN.sel.s + 39));
-        if (e2 !== AN.sel.e) { AN.sel.e = e2; laSelPaint(); laRender(); }
+        if (e2 !== AN.sel.e) { AN.sel.e = e2; laSelPaint(); laFormSync(); }
         return;
       }
+      var mv = t.closest('[data-move]');
+      if (mv && AN.sel) { laMoveLine(+mv.getAttribute('data-move')); return; }
       var cat = t.closest('[data-cat]');
-      if (cat && AN.form) { AN.form.cat = cat.getAttribute('data-cat'); laRender(); return; }
+      if (cat && AN.form) { AN.form.cat = cat.getAttribute('data-cat'); laFormSync(); return; }
       var up = t.closest('[data-up]');
       if (up) { laVote(up.getAttribute('data-up')); return; }
       var del = t.closest('[data-del]');
@@ -2584,10 +2628,10 @@
       if (!act) return;
       var kind = act.getAttribute('data-act');
       if (kind === 'form') {
-        AN.form = { cat: '비하인드', nick: '', src: '', body: '', busy: false, msg: '' };
+        AN.form = laNewForm();
         AN.mode = 'form'; laRender(); return;
       }
-      if (kind === 'cancel') { AN.form = null; AN.mode = 'view'; laRender(); return; }
+      if (kind === 'cancel') { laKeepDraft(); AN.form = null; AN.mode = 'view'; laRender(); return; }
       if (kind === 'save') { laSave(); return; }
       if (kind === 'pin-open') {
         if (AN.pin) { laVerifyPin(AN.pin); return; }
