@@ -42,6 +42,27 @@
   ['mo-sw b', 'mo-sw o', 'mo-lt'].forEach(function (c) { var i = document.createElement('i'); i.className = c; i.setAttribute('aria-hidden', 'true'); pic.insertBefore(i, pic.querySelector('.portrait-light-tag')); });
   pic.addEventListener('pointermove', function (e) { var r = pic.getBoundingClientRect(); pic.style.setProperty('--mx', e.clientX - r.left + 'px'); pic.style.setProperty('--my', e.clientY - r.top + 'px'); });
 
+  /* 첫 화면 사진의 깊이: 인물과 벽을 두 겹으로 나눠, 스크롤과 커서에 따라 벽의 빛과 그림자가 인물 뒤에서 조금 다르게 움직인다 */
+  (function () {
+    var root = document.documentElement, img = pic.querySelector('img'), d = document.createElement('span'), wall = new Image(), man = new Image(), x = 0, y = 0, gx = 0, gy = 0, raf = 0, last = 0, seen = true;
+    if (!root.classList.contains('mo')) return;
+    d.className = 'hp-d'; d.setAttribute('aria-hidden', 'true'); wall.alt = man.alt = ''; wall.className = 'hp-w'; man.className = 'hp-m';
+    wall.src = 'assets/hero-wall.webp'; man.src = 'assets/hero-man.webp';
+    Promise.all([wall.decode(), man.decode()]).then(function () { d.appendChild(wall); d.appendChild(man); img.after(d); scroll(); }).catch(function () {});
+    function go() { if (!raf && seen) { last = 0; raf = requestAnimationFrame(tick); } }
+    function tick(t) {
+      raf = 0; var k = 1 - Math.exp(-(last ? Math.min(50, t - last) : 16) / 140); last = t; x += (gx - x) * k; y += (gy - y) * k;
+      wall.style.transform = 'translate3d(' + (-x * 2.4).toFixed(3) + '%,' + (y * 2.2).toFixed(3) + '%,0) scale(1.08)';
+      man.style.transform = 'translate3d(' + (x * .7).toFixed(3) + '%,0,0) scale(' + (1.015 + y * .03).toFixed(4) + ')';
+      if (Math.abs(gx - x) + Math.abs(gy - y) > .002) raf = requestAnimationFrame(tick);
+    }
+    function scroll() { var r = img.getBoundingClientRect(); gy = Math.max(0, Math.min(1, (innerHeight * .18 - r.top) / (r.height || 1))); if (document.body.dataset.view === 'mobile') gx = gy * 1.1; go(); }
+    addEventListener('scroll', scroll, { passive: true });
+    new IntersectionObserver(function (e) { seen = e[0].isIntersecting; if (seen) go(); }).observe(pic);
+    pic.addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse') return; var r = img.getBoundingClientRect(); gx = ((e.clientX - r.left) / r.width - .5) * 2; go(); });
+    pic.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { gx = 0; go(); } });
+  })();
+
   /* 라이트·다크 전환 */
   var btn = document.getElementById('theme-btn'), pass = false;
   if (btn && document.startViewTransition) document.addEventListener('click', function (e) {
