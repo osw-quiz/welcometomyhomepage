@@ -8,7 +8,7 @@
   function mob() { return document.body.dataset.view === 'mobile'; }
 
   /* 커버를 작은 그림으로 한 번만 줄여 두고 여러 카드가 나눠 쓴다 */
-  var small;
+  var small, ready = [], onCover;
   function covers() {
     if (small) return small;
     var css = document.head.appendChild(document.createElement('style')).sheet;
@@ -22,7 +22,7 @@
           var t = document.createElement('canvas'); t.width = t.height = 1; t = t.getContext('2d', { willReadFrequently: true });
           t.drawImage(c, 0, 503, 640, 137, 0, 0, 1, 1); var q = t.getImageData(0, 0, 1, 1).data;       /* 옆면 색은 커버 아랫부분에서 */
           css.insertRule('.cs' + i + '{background:rgb(' + q[0] + ',' + q[1] + ',' + q[2] + ');color:' + (.3 * q[0] + .59 * q[1] + .11 * q[2] > 128 ? '#0A0A0A' : '#fff') + '}');
-          c.toBlob(function (b) { b = URL.createObjectURL(b); css.insertRule('.cv' + i + '{background-image:url(' + b + ')}'); ok(); }, 'image/jpeg', .92);
+          c.toBlob(function (b) { b = URL.createObjectURL(b); css.insertRule('.cv' + i + '{background-image:url(' + b + ')}'); ready[i] = 1; if (onCover) onCover(); ok(); }, 'image/jpeg', .92);
         };
         im.src = r.cover;
       });
@@ -113,7 +113,7 @@
 
   /* ── CHILDHOOD: '유년' 라이브 영상의 배경. 흰 벽에 음반이 흐릿하게 떠다니고, 고른 음반만 또렷해진다 ── */
   V.childhood = (function () {
-    var el, box, it, cap, open = false, seen = false, W = 0, H = 0, S = 0, raf = 0, last = 0, clock = 0, cur = -1, drag, push = 0, pan = 0, soft = false, sharp = false;
+    var el, box, it, cap, open = false, seen = false, W = 0, H = 0, S = 0, raf = 0, last = 0, clock = 0, cur = -1, drag, push = 0, pan = 0, soft = false;
     function rnd(n) { n = Math.sin(n * 127.1 + 11.7) * 43758.5453; return n - Math.floor(n); }
     /* 세 줄로 같은 간격. 모두 같은 속도로 흘러 간격이 그대로 유지되고, 크기와 흐림만 조금씩 달라 깊이가 생긴다 */
     var ROW = 3, COL = Math.ceil(N / ROW), PY = .29;
@@ -184,7 +184,7 @@
         if (c._o !== off) { c._o = off; c.style.visibility = off ? 'hidden' : ''; } if (off) return;
         x += (W / 2 - x) * f; y += (H * .41 - y) * f; z += (1 - z) * f; r *= 1 - f;
         c.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + r.toFixed(2) + 'deg) scale(' + z.toFixed(4) + ')';
-        var q = sharp ? f : 0;                     /* 선명한 그림이 준비될 때까지는 흐린 그림을 둔다 */
+        var q = ready[i] ? f : 0;                     /* 선명한 그림이 준비될 때까지는 흐린 그림을 둔다 */
         if (c._f !== q) { c._f = q; c.style.setProperty('--f', q.toFixed(3)); }
       });
     }
@@ -198,7 +198,7 @@
     }
     return {
       html: html, init: init,
-      show: function () { open = seen = true; covers().then(function () { sharp = true; draw(); go(); }); blur(); cur = -1; size(); pick(api.state.focus); go(); },
+      show: function () { open = seen = true; covers(); onCover = function () { if (open) { draw(); go(); } }; blur(); cur = -1; size(); pick(api.state.focus); go(); },
       hide: function () { open = false; drag = null; },
       focus: function (i) { if (open) pick(i); }
     };
