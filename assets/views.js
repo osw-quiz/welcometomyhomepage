@@ -177,9 +177,11 @@
     function draw() {
       if (!W) return;
       it.forEach(function (c, i) {
-        var a = A[i], f = a.f * a.f * (3 - 2 * a.f), wide = Math.max(COL * H * PY, W + S), u = (a.x + (clock * 9 + pan * W) / wide) % 1;
+        var a = A[i], f = a.f, wide = Math.max(COL * H * PY, W + S), u = (a.x + (clock * 9 + pan * W) / wide) % 1;
         if (u < 0) u += 1;
         var x = u * wide - (wide - W) / 2, y = a.y * H + Math.sin(clock * a.w + i) * 4, z = a.s * (mob() ? 1.22 : 1), r = a.r + Math.sin(clock * a.w * .7 + i * 2);
+        var off = !f && (x < -S * .4 || x > W + S * .4);
+        if (c._o !== off) { c._o = off; c.style.visibility = off ? 'hidden' : ''; } if (off) return;
         x += (W / 2 - x) * f; y += (H * .41 - y) * f; z += (1 - z) * f; r *= 1 - f;
         c.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + r.toFixed(2) + 'deg) scale(' + z.toFixed(4) + ')';
         if (c._f !== f) { c._f = f; c.style.setProperty('--f', f.toFixed(3)); }
@@ -189,7 +191,7 @@
     function tick(t) {
       raf = 0; if (!open || !seen || document.hidden) return;
       var dt = last ? Math.min(.05, (t - last) / 1000) : .016, busy = MO; last = t; if (MO) clock += dt;
-      A.forEach(function (a, i) { var g = i === cur ? 1 : 0; if (a.f !== g) { a.f = MO ? Math.max(0, Math.min(1, a.f + (g ? dt : -dt) / 1.1)) : g; busy = true; } });
+      A.forEach(function (a, i) { var g = i === cur ? 1 : 0; if (a.f !== g) { a.f += (g - a.f) * (MO ? 1 - Math.exp(-dt * 9) : 1); if (Math.abs(g - a.f) < .002) a.f = g; busy = true; } });
       if (!drag && Math.abs(push) > .0002) { pan += push; push *= Math.pow(.05, dt); busy = true; }
       draw(); if (busy) raf = requestAnimationFrame(tick);
     }

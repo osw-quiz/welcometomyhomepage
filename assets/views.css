@@ -46,12 +46,10 @@ body[data-view] .dg-stage[data-mode="childhood"] { height: var(--rh, 620px); ove
 .ch-c.is-cur { z-index: 4; pointer-events: auto; }
 .ch-c u { position: absolute; inset: 0; background-size: cover; opacity: calc(var(--f, 0) * 5); box-shadow: 0 3px 22px rgba(20, 26, 32, .16); }
 .ch-c canvas { position: absolute; opacity: calc(1.5 - 1.7 * var(--f, 0)); }
-/* 사진 둘레의 얇은 필름 선 */
-.ch-c.is-cur::before { content: ''; position: absolute; top: -9px; right: -5px; width: 112%; height: 108%; border-top: 1.5px solid rgba(20, 30, 28, .8); border-right: 1px solid rgba(20, 30, 28, .4); opacity: var(--f, 0); pointer-events: none; }
 .ch-t { position: absolute; z-index: 4; left: 0; right: 0; top: 83.5%; padding: 0 20px; text-align: center; color: #14201C; pointer-events: none; }
 .ch-t b { display: block; font-family: 'Wanted Sans', var(--sans); font-size: 30px; line-height: 1.2; font-weight: 300; letter-spacing: .16em; text-indent: .16em; text-wrap: balance; word-break: keep-all; }
 .ch-t span { display: block; margin-top: 8px; font-size: 13.5px; color: #33443E; }
-.mo .ch-t { animation: chIn 1.1s .35s ease both; }
+.mo .ch-t { animation: chIn .4s .08s ease both; }
 @keyframes chIn { from { opacity: 0; } }
 body[data-view="mobile"] .ch-t b { font-size: 19px; letter-spacing: .12em; text-indent: .12em; }
 body[data-view="mobile"] .ch-t span { font-size: 13px; margin-top: 6px; }
