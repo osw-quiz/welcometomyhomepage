@@ -72,11 +72,11 @@
     tip: true,
     tab: 'rel'
   };
-  /* v145k — 모드는 SHELF · GRID 둘뿐이다. 예전에 저장된 'ring' 이나 모르는 값은
-     SHELF 로 열고, 저장값도 SHELF 로 고쳐 다음 방문부터 그대로 열리게 한다 */
+  /* v297 — 처음에는 RING 으로 열고, 그다음부터는 고른 보기를 기억한다.
+     예전 값(ja_dg_mode)은 고르지 않아도 'shelf' 로 저장돼 있어 쓰지 않는다 */
   try {
-    var saved = localStorage.getItem('ja_dg_mode');
-    state.mode = (saved === 'grid' || saved === 'feat' || DGX.has(saved)) ? saved : 'ring';
+    var saved = localStorage.getItem('ja_dg_view');
+    state.mode = (saved === 'shelf' || saved === 'grid' || saved === 'feat' || DGX.has(saved)) ? saved : 'ring';
   } catch (e) {}
 
   var dgw = 200;
@@ -1035,7 +1035,7 @@
     if (dgSec) dgSec.setAttribute('data-dgmode', m);
     if (state.sheetOpen) closeSheet();
     if (m !== 'shelf') { endDrag(); state.drag = null; }
-    try { localStorage.setItem('ja_dg_mode', m); } catch (e) {}
+    try { localStorage.setItem('ja_dg_view', m); } catch (e) {}
     $$('.dg-mode', document).forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.dataset.dgMode === m));
     });
