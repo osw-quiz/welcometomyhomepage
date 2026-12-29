@@ -109,7 +109,11 @@ body .fld-lb, body[data-view="mobile"] .fld-lb { font-family: var(--sans); font-
 body .fld-lb em { margin: 0; }
 body[data-view="pc"] .fld :is(input, textarea, select) { font-size: 16px; }
 body .sbtn, body[data-view="mobile"] .sbtn { margin: 0; min-height: 52px; justify-content: center; align-self: end; }
-body .bd-list { border-top: 0; }
+/* 등록된 제보: 양식과는 굵은 선으로, 제보끼리는 가는 선으로 나눈다. 날짜는 한 줄로 */
+body .bd-list { border-top: 1px solid var(--ink); }
+body .bd-row { border-bottom-color: var(--hair-2); }
+.bd-d { white-space: nowrap; }
+body[data-view="pc"] .bd-row { grid-template-columns: 40px 100px 92px minmax(0, 1fr) 98px; }
 
 /* 원문 */
 body[data-view="pc"] #sources .sec-head { grid-template-areas: "title sub"; grid-template-columns: minmax(0, 1fr) auto; column-gap: 28px; align-items: center; }

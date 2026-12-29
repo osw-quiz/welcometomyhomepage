@@ -1,5 +1,24 @@
 /* 구역별 등장. entrances.js 가 r-w(대기) · r-go(등장) 를 붙인다 */
 
+/* 시간축: 재생 막대가 지나간 만큼 제목과 선이 나타난다 */
+.r-axis { position: relative; }
+.r-axis.r-w { opacity: 0; }
+body .r-axis.r-go .sec-rule { transform: none; transition: none; }
+.r-go.r-axis { animation: rAxis 1.4s cubic-bezier(.45, .05, .35, 1) backwards; }
+.r-go.r-axis::after { content: ''; position: absolute; left: calc(100% - 2px); top: 4%; bottom: 4%; width: 2px; background: var(--accent); opacity: 0; animation: rHead 1.4s cubic-bezier(.45, .05, .35, 1), rOut 1.7s linear; }
+@keyframes rAxis { from { clip-path: inset(-10% 100% -10% 0); } to { clip-path: inset(-10% 0 -10% 0); } }
+@keyframes rHead { from { left: 0; } to { left: calc(100% - 2px); } }
+@keyframes rOut { 0%, 80% { opacity: 1; } to { opacity: 0; } }
+
+/* 시간축 줄: 연도가 흐르는 동안 점이 선을 그으며 사건으로 간다 */
+.tlc-row { position: relative; }
+.tlc-dot { position: absolute; left: 0; top: 50%; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: var(--accent); opacity: 0; pointer-events: none; }
+.r-time.r-w > * { opacity: 0; }
+.mo .tlc-row.r-time.r-w::before { transform: scaleX(0); transition: none; }
+.mo .tlc-row.r-time.r-go::before { transform: scaleX(var(--p, 0)); transition: none; }
+.r-go.r-time .tlc-y { animation: rLit .3s linear var(--wait) backwards; }
+.r-go.r-time .tlc-l { animation: rLit .6s ease-out calc(var(--wait) + var(--len) * .9) backwards; }
+
 /* 디스코그래피: 천천히 켜지는 조명 (움직임 없음) */
 .r-lit.r-w { opacity: 0; }
 .r-go.r-lit { animation: rLit 1.6s cubic-bezier(.45, 0, .3, 1) .1s backwards; }

@@ -22,6 +22,39 @@
   }
   function watch(host, fn) { fn(); new MutationObserver(fn).observe(host, { childList: true }); }
 
+  /* 시간축: 재생 막대가 제목을 지나가고, 연도가 앞 사건의 해에서 다음 사건의 해까지 흐른다.
+     여러 줄이 한꺼번에 보여도 오래된 해부터 차례로 이어진다. 많은 해가 지날수록 조금 더 오래 걸린다. */
+  var free = 0, toggled = -1e4, th = $('#timeline .sec-title');
+  $('#tl-toggle').addEventListener('click', function () { toggled = performance.now(); }, true);
+  add(th, 'axis', 0, function () {
+    free = performance.now() + 850;
+    clearTimeout(th._t); th._t = setTimeout(function () { th.classList.remove('r-go'); }, 1900);
+  });
+  $$('.tlc-row').forEach(function (row, i, all) {
+    var y = row.querySelector('.tlc-y'), l = row.querySelector('.tlc-l'), end = +y.textContent;
+    var from = i ? +all[i - 1].querySelector('.tlc-y').textContent : end, dot = document.createElement('i'), raf = 0;
+    var len = 520 + Math.min(end - from, 23) * 26;
+    dot.className = 'tlc-dot'; dot.setAttribute('aria-hidden', 'true'); row.appendChild(dot);
+    add(row, 'time', 0, function () {
+      cancelAnimationFrame(raf);
+      var now = performance.now();
+      if (now - toggled < 1200) { row.classList.remove('r-go'); y.textContent = end; return; }   /* 펼치기·접기 직후에는 바로 보여 준다 */
+      var t0 = Math.max(now, free), gap = parseFloat(getComputedStyle(row).columnGap) || 14;
+      var x0 = y.offsetLeft + y.offsetWidth + gap, x1 = Math.max(x0, l.offsetLeft - gap);
+      free = t0 + len * .72;
+      row.style.setProperty('--wait', Math.round(t0 - now) + 'ms'); row.style.setProperty('--len', len + 'ms');
+      (function step(t) {
+        if (row.classList.contains('r-w')) { y.textContent = end; dot.style.opacity = 0; return; }
+        var p = Math.min(1, Math.max(0, (t - t0) / len)), q = p * p * (3 - 2 * p), v = String(Math.round(from + (end - from) * q));
+        if (y.textContent !== v) y.textContent = v;
+        row.style.setProperty('--p', q.toFixed(4));
+        dot.style.transform = 'translateX(' + (x0 + (x1 - x0) * q).toFixed(1) + 'px)';
+        dot.style.opacity = t < t0 ? 0 : Math.max(0, Math.min(1, 1 - (t - t0 - len) / 260));
+        if (t < t0 + len + 700) raf = requestAnimationFrame(step); else row.classList.remove('r-go');
+      })(now);
+    });
+  });
+
   /* 디스코그래피: 조명이 천천히 켜지듯 제목 전체가 한 번에 밝아진다 */
   add($('#discography .t-en'), 'lit', 0);
 
