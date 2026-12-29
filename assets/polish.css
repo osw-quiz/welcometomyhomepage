@@ -295,3 +295,18 @@ body[data-theme="light"][data-view="mobile"] .light-cone-blue { background: radi
 body[data-theme="light"][data-view="mobile"] .light-cone-orange { background: radial-gradient(closest-side, rgba(255, 107, 19, 0.2) 0%, rgba(255, 107, 19, 0.186) 14%, rgba(255, 107, 19, 0.152) 28%, rgba(255, 107, 19, 0.108) 42%, rgba(255, 107, 19, 0.068) 55%, rgba(255, 107, 19, 0.034) 68%, rgba(255, 107, 19, 0.014) 80%, rgba(255, 107, 19, 0.004) 91%, rgba(255, 107, 19, 0.0) 100%); }
 body[data-theme="light"][data-view="mobile"] .portrait-aura-blue { background: radial-gradient(closest-side at 56% 48%, rgba(1, 88, 185, 0.6) 0%, rgba(1, 88, 185, 0.558) 14%, rgba(1, 88, 185, 0.456) 28%, rgba(1, 88, 185, 0.324) 42%, rgba(1, 88, 185, 0.204) 55%, rgba(1, 88, 185, 0.102) 68%, rgba(1, 88, 185, 0.042) 80%, rgba(1, 88, 185, 0.012) 91%, rgba(1, 88, 185, 0.0) 100%); }
 body[data-theme="light"][data-view="mobile"] .portrait-aura-orange { background: radial-gradient(closest-side at 44% 48%, rgba(255, 107, 19, 0.55) 0%, rgba(255, 107, 19, 0.512) 14%, rgba(255, 107, 19, 0.418) 28%, rgba(255, 107, 19, 0.297) 42%, rgba(255, 107, 19, 0.187) 55%, rgba(255, 107, 19, 0.094) 68%, rgba(255, 107, 19, 0.039) 80%, rgba(255, 107, 19, 0.011) 91%, rgba(255, 107, 19, 0.0) 100%); }
+
+/* 폰 가사 창 머리: 단추는 첫 줄에 모으고, 제목과 아티스트가 그 아래 전체 폭을 쓴다 */
+body[data-view="mobile"] .ly-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto auto; grid-template-rows: auto auto auto; align-content: start; gap: 0; align-items: center; }
+body[data-view="mobile"] .ly-headtx { display: contents; }
+body[data-view="mobile"] .ly-cov { grid-area: 1 / 1 / span 3 / auto; align-self: start; margin-right: 13px; }
+body[data-view="mobile"] .ly-ix { grid-area: 1 / 2; min-width: 0; flex-wrap: nowrap; }
+body[data-view="mobile"] .ly-tt { grid-area: 2 / 2 / auto / -1; margin-top: 3px; line-height: 1.2; }
+body[data-view="mobile"] .ly-sub { grid-area: 3 / 2 / auto / -1; align-self: start; margin-top: 3px; font-family: var(--sans); font-size: 12.5px; text-transform: none; }
+body[data-view="mobile"] .ly-head > :is(.ly-count, .ly-mode, .ly-close) { grid-row: 1; height: 24px; margin: 0 0 0 14px; padding: 0; white-space: nowrap; }
+body[data-view="mobile"] .ly-head > .ly-count { grid-column: 3; }
+body[data-view="mobile"] .ly-head > .ly-mode { grid-column: 4; }
+body[data-view="mobile"] .ly-head > .ly-close { grid-column: 5; position: relative; }
+body[data-view="mobile"] .ly-head > .ly-close::after { content: ''; position: absolute; inset: -12px -14px; }
+body[data-view="mobile"] .ly-fsort { grid-column: 1 / -1; grid-row: 4; }
+@media (max-width: 374px) { body[data-view="mobile"] .ly-ix b { display: none; } }
